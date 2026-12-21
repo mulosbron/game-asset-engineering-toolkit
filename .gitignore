@@ -1,0 +1,25 @@
+# Local copies kept out of git. Sources and download links are in
+# tools/third-party-notices.md and references/asset-sources.md.
+libraries/
+assets/
+.polyspoon/
+projects/
+node_modules/
+
+# Output of the scripts
+out/
+
+# Python and test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large binaries that should never be committed
+*.zip
+*.rar
+*.7z
+*.blend
+*.blend1
+*.fbx
+*.npy
+*.parquet
