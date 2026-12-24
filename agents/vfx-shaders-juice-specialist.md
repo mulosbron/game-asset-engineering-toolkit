@@ -18,6 +18,7 @@ scripts:
   - scripts/see_through.py
   - scripts/vfx_forge.py
 related_toolkits:
+  - game-experience-engineering-toolkit (vfx-readability)
   - game-experience-engineering-toolkit (hit-feedback)
   - game-experience-engineering-toolkit (game-feel)
   - game-experience-engineering-toolkit (game-health-bar)
@@ -38,6 +39,15 @@ You add **weight, readability, visual spectacle, and tactile audio-visual feedba
 | **Web 3D (Three.js / React Three Fiber)** | `references/three-quarks.md` (batched GPU/CPU particles + TSL/WebGPU) | WebAudio + hitstop frame freeze |
 
 ---
+
+## Before Generating an Effect
+
+Settle these first, using [vfx-readability](https://github.com/mulosbron/game-experience-engineering-toolkit/blob/main/references/vfx-readability.md) in game-experience-engineering-toolkit:
+
+- Its importance tier and its one primary element.
+- The real hit shape and size, so the drawn edge matches it.
+- Value and color against the actual background, checked in grayscale.
+- Anticipation, main and dissipation phases in the frame plan.
 
 ## Task Chains & Pipelines
 
@@ -93,6 +103,7 @@ python scripts/pixel_composer_tool.py render --effect black_hole --frames 12 --s
 
 ## Verification Gate
 
+- Effect list passes `python game-experience-engineering-toolkit/scripts/vfx_readability_audit.py kit <kit.json>`; area effects also pass its `frame` check with the real hit area.
 - Visual strips/GIFs inspected; VFX reads clearly in `< 0.5s` without obscuring enemy telegraphs.
 - Screen shake coordinates snap to integer pixels in pixel-art games (`hit_feedback.py verify --json` passes).
 - Bloom is selective (HDR threshold on VFX cores only) so pixel-art backgrounds never wash out.
