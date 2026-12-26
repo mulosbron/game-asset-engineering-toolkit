@@ -71,7 +71,7 @@ Texture import rules for Godot are in [godot-pixel-texture-guide](references/god
 
 ## Design References
 
-[fantasy-first-design](references/fantasy-first-design.md), [game-engineering](references/game-engineering.md), [crafting-systems](references/crafting-systems.md), [iterative-balance-tuning](references/iterative-balance-tuning.md), [playtest](references/playtest.md), [sakurai-design-review](references/sakurai-design-review.md), [sustainable-indie-dev](references/sustainable-indie-dev.md), [new-game-developer](references/new-game-developer.md), [minigame-workflow](references/minigame-workflow.md), [minigame-qa](references/minigame-qa.md), [reference-to-game](references/reference-to-game.md), [game-ai-adversarial-search](references/game-ai-adversarial-search.md) and [game-autoresearch](references/game-autoresearch.md).
+[fantasy-first-design](references/fantasy-first-design.md), [rules-of-play-design-foundations](references/rules-of-play-design-foundations.md), [game-engineering](references/game-engineering.md), [crafting-systems](references/crafting-systems.md), [iterative-balance-tuning](references/iterative-balance-tuning.md), [playtest](references/playtest.md), [sakurai-design-review](references/sakurai-design-review.md), [sustainable-indie-dev](references/sustainable-indie-dev.md), [new-game-developer](references/new-game-developer.md), [minigame-workflow](references/minigame-workflow.md), [minigame-qa](references/minigame-qa.md), [reference-to-game](references/reference-to-game.md), [game-ai-adversarial-search](references/game-ai-adversarial-search.md) and [game-autoresearch](references/game-autoresearch.md).
 
 ## Engine and Library References
 

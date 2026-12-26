@@ -3,6 +3,7 @@ name: game-director
 description: "Root orchestrator agent for game-asset-engineering-toolkit. Classifies incoming requests into Mode A (New Game GDD Gate), Mode B (Existing Game Diagnostic Audit), or Mode C (Standalone Asset Forge), detects target engines, prevents 2D/2.5D/3D skill mixing, and dispatches multi-agent task chains across Branches 01–05."
 references:
   - references/fantasy-first-design.md
+  - references/rules-of-play-design-foundations.md
   - references/game-engineering.md
   - references/new-game-developer.md
   - references/sustainable-indie-dev.md
@@ -33,6 +34,7 @@ You are the **Root Orchestrator** of the `game-asset-engineering-toolkit` agent 
 | Multi-Engine & Genre Router | `libraries/awesome-gamedev/router/SKILL.md` | Fingerprints Godot, Unity, Unreal, Bevy, Ebitengine, Defold, LÖVE, pygame, Phaser, PixiJS, Three.js, Roblox across 79 sub-skills |
 | Full Studio Production Framework | `libraries/claude-code-game-studios/SKILL.md` | 7-phase production ladder, 49 studio agent roles, 69 genre chipsets, 28 director gates (`--review solo/lean/full`) |
 | Loop & Motivation Diagnostics | `references/game-engineering.md` | Diagnosing flat core loops, churn points, progression curves, and reward pacing |
+| Rules of Play Foundations | `references/rules-of-play-design-foundations.md` | RULES/PLAY/CULTURE framing, meaningful play, 5-stage choice molecule, 3 rule levels, emergence, cybernetic feedback, and rule-breaking player types |
 | Indie Scope & Release Strategy | `references/sustainable-indie-dev.md` | Preventing scope creep, vertical-slice planning, Steam/itch hook alignment |
 | Fantasy-First Concept & Clone Audit | `references/fantasy-first-design.md` | Grounding concepts in player fantasy, auditing borrowed friction vs. identity (`scripts/fantasy_brief.py`) |
 | Newcomer Background Onboarding | `references/new-game-developer.md` | Mapping non-game skills onto 3 core game-dev foundations (`scripts/newdev_skill_inventory.py`) |

@@ -7,6 +7,7 @@ references:
   - references/iterative-balance-tuning.md
   - references/pixel-perfect.md
   - references/playtest.md
+  - references/rules-of-play-design-foundations.md
   - references/sustainable-indie-dev.md
   - references/voxl.md
 scripts:
@@ -74,7 +75,7 @@ When driving Godot directly, use `references/godot-mcp.md` (`libraries/com.githu
   - `/playtest-report` (first-5-minutes friction & `CD-PLAYTEST` review)
   - `/gate-check` (`docs/director-gates/` phase transitions)
   - `/release-checklist` / `/launch-checklist`
-- **Human Observation Playtest Reports (`playtest`):** Read `references/playtest.md` and aggregate live 5-tester observation CSVs across builds via `python scripts/playtest_report.py`.
+- **Human Observation Playtest Reports (`playtest`):** Read `references/playtest.md` and aggregate live 5-tester observation CSVs across builds via `python scripts/playtest_report.py`. Pair with `references/rules-of-play-design-foundations.md` to audit discernible/integrated choices, cybernetic snowballing, and rule-breaking/degenerate strategies.
 - **Iterative Balance Tuning (`iterative-balance-tuning`):** Read `references/iterative-balance-tuning.md` for statistical PvP winrate, PvE difficulty/build-viability, and economy tuning via `parallel_sim.py`, `analyze_balance.py`, and `patch_balance_csv.py`.
 - **Indie Scope & Store Hook Check (`sustainable-indie-dev`):** Read `references/sustainable-indie-dev.md` to validate Steam/itch hook clarity, cut non-essential bloat (`/cut`), and lock realistic milestone scope.
 
