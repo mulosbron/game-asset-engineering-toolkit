@@ -5,11 +5,15 @@ references:
   - references/godot-fake-3d-character.md
   - references/godot-pixel-pipeline.md
   - references/godot.md
+  - references/hd2d-billboards.md
   - references/phantom-camera.md
   - references/pixel-perfect.md
   - references/see-through.md
   - references/sprite-stacking.md
   - references/spritefusion-sprite-normals.md
+  - references/mode-7-floor.md
+  - references/sprite-stacking-3d-rotation.md
+  - references/sprite-shadows-2d.md
 scripts:
   - scripts/godot_pixel_tool.py
   - scripts/normal_map_gen.py
@@ -30,7 +34,7 @@ You handle the **four major non-isometric 2.5D visual architectures**-ensuring G
 |---|---|---|
 | **A. Fake-3D Top-Down Puppet** | `Node2D` Y-sorted 2D rig + `RemoteTransform2D` + procedural tilt/squash | `references/godot-fake-3d-character.md` |
 | **B. Sprite Stacking (Fake Voxel)** | Multi-layer ground-first `slices_strip.png` rotated & stacked vertically per px | `references/sprite-stacking.md` + `scripts/sprite_stacker.py` |
-| **C. HD-2D (Octopath-Style)** | `Node3D` low-poly Nearest terrain + `Sprite3D` Fixed-Y billboards + `_n.png` + DoF | `references/godot-pixel-pipeline.md` + `scripts/godot_pixel_tool.py --mode topdown` |
+| **C. HD-2D (Octopath-Style)** | `Node3D` low-poly Nearest terrain + camera-facing `Sprite3D` cards + sprite-shaped shadows + DoF | `references/hd2d-billboards.md`, `references/godot-pixel-pipeline.md` + `scripts/godot_pixel_tool.py --mode topdown` |
 | **D. 2.5D Retro FPS (Doom / PSX)** | `Node3D` inside `SubViewport` (`stretch_shrink`) + `psx_retro.gdshader` | `scripts/godot_pixel_tool.py --mode fps` + `export-shaders` |
 
 ---
@@ -66,8 +70,9 @@ You handle the **four major non-isometric 2.5D visual architectures**-ensuring G
    python scripts/godot_pixel_tool.py batch-import "projects/<game>/assets/textures3d"
    ```
 2. **Enforce `Sprite3D` & `BaseMaterial3D` Settings:**
-   - `Sprite3D`: `billboard = Fixed Y` (or `Enabled` for 2.5D FPS), `alpha_cut = Discard / Opaque Pre-Pass` (prevents transparency sorting glitches!), `texture_filter = Nearest`, pivot anchored at feet.
+   - `Sprite3D`: full camera-facing cards with the shader from [hd2d-billboards](../references/hd2d-billboards.md) (`Fixed Y` makes sprites too short under a tilted camera; keep it for 2.5D FPS), `alpha_cut = Discard / Opaque Pre-Pass` (prevents transparency sorting glitches!), `texture_filter = Nearest`, pivot anchored at feet.
    - `BaseMaterial3D` (3D walls/floors): `texture_filter = TEXTURE_FILTER_NEAREST` (with `mipmaps = Off` in `.import` and `detect_3d/compress_to = 0`).
+   - Add tilt, cards, fixed size, sun, glow, tilt-shift, reflections and wind in that order, each behind its own switch.
 3. **Camera & Atmospheric Depth:** Use `references/phantom-camera.md` (`PhantomCamera3D` angled ~35°–45° with smooth follow) and `game-experience-engineering-toolkit/scripts/atmospheric_perspective.py export-code --target godot4-25d-limbo-shader` for depth cards.
 
 ### Pipeline 4: 2.5D Retro FPS (Doom / PSX Style) in Godot 4

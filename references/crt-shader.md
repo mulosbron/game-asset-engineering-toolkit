@@ -68,3 +68,7 @@ python scripts/crt_shader.py render path/to/native_frame.png --scale 6 -o out/cr
 ## Module Files
 
 Templates and data: `tools/crt-shader-PixelArtCRT.shader`, `tools/crt-shader-crt.gdshader`, `tools/crt-shader-crt.glsl`.
+
+## Source
+
+SpriteCook covers this technique in [CRT look for pixel art](https://www.spritecook.ai/blog/crt-shader-pixel-art), with pictures and tested code. Credit to its authors.

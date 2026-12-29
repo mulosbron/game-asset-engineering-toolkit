@@ -60,6 +60,41 @@ Three large skill collections are kept as local clones in `libraries/` and linke
 | `libraries/awesome-gamedev` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> | About 80 engine, discipline, genre and shipping skills behind one router |
 | `libraries/claude-code-game-studios` | <https://github.com/Donchitos/Claude-Code-Game-Studios> | 78 studio production skills, agents and docs |
 
+## SpriteCook guides
+
+Several techniques in this toolkit were learned from the public guides of [SpriteCook](https://www.spritecook.ai), which makes 2D game assets through coding agents. Thank you to its authors. Read the originals for pictures, demos and tested code.
+
+| SpriteCook guide | Our reference |
+|---|---|
+| [Rotate pixel art](https://www.spritecook.ai/blog/rotate-pixel-art-rotsprite-baked-angles-sprite-stacking) | [pixel-art-rotation](../references/pixel-art-rotation.md) |
+| [HD-2D and 2.5D billboard sprites](https://www.spritecook.ai/blog/hd-2d-2-5d-pixel-art-billboard-sprites) | [hd2d-billboards](../references/hd2d-billboards.md) |
+| [Day and night cycle with a color lookup table](https://www.spritecook.ai/blog/pixel-art-day-night-cycle-color-lookup-table) | [pixel-art-day-night-lut](../references/pixel-art-day-night-lut.md) |
+| [2D pixel art snow and ice](https://www.spritecook.ai/blog/2d-pixel-art-snow-and-ice) | [pixel-art-snow-and-ice](../references/pixel-art-snow-and-ice.md) |
+| [2D see-through: fade, dither, cutout, silhouette](https://www.spritecook.ai/blog/2d-see-through-fade-dither-cutout-silhouette) | [see-through](../references/see-through.md) |
+| [Reskin an animation with UV mapped sprites](https://www.spritecook.ai/blog/uv-mapped-sprites-reskin-animation) | [game-uv-mapped-sprites](../references/game-uv-mapped-sprites.md) |
+| [Pixel art potion liquid slosh](https://www.spritecook.ai/blog/pixel-art-potion-liquid-slosh) | [pixel-potion-liquid-slosh](../references/pixel-potion-liquid-slosh.md) |
+| [One trail texture for snow, grass and water](https://www.spritecook.ai/blog/2d-trail-render-texture-snow-grass-water) | [trail-texture-2d](../references/trail-texture-2d.md) |
+| [Interactive tall grass](https://www.spritecook.ai/blog/interactive-tall-grass-top-down-pixel-art) | [interactive-tall-grass](../references/interactive-tall-grass.md) |
+| [Pixel art pond with reflections and ripples](https://www.spritecook.ai/blog/pixel-art-pond-water-reflections-ripples) | [pixel-art-pond-water](../references/pixel-art-pond-water.md) |
+| [Pixel art trees in the wind](https://www.spritecook.ai/blog/pixel-art-trees-wind-animation) | [pixel-art-wind-trees](../references/pixel-art-wind-trees.md) |
+| [Normal maps from the sprite outline](https://www.spritecook.ai/blog/pixel-art-normal-maps-from-outline) | [spritefusion-sprite-normals](../references/spritefusion-sprite-normals.md) |
+| [8 screen transitions for pixel art games](https://www.spritecook.ai/blog/pixel-art-screen-transitions) | [pixel-art-screen-transitions](../references/pixel-art-screen-transitions.md) |
+| [Sprite stacking for cars and props](https://www.spritecook.ai/blog/sprite-stacking-pixel-art) | [sprite-stacking](../references/sprite-stacking.md) |
+| [Pixel perfect game settings](https://www.spritecook.ai/blog/pixel-perfect-pixel-art-game-settings) | [pixel-perfect](../references/pixel-perfect.md) |
+| [CRT look for pixel art](https://www.spritecook.ai/blog/crt-shader-pixel-art) | [crt-shader](../references/crt-shader.md) |
+| [Pixel art inventory UI and loot window](https://www.spritecook.ai/blog/pixel-art-inventory-ui-loot-window) | [loot-window](../references/loot-window.md) |
+| [Pixel art lava with color cycling](https://www.spritecook.ai/blog/pixel-art-lava-color-cycling) | [color-cycled-lava](../references/color-cycled-lava.md) |
+| [Additive blending for fire, magic and glow](https://www.spritecook.ai/blog/additive-blending-2d-fire-magic-glow) | [additive-blending-2d](../references/additive-blending-2d.md) |
+| [Radiance cascades in 2D](https://www.spritecook.ai/blog/radiance-cascades-2d-global-illumination) | [radiance-cascades-2d](../references/radiance-cascades-2d.md) |
+| [Mode 7 explained](https://www.spritecook.ai/blog/mode-7-pseudo-3d-floor) | [mode-7-floor](../references/mode-7-floor.md) |
+| [Seam carving for pixel art](https://www.spritecook.ai/blog/seam-carving-pixel-art) | [seam-carving-pixel-art](../references/seam-carving-pixel-art.md) |
+| [4 ways to give a sprite a shadow](https://www.spritecook.ai/blog/2d-sprite-shadows-blob-drop-skewed) | [sprite-shadows-2d](../references/sprite-shadows-2d.md) |
+| [Pixel art cast shadow from your sprite](https://www.spritecook.ai/blog/pixel-art-cast-shadow-from-sprite-godot-unity) | [sprite-shadows-2d](../references/sprite-shadows-2d.md) |
+| [Sprite stacking with full 3D rotation](https://www.spritecook.ai/blog/sprite-stacking-3d-rotation) | [sprite-stacking-3d-rotation](../references/sprite-stacking-3d-rotation.md) |
+| [How to hide a game save in a screenshot](https://www.spritecook.ai/blog/playable-screenshots) | [playable-screenshots](../references/playable-screenshots.md) |
+
+We found no license for the guides' text or code, so write new references in your own words and do not copy either into this repository. This toolkit is not affiliated with SpriteCook.
+
 ## Kept local only
 
 These paths stay on disk for local work and are never published, because their terms do not allow redistribution:

@@ -24,3 +24,7 @@ Related references: [game-uv-mapped-sprites-algorithm-and-tuning](game-uv-mapped
 Scripts: `scripts/uvsprites_uv_bake.py`.
 
 Templates and data: `tools/game-uv-mapped-sprites-uv_lookup_godot.txt`, `tools/game-uv-mapped-sprites-uv_lookup_unity.txt`.
+
+## Source
+
+SpriteCook covers this technique in [Reskin an animation with UV mapped sprites](https://www.spritecook.ai/blog/uv-mapped-sprites-reskin-animation), with pictures and tested code. Credit to its authors.

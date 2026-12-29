@@ -16,6 +16,7 @@ references:
   - references/spritefusion-pixel-snapper.md
   - references/spritefusion-sprite-normals.md
   - references/vfx-forge.md
+  - references/seam-carving-pixel-art.md
 scripts:
   - scripts/creature_gen.py
   - scripts/flat2iso.py

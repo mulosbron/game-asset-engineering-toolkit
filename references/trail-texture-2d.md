@@ -63,3 +63,7 @@ Related references: [trail-texture-2d-parameters-and-math](trail-texture-2d-para
 Scripts: `scripts/trail_calc.py`, `scripts/trail_sim.py`.
 
 Templates and data: `tools/trail-texture-2d-TrailCanvas.cs`, `tools/trail-texture-2d-TrailPass.shader`, `tools/trail-texture-2d-boot_snow_clumps.gd`, `tools/trail-texture-2d-grass_tuft.gd`, `tools/trail-texture-2d-snow_dents.gdshader`, `tools/trail-texture-2d-trail.gdshader`, `tools/trail-texture-2d-trail_canvas.gd`, `tools/trail-texture-2d-water_ripples.gd`.
+
+## Source
+
+SpriteCook covers this technique in [One trail texture for snow, grass and water](https://www.spritecook.ai/blog/2d-trail-render-texture-snow-grass-water), with pictures and tested code. Credit to its authors.

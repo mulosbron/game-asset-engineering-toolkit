@@ -8,7 +8,9 @@ references:
   - references/material-maker.md
   - references/mcp-for-blender.md
   - references/mesh-splatting.md
+  - references/opengame-databases.md
   - references/polyspoon.md
+  - references/render-compare.md
   - references/sand3d-to-roblox.md
   - references/triposr.md
 scripts:
@@ -17,6 +19,7 @@ scripts:
   - scripts/blender_kiln.py
   - scripts/glb_forge.py
   - scripts/polyspoon_tool.py
+  - scripts/render_compare.py
   - scripts/sand3d_builder.py
   - scripts/sand3d_manager.py
   - scripts/threejsassets_manager.py
@@ -63,6 +66,7 @@ python scripts/sand3d_manager.py search "chest" --limit 10 --json
 python scripts/sand3d_builder.py search "bunker" --wanted 5
 python scripts/sand3d_builder.py build 1 --budget 10000 --out "out/3d/sand3d"
 ```
+- **Need a rigged, animated humanoid?** Check the free characters in [opengame-databases](../references/opengame-databases.md) before modeling and rigging one. Read its license rules first.
 - **Need image-to-3D?** Use `references/triposr.md` (single photo) or `references/mesh-splatting.md` (multi-view).
 - **Need procedural PBR maps?** Author `.ptex` node graphs via `references/material-maker.md`.
 
@@ -74,6 +78,11 @@ python scripts/blender_kiln.py uv-check "out/3d/raw/model.glb"
 python scripts/blender_kiln.py review-sheet "out/3d/raw/model.glb" --out "out/3d/reviews/model_sheet.png" --res 1024
 ```
 For interactive live modeling or scene assembly inside an active Blender 3.0+ window, connect via `references/mcp-for-blender.md`.
+
+**Modeling toward a reference image?** Measure every round instead of judging by eye. Lock the camera, then follow [render-compare](../references/render-compare.md):
+```powershell
+python scripts/render_compare.py compare "ref_front.png" "now_front.png" --before "last_front.png" --out "out/3d/compare/round_01"
+```
 
 ### Stage 3, GLB Optimization, Meshopt/Draco/WebP & LOD Packaging
 Inspect node counts, vertex attributes, texture sizes, generate decimated LOD chains, and compress:
@@ -112,6 +121,7 @@ python scripts/asset_harmonizer.py qa --root "projects/<game>"
 ## Mandatory Pipeline Exit Criteria
 
 - `blender_kiln.py review-sheet` reviewed (clean silhouette, zero inverted normals, zero floating bases).
+- With a reference image: `render_compare.py compare` shows no regression against the previous round, and the held-out views were checked once at the end.
 - `glb_forge.py inspect` confirms draw-call/poly budgets and compressed textures.
 - `asset_harmonizer.py qa` exits with code `0` (`assets_source/` untouched; engine reads `assets_runtime/` only).
 - License attributions (`CC-BY-4.0` for ABO, etc.) recorded in project `CREDITS.csv` / `LICENSES.txt`.

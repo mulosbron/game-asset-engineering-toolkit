@@ -87,3 +87,7 @@ python scripts/sprite_stacker.py export-code --engine godot4 --out SpriteStack2D
 4. Moving in a circle computes `atan2(vy, vx) - PI / 2` across all 4 quadrants and preserves heading when reversing.
 5. Four-view carving produces non-empty slices (`outline_stripped == True`) and writes only `slices_strip.png` + `preview.gif` in default minimal mode.
 6. Final stack outlining touches only outer rim pixels, leaving interior slice fills untouched.
+
+## Source
+
+SpriteCook covers this technique in [Sprite stacking for cars and props](https://www.spritecook.ai/blog/sprite-stacking-pixel-art), with pictures and tested code. Credit to its authors.

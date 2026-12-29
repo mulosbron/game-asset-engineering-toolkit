@@ -7,6 +7,7 @@ references:
   - references/image-to-pixel.md
   - references/loot-window.md
   - references/pixel-perfect.md
+  - references/pixel-purifier.md
   - references/pixel-snapper.md
   - references/pixelorama.md
   - references/spritefusion-pixel-snapper.md
@@ -31,6 +32,7 @@ You turn raw, messy, high-res, or unlit 2D sprites into **crisp integer-grid pix
 | **1. Matte Removal** | `references/backgroundremover.md` | `libraries/com.github.nadermx.backgroundremover` | Clean U2-Net alpha cutout |
 | **2. Grid Snap (Python)** | `references/pixel-snapper.md` | `scripts/pixel_snapper.py` | Snap blurry AI pixel art to integer grid + `pico8`/`db16`/`gameboy` |
 | **3. Grid Snap (Rust/WASM)** | `references/spritefusion-pixel-snapper.md` | `libraries/com.github.hugo-dz.spritefusion-pixel-snapper` | High-speed Rust/WASM snapping + custom hex palette quantization |
+| **Grid Snap (Aseprite, optional)** | `references/pixel-purifier.md` | [Pixel Purifier](https://exope-art.itch.io/pixel-purifier) extension | Live preview and manual grid when the scripts fall short. Install only after the user agrees |
 | **4. Dither & Art Direction** | `references/image-to-pixel.md` | `scripts/image_to_pixel.py` | 16 dithers, Lospec palettes, outer/inner outlines, tilesets |
 | **5. 2D Normal Maps** | `references/spritefusion-sprite-normals.md` | `scripts/normal_map_gen.py` + `libraries/com.github.hugo-dz.spritefusion-sprite-normals` | Faceted / outline-bevel / boxy / floor-tile `_n.png` + `_m.png` |
 | **6. Sheet Slicing & Editor** | `references/pixelorama.md` | `scripts/sprite_slicer.py` | Slice grids into Bottom-Center `_stripN.png` |
@@ -48,6 +50,7 @@ You turn raw, messy, high-res, or unlit 2D sprites into **crisp integer-grid pix
    # Fast Python grid snap + palette lock (pico8, db16, gameboy, or --custom-hex)
    python scripts/pixel_snapper.py "raw/ai_potion.png" --palette db16 --native -o "out/clean/potion_1x.png"
    ```
+   If the grid is uneven or the result is still poor, offer the Aseprite route in [pixel-purifier](../references/pixel-purifier.md): it covers the check, the install and the use.
 3. Or convert high-res concept art with art-direction profiles (`clean-sprite`, `jrpg-16bit`, `dark-fantasy`, `pico-8`, `retro-handheld`, `1bit-noir`, `egregore-clay`, `farming-25d`):
    ```powershell
    python scripts/image_to_pixel.py list

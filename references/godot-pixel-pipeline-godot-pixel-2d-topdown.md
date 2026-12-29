@@ -46,6 +46,7 @@ Implement crisp 2D pixel-art scenes and both 2.5D Top-Down architectures (pure 2
 - Configure each character `Sprite3D`:
 
   - `Billboard = Fixed Y` (rotates around Y only so sprites never lie flat under a tilted camera)
+    - Under a tilted camera `Fixed Y` still shortens sprites. For exact pixels use the camera-facing cards in [hd2d-billboards](hd2d-billboards.md).
   - `Texture Filter = Nearest`
   - `Alpha Cut = Discard` (writes depth for accurate occlusion behind 3D props)
   - `Shaded = On` (receives 3D directional/ambient lighting)

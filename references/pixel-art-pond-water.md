@@ -93,3 +93,7 @@ Related references: [pixel-art-pond-water-engine-integration-guide](pixel-art-po
 Scripts: `scripts/audit_pond_frames.py`, `scripts/bake_pond_maps.py`, `scripts/pond_compute_dark_cut.py`, `scripts/pond_generate_demo_scene.py`, `scripts/pond_mcp_server.py`, `scripts/pond_water_engine.py`, `scripts/test_pond.py`.
 
 Templates and data: `tools/pixel-art-pond-water-PixelArtPondWater.hlsl`, `tools/pixel-art-pond-water-default_pond_palette.json`, `tools/pixel-art-pond-water-demo_layers_breakdown.png`, `tools/pixel-art-pond-water-demo_pond_animated.gif`, `tools/pixel-art-pond-water-pond_config_320x180.json`, `tools/pixel-art-pond-water-pond_water.gdshader`, `tools/pixel-art-pond-water-tool_definitions.json`, `tools/pixel-art-pond-water-tree_reflection.gdshader`.
+
+## Source
+
+SpriteCook covers this technique in [Pixel art pond with reflections and ripples](https://www.spritecook.ai/blog/pixel-art-pond-water-reflections-ripples), with pictures and tested code. Credit to its authors.

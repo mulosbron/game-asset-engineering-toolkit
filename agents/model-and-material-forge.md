@@ -8,6 +8,7 @@ references:
   - references/mcp-for-blender.md
   - references/mesh-splatting.md
   - references/polyspoon.md
+  - references/render-compare.md
   - references/sand3d-to-roblox.md
   - references/triposr.md
   - references/unirig.md
@@ -16,6 +17,7 @@ scripts:
   - scripts/blender_kiln.py
   - scripts/glb_forge.py
   - scripts/polyspoon_tool.py
+  - scripts/render_compare.py
   - scripts/sand3d_builder.py
   - scripts/sand3d_manager.py
   - scripts/threejsassets_manager.py
@@ -43,6 +45,7 @@ You source, procedurally generate, reconstruct, UV-check, bake materials for, an
 | **Sand3D 100k+ Open 3D** | `references/sand3d-to-roblox.md` | `scripts/sand3d_manager.py`, `scripts/sand3d_builder.py` | Blender-rebuilt `.glb` (**CC0 / CC-BY / Apache-2.0**) |
 | **Headless Blender 5.2 Kiln** | `references/blender-kiln.md` | `scripts/blender_kiln.py` | 6-view Colour+Clay sheets, UV/manifold checks |
 | **Live Blender 3.0+ MCP** | `references/mcp-for-blender.md` | `libraries/com.github.3d-gen-ai.mcp-for-blender` | Live scene inspection & scripting via MCP |
+| **Reference Match Check** | `references/render-compare.md` | `scripts/render_compare.py` | Silhouette IoU, difference heatmap, zoomed crops, multi-angle before/after sheet |
 | **Single-Image 3D Mesh** | `references/triposr.md` | `run.py` + `rembg` | Feedforward `.obj`/`.glb` with baked UV texture |
 | **Multi-View Triangle Splatting** | `references/mesh-splatting.md` | Differentiable mesh splat + SAM2 | Opaque triangle `.ply` / mesh reconstruction |
 | **Procedural PBR Materials** | `references/material-maker.md` | `.ptex` node graphs | Albedo, Normal, Roughness/Metallic/AO maps |
@@ -84,6 +87,7 @@ python scripts/blender_kiln.py print-check "out/3d/polyspoon/model.glb"
 ```
 Bonus 3D-to-2D Bridge: `python scripts/blender_kiln.py build --preset iron-lantern --to-pixel --pixel-profile dark-fantasy`.
 For live scene editing inside an open Blender session, read `references/mcp-for-blender.md` (`references/`).
+When a reference image exists, run the measured loop in [render-compare](../references/render-compare.md) after every model edit: fix the mesh, never the camera.
 
 ### Pipeline 4: GLB Inspection, Compression, LODs & TSL Shaders (`glb-forge`)
 ```powershell
@@ -106,5 +110,6 @@ python scripts/unirig_tool.py run --stage all --input "out/3d/opt/model.glb" --o
 ## Verification & Handoff Gate
 
 - `blender_kiln.py uv-check` confirms zero flipped/collapsed UVs; `review-sheet` visually verified across 6 angles.
+- With a reference image, `render_compare.py compare --before` exits `0` and no other angle got worse.
 - `glb_forge.py inspect` passes polycount and VRAM budgets.
 - If combining models from multiple sources (ABO + Polyspoon + TripoSR), hand off `assets_source/` immediately to [`asset-harmonizer-specialist.md`](asset-harmonizer-specialist.md).

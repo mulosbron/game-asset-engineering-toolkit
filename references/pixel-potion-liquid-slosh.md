@@ -93,3 +93,7 @@ Related references: [pixel-potion-liquid-slosh-algorithm](pixel-potion-liquid-sl
 Scripts: `scripts/potion_liquid_sim.py`.
 
 Templates and data: `tools/pixel-potion-liquid-slosh-potion_liquid.gd`.
+
+## Source
+
+SpriteCook covers this technique in [Pixel art potion liquid slosh](https://www.spritecook.ai/blog/pixel-art-potion-liquid-slosh), with pictures and tested code. Credit to its authors.

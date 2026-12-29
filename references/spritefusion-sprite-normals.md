@@ -191,3 +191,7 @@ python scripts/normal_map_gen.py --verify --json
   - [ ] Pixels `> 5 px` outside sprite equal `(128, 128, 255)` within `1`.
   - [ ] Flat normal stepped falloff (`steps=6, radius=70, height=26`): `10 px -> 5/6`, `35 px -> 2/6`, `>=70 px -> 0`.
   - [ ] Light on left makes left half brighter than right half; `steps = 0` restores smooth light; neutral `(128, 128, 255)` restores flat lighting.
+
+## Related guide
+
+SpriteCook covers this technique in [Normal maps from the sprite outline](https://www.spritecook.ai/blog/pixel-art-normal-maps-from-outline), with pictures and tested code. Credit to its authors.

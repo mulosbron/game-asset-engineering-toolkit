@@ -6,7 +6,10 @@ references:
   - references/rules-of-play-design-foundations.md
   - references/game-engineering.md
   - references/new-game-developer.md
+  - references/opengame-databases.md
   - references/sustainable-indie-dev.md
+  - references/playable-screenshots.md
+  - references/seam-carving-pixel-art.md
 scripts:
   - scripts/asset_search.py
   - scripts/fantasy_brief.py
@@ -81,6 +84,7 @@ Request received
    - `CMakeLists.txt` with `The-Forge` / `Jolt` / `ozz` / `Recast` → **C++17 Custom Engine** (`agents/world-physics-engine-specialist.md`)
    - `Assets/ProjectSettings/` (Unity), `*.uproject` (Unreal 5), `Cargo.toml` (Bevy), `go.mod` (Ebitengine), `game.project` (Defold), `main.lua` (LÖVE), `pyproject.toml` (pygame) → Load `libraries/awesome-gamedev/router/SKILL.md` to pull only the matching sub-skill(s).
 2. **Search Existing Commercial-Cleared Assets First (`agents/asset-scout.md`):**
+   For HUD, menu and inventory references, search the UI screens in [opengame-databases](../references/opengame-databases.md) before designing the interface.
    Always run `agents/asset-scout.md` (`asset_search.py`, `pixel_atlas_manager.py`, `polyspoon_tool.py`, `abo_manager.py`, `threejsassets_manager.py`, `sand3d_manager.py`) before generating new art or 3D models.
 
 ### Chain 3: Canonical Multi-Agent Composition Recipes (By Game Archetype)

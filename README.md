@@ -11,7 +11,9 @@ It searches offline asset catalogs before it generates anything new.
 
 - "Turn this concept art into a clean 32x32 walk cycle with a locked palette."
 - "Find a free low-poly well before we model one."
+- "Find a rigged knight we can use in a commercial game and add it to the project."
 - "These models come from five different packs. Make them look like one game."
+- "Model this character from my front and side views, and measure each round against them."
 - "Shrink this GLB for the web without visible damage."
 - "Set up my Godot project so the pixel art stops shimmering."
 
@@ -66,10 +68,10 @@ This is the Claude Code skills folder. For another agent that reads `SKILL.md`, 
 
 | Topic | Guides |
 |---|---|
-| Pixel art | [generate2dsprite](references/generate2dsprite.md), [video2dsprite](references/video2dsprite.md), [image-to-pixel](references/image-to-pixel.md), [pixel-snapper](references/pixel-snapper.md), [sprite-stacking](references/sprite-stacking.md), [pixel-perfect](references/pixel-perfect.md), [godot-pixel-pipeline](references/godot-pixel-pipeline.md) |
-| Effects | [vfx-forge](references/vfx-forge.md), [pixelfx](references/pixelfx.md), [effekseer](references/effekseer.md), [crt-shader](references/crt-shader.md), [pixel-postfx](references/pixel-postfx.md) |
-| 3D | [blender-kiln](references/blender-kiln.md), [triposr](references/triposr.md), [unirig](references/unirig.md), [material-maker](references/material-maker.md), [asset-harmonizer](references/asset-harmonizer.md), [glb-forge](references/glb-forge.md) |
-| Find assets | [asset-sources](references/asset-sources.md), [pixel-asset-manager](references/pixel-asset-manager.md), [lpc-character-generator](references/lpc-character-generator.md) |
+| Pixel art | [generate2dsprite](references/generate2dsprite.md), [video2dsprite](references/video2dsprite.md), [image-to-pixel](references/image-to-pixel.md), [pixel-snapper](references/pixel-snapper.md), [sprite-stacking](references/sprite-stacking.md), [pixel-perfect](references/pixel-perfect.md), [godot-pixel-pipeline](references/godot-pixel-pipeline.md), [sprite-shadows-2d](references/sprite-shadows-2d.md), [sprite-stacking-3d-rotation](references/sprite-stacking-3d-rotation.md), [mode-7-floor](references/mode-7-floor.md), [seam-carving-pixel-art](references/seam-carving-pixel-art.md), [playable-screenshots](references/playable-screenshots.md) |
+| Effects | [vfx-forge](references/vfx-forge.md), [pixelfx](references/pixelfx.md), [effekseer](references/effekseer.md), [crt-shader](references/crt-shader.md), [pixel-postfx](references/pixel-postfx.md), [color-cycled-lava](references/color-cycled-lava.md), [additive-blending-2d](references/additive-blending-2d.md), [radiance-cascades-2d](references/radiance-cascades-2d.md) |
+| 3D | [blender-kiln](references/blender-kiln.md), [render-compare](references/render-compare.md), [triposr](references/triposr.md), [unirig](references/unirig.md), [material-maker](references/material-maker.md), [asset-harmonizer](references/asset-harmonizer.md), [glb-forge](references/glb-forge.md) |
+| Find assets | [asset-sources](references/asset-sources.md), [opengame-databases](references/opengame-databases.md), [pixel-asset-manager](references/pixel-asset-manager.md), [lpc-character-generator](references/lpc-character-generator.md) |
 | Design and testing | [fantasy-first-design](references/fantasy-first-design.md), [game-engineering](references/game-engineering.md), [playtest](references/playtest.md), [sakurai-design-review](references/sakurai-design-review.md) |
 
 These are the main guides. [SKILL.md](SKILL.md) lists all of them in pipeline order.
@@ -104,6 +106,7 @@ python scripts/test_toolkit.py
 
 - Python 3.10 or newer. Most scripts need only Pillow and NumPy.
 - Blender for `blender_kiln.py` and the Blender stages of the harmonizer.
+- OpenCV (`opencv-python`) for `render_compare.py`.
 - Node.js for `glb_forge.py` and the 67js modules.
 - PyTorch for image-to-3D and AI retexturing.
 
@@ -122,5 +125,7 @@ Each guide names what it needs.
 - [design-engineering-toolkit](https://github.com/mulosbron/design-engineering-toolkit): UI, UX, design systems and motion
 
 ## Credits
+
+Several pixel art techniques come from the excellent guides on the [SpriteCook blog](https://www.spritecook.ai/blog). Each one is linked from its reference and listed in [third-party-notices.md](tools/third-party-notices.md#spritecook-guides).
 
 Third-party projects keep their own licenses. See [third-party-notices.md](tools/third-party-notices.md) and [asset-sources.md](references/asset-sources.md).

@@ -125,3 +125,7 @@ Related references: [pixel-perfect-eight-rules-and-pitfalls](pixel-perfect-eight
 Scripts: `scripts/pixel_perfect_integer_scale.py`, `scripts/pixel_perfect_resolution_matrix.py`, `scripts/pixel_perfect_tools_integer_scale.py`, `scripts/pixel_size.py`, `scripts/pixel_size_checker.py`, `scripts/test_pixel_perfect.py`.
 
 Templates and data: `tools/pixel-perfect-PixelPerfectAssetAudit.cs`, `tools/pixel-perfect-PixelPerfectAudit.cs`, `tools/pixel-perfect-PixelPerfectSceneAudit.cs`, `tools/pixel-perfect-apply_pixel_perfect_settings.gd`, `tools/pixel-perfect-canvas-pixel-perfect.css`, `tools/pixel-perfect-godot4-pixel_audit.gd`, `tools/pixel-perfect-godot4-project-settings.cfg`, `tools/pixel-perfect-pixelViewport.ts`, `tools/pixel-perfect-pixel_audit.gd`, `tools/pixel-perfect-pixel_perfect_canvas.js`, `tools/pixel-perfect-project_pixel_perfect.ini`.
+
+## Source
+
+SpriteCook covers this technique in [Pixel perfect game settings](https://www.spritecook.ai/blog/pixel-perfect-pixel-art-game-settings), with pictures and tested code. Credit to its authors.

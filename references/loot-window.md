@@ -145,3 +145,7 @@ Exact-dimension pixel-art placeholders are expected under the git-ignored `asset
 6. With reveal animation off, window alpha is `1.0` and all `12` items render at `t = 0.0`.
 7. Last slot (`14`) fits inside `222 px` width and finishes above Collect button (`y = 136`).
 8. 4× nearest-neighbor upscale contains strictly uniform `4×4` pixel blocks (zero bilinear blur).
+
+## Source
+
+SpriteCook covers this technique in [Pixel art inventory UI and loot window](https://www.spritecook.ai/blog/pixel-art-inventory-ui-loot-window), with pictures and tested code. Credit to its authors.

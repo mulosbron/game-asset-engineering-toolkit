@@ -106,3 +106,7 @@ Related references: [see-through-acceptance](see-through-acceptance.md), [see-th
 Scripts: `scripts/seethrough_alpha_bitmask_generator.py`, `scripts/seethrough_bayer_dither_simulator.py`, `scripts/seethrough_radius_scaler.py`, `scripts/seethrough_spritesheet_border_checker.py`, `scripts/test_seethrough.py`.
 
 Templates and data: `tools/see-through-SeeThrough2D.cs`, `tools/see-through-SeeThroughDither.shader`, `tools/see-through-SeeThroughFlat.shader`, `tools/see-through-SeeThroughFlatColor.shader`, `tools/see-through-SeeThroughOccluder.cs`, `tools/see-through-SeeThroughOutline.shader`, `tools/see-through-SeeThroughOutline.skillset.shader`, `tools/see-through-SeeThroughWindow.hlsl`, `tools/see-through-SeeThroughWindow.shader`, `tools/see-through-flat_color.frag`, `tools/see-through-flat_color.gdshader`, `tools/see-through-outline.gdshader`, `tools/see-through-outline_1px.frag`, `tools/see-through-presets.json`, `tools/see-through-see-through.mjs`, `tools/see-through-see-through.test.mjs`, `tools/see-through-see_through.gd`, `tools/see-through-see_through.gdshader`, `tools/see-through-see_through_debug_cycler.gd`, `tools/see-through-see_through_dither.frag`, `tools/see-through-see_through_math.gd`, `tools/see-through-see_through_scaled.gdshader`.
+
+## Source
+
+The technique comes from SpriteCook's guide [2D see-through: fade, dither, cutout, silhouette](https://www.spritecook.ai/blog/2d-see-through-fade-dither-cutout-silhouette). Read it for pictures and demos.

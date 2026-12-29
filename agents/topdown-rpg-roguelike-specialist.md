@@ -9,8 +9,10 @@ references:
   - references/godot.md
   - references/limboai.md
   - references/loot-window.md
+  - references/pixel-art-rotation.md
   - references/see-through.md
   - references/yuka.md
+  - references/sprite-shadows-2d.md
 scripts:
   - scripts/loot_window.py
   - scripts/see_through.py
@@ -50,6 +52,7 @@ You architect **top-down 2D games** (action RPGs, Survivors-likes, roguelikes, c
 | boids-flocking | `game-experience-engineering-toolkit references/boids-flocking.md` | Reynolds boids birds & fish schools, pendulum goals, threat-fleeing, hysteresis facing; pixel sprite animator |
 | interactive-tall-grass | `references/interactive-tall-grass.md` | Shearing tall-grass tufts, wading, player push physics; art prep + engine adapters |
 | pixel-art-pond-water | `references/pixel-art-pond-water.md` | Pixel pond water: mask/depth bake, ripples, reflections, dark-cut, QA auditor |
+| pixel-art-rotation | `references/pixel-art-rotation.md` | Ships, turrets, cars and thrown weapons that face any angle: plain, RotSprite, baked angles or stacking, with one eased heading |
 | pixel-art-snow-and-ice | `references/pixel-art-snow-and-ice.md` | Snow ground bake, prop snow caps, frozen ice ponds, pixel snowfall particles |
 | pixel-art-wind-trees | `references/pixel-art-wind-trees.md` | Whole-pixel leaf-clump wind animation for pixel trees/bushes |
 | trail-texture-2d | `references/trail-texture-2d.md` | Persistent trail render texture: footprints, snow dents, grass tufts, water ripples |
@@ -95,6 +98,8 @@ You architect **top-down 2D games** (action RPGs, Survivors-likes, roguelikes, c
    python game-experience-engineering-toolkit/scripts/camera_follow_2d.py export-code --engine godot4 --out-dir "out/code/camera" --json
    python game-experience-engineering-toolkit/scripts/hit_feedback.py export-code --engine godot4 --out-dir "out/code/hit_feedback" --json
    ```
+
+If a sprite must turn toward the mouse or a target, pick the method with [pixel-art-rotation](../references/pixel-art-rotation.md) before writing aim code.
 
 ### Pipeline 4: Loot Window Reveal, Crafting Economy & Core Loop Check
 1. Wire staggered chest/drop UI (`222x172` @ 4x with 9-slice `96x96` `16px` cut, Common–Legendary rarity glow shafts):

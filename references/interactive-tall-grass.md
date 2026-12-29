@@ -77,3 +77,7 @@ Related references: [interactive-tall-grass-physics-and-wading-spec](interactive
 Scripts: `scripts/grass_param_scaler.py`, `scripts/grass_patch_layout_generator.py`, `scripts/grass_tuft_palette_tool.py`, `scripts/tall_grass_simulator.py`, `scripts/test_grass.py`.
 
 Templates and data: `tools/interactive-tall-grass-TallGrassController.cs`, `tools/interactive-tall-grass-TallGrassShear.shader`, `tools/interactive-tall-grass-agent-prompt.md`, `tools/interactive-tall-grass-tall_grass.gd`, `tools/interactive-tall-grass-tall_grass_core.ts`, `tools/interactive-tall-grass-tall_grass_patch_setup.gd`, `tools/interactive-tall-grass-test_tall_grass.gd`, `tools/interactive-tall-grass-wading.gd`.
+
+## Source
+
+SpriteCook covers this technique in [Interactive tall grass](https://www.spritecook.ai/blog/interactive-tall-grass-top-down-pixel-art), with pictures and tested code. Credit to its authors.

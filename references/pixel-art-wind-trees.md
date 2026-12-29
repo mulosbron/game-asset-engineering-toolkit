@@ -140,3 +140,7 @@ meadow streaks (grass turns one flat shade lighter where a gust passes).
 Scripts: `scripts/test_wind.py`, `scripts/wind_split_tree.py`.
 
 Templates and data: `tools/pixel-art-wind-trees-row_bend.gdshader`, `tools/pixel-art-wind-trees-wind.gd`, `tools/pixel-art-wind-trees-wind_tree.gd`.
+
+## Source
+
+SpriteCook covers this technique in [Pixel art trees in the wind](https://www.spritecook.ai/blog/pixel-art-trees-wind-animation), with pictures and tested code. Credit to its authors.

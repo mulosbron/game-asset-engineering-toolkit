@@ -5,6 +5,8 @@ references:
   - references/godot.md
   - references/pixel-perfect.md
   - references/web-2d-games.md
+  - references/sprite-shadows-2d.md
+  - references/color-cycled-lava.md
 scripts:
   - scripts/pixel_perfect.py
 related_toolkits:

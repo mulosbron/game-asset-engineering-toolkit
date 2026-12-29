@@ -90,3 +90,7 @@ Related references: [pixel-art-snow-and-ice-math-and-palettes](pixel-art-snow-an
 Scripts: `scripts/snow_generate_demo_scene.py`, `scripts/snow_ice_baker.py`, `scripts/snow_verify_winter_bake.py`.
 
 Templates and data: `tools/pixel-art-snow-and-ice-PixelIce.shader`, `tools/pixel-art-snow-and-ice-PixelSnow.shader`, `tools/pixel-art-snow-and-ice-PixelSnowBaker.cs`, `tools/pixel-art-snow-and-ice-PixelSnowfall.cs`, `tools/pixel-art-snow-and-ice-agent-prompt.md`, `tools/pixel-art-snow-and-ice-ice.gdshader`, `tools/pixel-art-snow-and-ice-palette-and-config.json`, `tools/pixel-art-snow-and-ice-shadows.gdshader`, `tools/pixel-art-snow-and-ice-snow.gdshader`, `tools/pixel-art-snow-and-ice-snow_bake.gd`, `tools/pixel-art-snow-and-ice-snowfall.gd`, `tools/pixel-art-snow-and-ice-winter_controller.gd`.
+
+## Source
+
+The technique comes from SpriteCook's guide [2D pixel art snow and ice](https://www.spritecook.ai/blog/2d-pixel-art-snow-and-ice). Read it for pictures and demos.

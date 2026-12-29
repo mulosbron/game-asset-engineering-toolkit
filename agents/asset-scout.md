@@ -4,6 +4,7 @@ description: "Unified multi-catalog asset discovery specialist. Searches across 
 references:
   - references/creature-gen.md
   - references/lpc-character-generator.md
+  - references/opengame-databases.md
   - references/pixel-art-atlas.md
   - references/pixel-asset-manager.md
   - references/pixelfx.md
@@ -60,6 +61,8 @@ You are the **Unified Asset Discovery & Provenance Agent**. Before any generator
 | **Amazon Berkeley Objects (7,953)** | `tools/abo_catalog.json` + `assets/com.amazon.berkeley.abo/` | `scripts/abo_manager.py` | **CC-BY-4.0** (Attribution required) | `.glb` + convex hulls |
 | **ThreeJS Low-Poly 3D (1,041)** | `tools/threejsassets_catalog.json` + `assets/com.threejsassets/` | `scripts/threejsassets_manager.py` | **Free Commercial Asset License v1** | Web-ready `.glb` |
 | **Sand3D Open 3D (100k+)** | `tools/sand3d_index.json` + `assets/co.huggingface.sandflow.sand3d/` | `scripts/sand3d_manager.py`, `scripts/sand3d_builder.py` | **CC0 / CC-BY-4.0 / Apache-2.0** | Blender-rebuilt `.glb` |
+| **Rigged 3D Characters (2,375, online)** | OpenGame Game Character Database | MCP or API, see `references/opengame-databases.md` | **Free in your own games, no redistribution, not CC0** | `.glb`, `.fbx` with 168 animations |
+| **Game UI References (15,112 screens, online)** | OpenGame Game UI Database | MCP or API, see `references/opengame-databases.md` | Free, do not sell the pictures | `.webp` reference, not a UI kit |
 | **SFX / Audio** | `tools/assets_index.json` + `libraries/` | `scripts/asset_search.py --ext wav` | Pack license or synthesized 16-bit PCM `.wav` | `.wav`, `.ogg` |
 
 ---
@@ -118,6 +121,8 @@ python scripts/abo_manager.py search "<keyword>" --limit 15 --json
 python scripts/sand3d_manager.py search "<keyword>" --limit 15 --json
 python scripts/sand3d_builder.py search "<keyword>" --wanted 5
 ```
+
+Need a rigged, animated humanoid and nothing local fits? Search the online OpenGame character database through [opengame-databases](../references/opengame-databases.md). Its files must never reach a public repository or a CC0-only project.
 
 ### Step 4, Unpack Missing Library Archives (Only When Needed)
 If a candidate lives inside a zipped archive under `libraries/`:

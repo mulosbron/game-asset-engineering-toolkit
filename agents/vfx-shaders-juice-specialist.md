@@ -10,6 +10,9 @@ references:
   - references/see-through.md
   - references/three-quarks.md
   - references/vfx-forge.md
+  - references/additive-blending-2d.md
+  - references/color-cycled-lava.md
+  - references/radiance-cascades-2d.md
 scripts:
   - scripts/effekseer_tool.py
   - scripts/gamedev_vfx_rig_mcp.py
