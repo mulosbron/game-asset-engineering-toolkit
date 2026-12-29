@@ -14,6 +14,8 @@ references:
   - references/mode-7-floor.md
   - references/sprite-stacking-3d-rotation.md
   - references/sprite-shadows-2d.md
+  - references/susuki.md
+  - references/ply2d.md
 scripts:
   - scripts/godot_pixel_tool.py
   - scripts/normal_map_gen.py
@@ -34,6 +36,8 @@ You handle the **four major non-isometric 2.5D visual architectures**-ensuring G
 |---|---|---|
 | **A. Fake-3D Top-Down Puppet** | `Node2D` Y-sorted 2D rig + `RemoteTransform2D` + procedural tilt/squash | `references/godot-fake-3d-character.md` |
 | **B. Sprite Stacking (Fake Voxel)** | Multi-layer ground-first `slices_strip.png` rotated & stacked vertically per px | `references/sprite-stacking.md` + `scripts/sprite_stacker.py` |
+| **B2. Sprite Stack Game from Zero** | Rust and WebGPU engine made for coding agents | `references/susuki.md`, for new games only |
+| **B3. Stack from a 3D File, or on a Web Page** | `.glb`, `.obj`, `.vox` or `.aseprite` to slices, 16-direction sheet, web drawing | `references/ply2d.md` |
 | **C. HD-2D (Octopath-Style)** | `Node3D` low-poly Nearest terrain + camera-facing `Sprite3D` cards + sprite-shaped shadows + DoF | `references/hd2d-billboards.md`, `references/godot-pixel-pipeline.md` + `scripts/godot_pixel_tool.py --mode topdown` |
 | **D. 2.5D Retro FPS (Doom / PSX)** | `Node3D` inside `SubViewport` (`stretch_shrink`) + `psx_retro.gdshader` | `scripts/godot_pixel_tool.py --mode fps` + `export-shaders` |
 

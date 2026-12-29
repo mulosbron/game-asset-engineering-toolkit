@@ -79,7 +79,7 @@ Editor: Display > Window > Size and Stretch (Mode `viewport`, Scale Mode `intege
 4.2+), Rendering > Textures > Canvas Textures > Default Texture Filter `Nearest`,
 Rendering > 2D > Snap (both snap options on). Sprites imported Lossless; fonts
 Antialiasing None. With those, the engine does integer scaling for you. See
-`references/godot-setup.md` and the audit script `scripts/pixel_audit.gd`:
+`references/pixel-perfect-godot-setup.md` and the audit script `tools/pixel-perfect-pixel_audit.gd`:
 
 ```
 for line in PixelAudit.audit(get_tree().root): print(line)
@@ -90,7 +90,7 @@ for line in PixelAudit.audit(get_tree().root): print(line)
 Every sprite: Filter Mode Point (no filter), Compression None, Generate Mip Maps
 off, same Pixels Per Unit everywhere. A Pixel Perfect Camera component set to the base
 resolution and same PPU. Anti-aliasing off (Quality settings or URP asset). See
-`references/unity-setup.md`.
+`references/pixel-perfect-unity-setup.md`.
 
 ### Custom engine / web
 
@@ -110,7 +110,7 @@ target once at `scale` with nearest sampling at `(bar_x, bar_y)`. On a canvas:
 
 ## Audit a running scene (Godot)
 
-`scripts/pixel_audit.gd` walks a scene and lists exactly what breaks the rules:
+`tools/pixel-perfect-pixel_audit.gd` walks a scene and lists exactly what breaks the rules:
 own filter not Nearest, sprite/tilemap total scale != 1 (flips fine), rotation not
 in 90-degree steps, camera zoom not whole, antialiased label font. Tested in Godot
 4.6 on a scene with one clean sprite and one offender per rule, it lists exactly the

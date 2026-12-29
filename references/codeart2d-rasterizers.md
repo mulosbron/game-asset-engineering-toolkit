@@ -29,13 +29,13 @@ Rules the library follows ([codeart_core.py](../scripts/codeart_core.py)):
   there hands off to an open browser session and prints nothing useful. As root on Linux
   (CI containers) it adds `--no-sandbox`.
 - With no backend at all, rendering fails with the pip command above instead of a
-  traceback; `svg_render.py lint` and the PixelSpec tools keep working.
+  traceback; `codeart_svg_render.py lint` and the PixelSpec tools keep working.
 
 ## Doctor
 
 ```text
-python "<skill-dir>/scripts/svg_render.py" doctor --report out/doctor.json
-python "<skill-dir>/scripts/svg_render.py" doctor --backend resvg_py
+python "<skill-dir>/scripts/codeart_svg_render.py" doctor --report out/doctor.json
+python "<skill-dir>/scripts/codeart_svg_render.py" doctor --backend resvg_py
 ```
 
 The doctor renders the conformance corpus on every available backend (or only the

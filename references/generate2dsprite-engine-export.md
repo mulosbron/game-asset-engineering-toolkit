@@ -1,23 +1,23 @@
 # Engine export and runtime playback
 
-`scripts/sprite_export_engine.py` turns built clips (`animation-clips.json` from `build_animation_clips.py`, schema v1 or v2) into engine files: an Aseprite-style JSON atlas, Godot 4 SpriteFrames, and a Godot Sprite3D package. It never changes pixels, timing or the anchor; it only lays them out for each engine and proves the layout by reading it back.
+`scripts/sprite_export_engine.py` turns built clips (`animation-clips.json` from `sprite_build_animation_clips.py`, schema v1 or v2) into engine files: an Aseprite-style JSON atlas, Godot 4 SpriteFrames, and a Godot Sprite3D package. It never changes pixels, timing or the anchor; it only lays them out for each engine and proves the layout by reading it back.
 
-> **Not verified in editors.** These exports have not been imported into Aseprite, Godot 4, Phaser, PixiJS or Unity by this reference. `export_engine.py` proves parse-level round trips only (see QA below). Import once by hand in each target engine and check the anchor, timing and loops before calling a pipeline compatible.
+> **Not verified in editors.** These exports have not been imported into Aseprite, Godot 4, Phaser, PixiJS or Unity by this reference. `sprite_export_engine.py` proves parse-level round trips only (see QA below). Import once by hand in each target engine and check the anchor, timing and loops before calling a pipeline compatible.
 
 ## Commands
 
 Run from the project root. Outputs go to a new directory inside the project; an existing directory is refused.
 
 ```bash
-python "<skill-dir>/scripts/export_engine.py" --clips out/hero-clips/animation-clips.json --target all --output-dir out/hero-engine
-python "<skill-dir>/scripts/export_engine.py" --clips out/hero-clips/animation-clips.json --target aseprite-json --output-dir out/hero-aseprite --sampling nearest
-python "<skill-dir>/scripts/export_engine.py" --clips out/hero-clips/animation-clips.json --target godot-spriteframes --output-dir out/hero-godot --godot-fps 12
-python "<skill-dir>/scripts/export_engine.py" --clips out/hero-clips/animation-clips.json --target godot-sprite3d --output-dir out/hero-3d --world-height 1.7 --billboard fixed-y
+python "<skill-dir>/scripts/sprite_export_engine.py" --clips out/hero-clips/animation-clips.json --target all --output-dir out/hero-engine
+python "<skill-dir>/scripts/sprite_export_engine.py" --clips out/hero-clips/animation-clips.json --target aseprite-json --output-dir out/hero-aseprite --sampling nearest
+python "<skill-dir>/scripts/sprite_export_engine.py" --clips out/hero-clips/animation-clips.json --target godot-spriteframes --output-dir out/hero-godot --godot-fps 12
+python "<skill-dir>/scripts/sprite_export_engine.py" --clips out/hero-clips/animation-clips.json --target godot-sprite3d --output-dir out/hero-3d --world-height 1.7 --billboard fixed-y
 ```
 
 In Claude Code, `<skill-dir>` is `${CLAUDE_SKILL_DIR}`. On success the tool prints one JSON line with `status`, `output`, `metadata` (the `engine-export.json` path), `targets`, `clips`, `frames` and `pages`. Errors print `error: ...` and exit 1 (a mistyped option exits 2 with argparse's usage line), and nothing is published.
 
-Export the **built** manifest. A clips input manifest (`clips.json`) is refused with a pointer to `build_animation_clips.py`, which resolves names, ticks and pingpong into explicit frames and integer milliseconds first.
+Export the **built** manifest. A clips input manifest (`clips.json`) is refused with a pointer to `sprite_build_animation_clips.py`, which resolves names, ticks and pingpong into explicit frames and integer milliseconds first.
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -102,7 +102,7 @@ Record what you imported and in which engine version before claiming support in 
 
 ## Runtime playback
 
-The video2dsprite skill ships DOM-free runtime helpers in its `references/runtime/forge-runtime.mjs` (with the packed-alpha WebGL compositor beside it). They read `engine-export.json` clips, `animation-clips.json` clips and video `animation.json` 2.0/3.0 alike (`normalizeClip`), and work for sprite sheets too.
+The video2dsprite skill ships DOM-free runtime helpers in its `tools/video2dsprite-forge-runtime.mjs` (with the packed-alpha WebGL compositor beside it). They read `engine-export.json` clips, `animation-clips.json` clips and video `animation.json` 2.0/3.0 alike (`normalizeClip`), and work for sprite sheets too.
 
 - **Distance-driven walk.** Drive the gait phase from distance actually travelled, never from the wall clock: feed the position after collision to `TravelMeter`, then `walkPlayback(clip, meter.distance, speed)` or `gaitFrame(distance, stride, frames)`. Both share one phase, so a blocked actor keeps its pose and a video walk and a sheet walk stay in step. The travel per loop is `stride_world_units` (sprite clips, per clip cycle) or `strideWorldUnits x cycles` (video). Enter on `entry_frame` with `phaseOffset(distance, loopDistance, entryPhase(clip))`.
 - **Transitions.** `transitionHint(clip, to)` gives the entry frame and dissolve time from the clip's `transition_hints` (legacy `transitions` items with `to` still count). `ditherDissolve(progress, x, y)` keeps the outgoing pose's pixel at sprite-local `(x, y)` while true; draw the incoming pose underneath (`ditherDissolvePixels` does this on pixel arrays). Mode `premultiplied` uses `premultipliedMix`.

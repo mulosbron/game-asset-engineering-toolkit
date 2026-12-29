@@ -1,9 +1,9 @@
-# route_media.py: one command for every generated image or clip
+# media2d_route_media.py: one command for every generated image or clip
 
 `scripts/media2d_route_media.py` is the single entry point the Forge skills (and their pipeline scripts)
 call for generated art. It picks the route, sends the request, and prints one JSON line. The
-lower-level tools stay available: [`generate_media.py`](generate2dmedia-api-usage.md) for the paid APIs and
-[`cli_media.py`](generate2dmedia-cli-routes.md) for the local CLIs.
+lower-level tools stay available: [`media2d_generate_media.py`](generate2dmedia-api-usage.md) for the paid APIs and
+[`media2d_cli_media.py`](generate2dmedia-cli-routes.md) for the local CLIs.
 
 ## Route order (owner decision 2026-10-06)
 
@@ -56,14 +56,14 @@ repeated.
 ## Commands
 
 ```bash
-python "<skill-dir>/scripts/route_media.py" resolve --kind image
-python "<skill-dir>/scripts/route_media.py" resolve --kind image --references 2 --tier hero
-python "<skill-dir>/scripts/route_media.py" image --prompt-file prompts/master.txt --reference art/identity.png --reference art/peer.png --size 1024x1024 --out-dir outputs/hero-master
-python "<skill-dir>/scripts/route_media.py" image --prompt-file prompts/master.txt --reference art/identity.png --route gemini --tier hero --out-dir outputs/hero-master-pro
-python "<skill-dir>/scripts/route_media.py" image --prompt-file prompts/gem.txt --reference art/identity.png --route antigravity-cli --out-dir outputs/gem
-python "<skill-dir>/scripts/route_media.py" video --prompt-file prompts/idle.txt --reference art/hero-master.png --last-frame art/hero-master.png --duration 6 --resolution 720p --out-dir outputs/hero-idle
-python "<skill-dir>/scripts/route_media.py" video --prompt-file prompts/attack.txt --reference art/hero-master.png --last-frame art/hero-master.png --route fal:fal-ai/veo3.1/first-last-frame-to-video --provider-option fal:safety_tolerance="5" --out-dir outputs/hero-attack
-python "<skill-dir>/scripts/route_media.py" video --prompt-file prompts/run.txt --reference art/hero-master.png --tier draft --out-dir outputs/hero-run --dry-run
+python "<skill-dir>/scripts/media2d_route_media.py" resolve --kind image
+python "<skill-dir>/scripts/media2d_route_media.py" resolve --kind image --references 2 --tier hero
+python "<skill-dir>/scripts/media2d_route_media.py" image --prompt-file prompts/master.txt --reference art/identity.png --reference art/peer.png --size 1024x1024 --out-dir outputs/hero-master
+python "<skill-dir>/scripts/media2d_route_media.py" image --prompt-file prompts/master.txt --reference art/identity.png --route gemini --tier hero --out-dir outputs/hero-master-pro
+python "<skill-dir>/scripts/media2d_route_media.py" image --prompt-file prompts/gem.txt --reference art/identity.png --route antigravity-cli --out-dir outputs/gem
+python "<skill-dir>/scripts/media2d_route_media.py" video --prompt-file prompts/idle.txt --reference art/hero-master.png --last-frame art/hero-master.png --duration 6 --resolution 720p --out-dir outputs/hero-idle
+python "<skill-dir>/scripts/media2d_route_media.py" video --prompt-file prompts/attack.txt --reference art/hero-master.png --last-frame art/hero-master.png --route fal:fal-ai/veo3.1/first-last-frame-to-video --provider-option fal:safety_tolerance="5" --out-dir outputs/hero-attack
+python "<skill-dir>/scripts/media2d_route_media.py" video --prompt-file prompts/run.txt --reference art/hero-master.png --tier draft --out-dir outputs/hero-run --dry-run
 ```
 
 | Option | Meaning |
@@ -153,7 +153,7 @@ agy uses its own default); `providers.order` is one list for both kinds or one p
 On macOS and Linux keep the file private (`chmod 600`; the doctor warns otherwise). Keys are read
 in-process only: they are never printed, logged, written, passed on a command line or given to a
 child process, and a Codex, Antigravity or Grok CLI sign-in is never used as an API key. A provider never falls
-back to another provider's key. `forge_doctor.py` reports each provider as configured yes or no
+back to another provider's key. `media2d_forge_doctor.py` reports each provider as configured yes or no
 (`apiKeys`, `providers`), never a key, and shows the resolved order (`routeOrder`).
 
 ## What each provider supports
@@ -178,12 +178,12 @@ artifact hash). There is no cap unless one is asked for: `--budget-usd`, `--max-
 `FORGE_MAX_PAID_REQUESTS`, and for the local routes `FORGE_SESSION_IMAGES` /
 `FORGE_SESSION_VIDEOS` (window `FORGE_SESSION_HOURS`, default 12). An identical earlier request is
 not refused: a new `--out-dir` is a new take, and `receipt.attempt` counts the takes.
-`python "<skill-dir>/scripts/media_ledger.py" summary` shows the totals.
+`python "<skill-dir>/scripts/media2d_media_ledger.py" summary` shows the totals.
 
 ## Test seam
 
-When `FORGE_ROUTE_MEDIA_FAKE` names a script, `route_media.py` parses and checks the command as
+When `FORGE_ROUTE_MEDIA_FAKE` names a script, `media2d_route_media.py` parses and checks the command as
 usual (files exist, `--out-dir` is new, values in range) and then runs `python <script> <the same
 arguments>`, returning the script's output and exit code unchanged. Tests of the skills that call
-`route_media.py` use it to fake generation: the fake writes `generated.png` or `generated.mp4`
+`media2d_route_media.py` use it to fake generation: the fake writes `generated.png` or `generated.mp4`
 into `--out-dir` and prints the success line, or prints the no-route line and exits 3.

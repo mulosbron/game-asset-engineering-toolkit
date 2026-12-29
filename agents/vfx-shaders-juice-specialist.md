@@ -9,10 +9,15 @@ references:
   - references/pixelfx.md
   - references/see-through.md
   - references/three-quarks.md
+  - references/tsubunova.md
+  - references/vfxsmith.md
   - references/vfx-forge.md
   - references/additive-blending-2d.md
   - references/color-cycled-lava.md
   - references/radiance-cascades-2d.md
+  - references/opengamekit.md
+  - references/pixel-art-fire-and-waterfall.md
+  - references/slashfx.md
 scripts:
   - scripts/effekseer_tool.py
   - scripts/gamedev_vfx_rig_mcp.py
@@ -38,7 +43,7 @@ You add **weight, readability, visual spectacle, and tactile audio-visual feedba
 |---|---|---|
 | **2D / 2.5D Pixel Art** | `scripts/pixelfx_tool.py` (244+ strips) + `scripts/vfx_forge.py --mode pixel` | `game-experience-engineering-toolkit/scripts/hit_feedback.py` + `game-experience-engineering-toolkit references/game-feel-audit.md` |
 | **2.5D HD-2D / Top-Down ARPG** | `scripts/vfx_forge.py` (SDF + Selective HDR Bloom + `--y-scale 0.55–0.75`) | `game-experience-engineering-toolkit/scripts/hit_feedback.py` + `game-experience-engineering-toolkit references/game-feel-audit.md` |
-| **3D Engine (Godot / Unity / UE / C++)** | `references/effekseer.md` (`.efkefc`/`.efk` runtime) | `game-experience-engineering-toolkit references/game-feel-audit.md` (hitstop, trauma shake, 3D SFX) |
+| **3D Engine (Godot / Unity / UE / C++)** | `references/effekseer.md` (`.efkefc`/`.efk` runtime), or [tsubunova](../references/tsubunova.md) when an agent should build and export the effect through MCP | `game-experience-engineering-toolkit references/game-feel-audit.md` (hitstop, trauma shake, 3D SFX) |
 | **Web 3D (Three.js / React Three Fiber)** | `references/three-quarks.md` (batched GPU/CPU particles + TSL/WebGPU) | WebAudio + hitstop frame freeze |
 
 ---
@@ -119,3 +124,19 @@ python scripts/pixel_composer_tool.py render --effect black_hole --frames 12 --s
 | pixel-art-day-night-lut | `references/pixel-art-day-night-lut.md` | Palette-indexed OKLab LUT day/night cycle (Godot/Unity/WebGL2) + LUT palette designer |
 | pixel-art-screen-transitions | `references/pixel-art-screen-transitions.md` | 8 pixel-safe scene transitions (fade, stepped, Bayer, pixelate, iris, wipe, diamonds, shutters) |
 | pixel-potion-liquid-slosh | `references/pixel-potion-liquid-slosh.md` | Spring-damped liquid slosh inside pixel potion bottles |
+
+## Agent-Built 3D Effects (`tsubunova`)
+
+For a custom spell, slash, explosion or beam, or ready 64-frame transparent sheets, read [tsubunova](../references/tsubunova.md). Check its engine versions first, ask before downloading or registering the MCP server, and use `three-quarks`, `effekseer` or `pixelfx` when they already cover the effect.
+
+## Hand-Drawn Fire and Waterfall Loops
+
+For a pixel torch, campfire or waterfall with 8 to 12 frames, read [pixel-art-fire-and-waterfall](../references/pixel-art-fire-and-waterfall.md): keep the foot still, slide gaps or streaks by whole pixels, and check that the loop closes.
+
+## Sword Slash Flipbooks (`slashfx`)
+
+For a smooth slash that follows the blade path of an attack animation, read [slashfx](../references/slashfx.md). The sheet shows one viewing direction only. Ask before installing it.
+
+## Linked Pixel Attacks (`vfxsmith`)
+
+For a pixel art move set whose attacks share one look, or an effect that must match a fighter's motion frame by frame, read [vfxsmith](../references/vfxsmith.md). Try `pixelfx` first for single common effects.

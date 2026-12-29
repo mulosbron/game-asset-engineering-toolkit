@@ -48,7 +48,7 @@ Do not embed textures in the GLB, and keep cameras, lights and helper empties ou
 | Situation | Fix | Tool |
 |---|---|---|
 | No UVs, or fully overlapping | Re-unwrap | xatlas, Smart UV Project |
-| Uneven sharpness | Set common texel density | `texel_blender.py` |
+| Uneven sharpness | Set common texel density | `harmonizer_texel_blender.py` |
 | Many small props sharing one material | Atlas with 4-8 px padding and dilation | Pack Islands, UVPackmaster |
 | Hero or close-up asset | Manual unwrap | Blender |
 

@@ -14,7 +14,7 @@ Automate repeatable pixel-art asset conversion, palette locking, sprite sheet ex
 ## Steps
 
 1. Keep source files (`.aseprite`, `.blend`, `.psd`) in `res://assets/raw/` with an empty `.gdignore` file.
-2. Export from external tools cleanly (see `references/external-exports.md`):
+2. Export from external tools cleanly (see `references/godot-pixel-pipeline-external-exports.md`):
 
    - **Aseprite**: Use `Indexed` color mode locked to the project palette, export PNG only, keep Extrude off, and run `tools/godot-pixel-pipeline-aseprite_export.sh` for repeatable CLI builds.
    - **Blender**: Export as glTF Binary (`.glb`) with UVs + Normals enabled, PNG image format, `+Y Up`, optional Vertex Colors, and consistent texel density across UV islands (1-2 px island padding).

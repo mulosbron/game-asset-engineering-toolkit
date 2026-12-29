@@ -9,7 +9,7 @@ finish quantize it.
 
 ## Master still: flat lineless art
 
-`master_still.py generate --finish hibit ...` sets the style line: lineless shapes with no outline, every
+`sprite_master_still.py generate --finish hibit ...` sets the style line: lineless shapes with no outline, every
 material in at most 3 flat tones (highlight, base, shadow), cool purple-leaning shadows and warm highlights,
 crisp angular light and shadow shapes, a bold readable silhouette, no gradients, airbrush, texture noise,
 dithering or pixel grid. Keep the usual rules: flat key (`--key green` or `blue` for purple and pink designs),
@@ -17,7 +17,7 @@ no FX in the still, nothing touching an edge.
 
 ## Animate and finish (video2dsprite)
 
-`sprite_set.py plan --master <master.json> --finish hibit` (the master's finish is the default): 80 px hero
+`video2d_sprite_set.py plan --master <master.json> --finish hibit` (the master's finish is the default): 80 px hero
 body height (a boss twice that; give mobs `--target-height` from the master framing, for example
 471/788 x 80 = 48 px for a small mob), 12 fps, the motion prompt keeps the "clean flat lineless cel-shaded"
 look, no colour lock. One clip of one action:
@@ -38,7 +38,7 @@ The outline colour is taken from the image, never a fixed signature colour; a st
 `--outline #RRGGBB`. `palette.json` names it `"outline"`, so every other clip of the character reuses the same
 palette and outline with `--palette <first clip>/palette.json` (sprite_set does this from the scale-reference
 action). The finished frames are palette-exact with binary alpha: draw them with nearest sampling at whole
-zoom (`engine_export.py package --pixel-art --sampling nearest`). `finish.json` `hibit` records the numbers;
+zoom (`video2d_engine_export.py package --pixel-art --sampling nearest`). `finish.json` `hibit` records the numbers;
 `qa.flipsPerPair.noiseReduction` compares the held majority with the same majority without hysteresis.
 
 ## Plates (generate2dmap)
@@ -54,7 +54,7 @@ lamps) can merge into a bigger colour cluster: put them back as FX.
 Hibit games take their effects from one of two routes. Ask the machine first; a route the user names wins:
 
 ```
-python "<skill-dir>/scripts/fx_pixelfx.py" check [--pixelfx <checkout>]
+python "<skill-dir>/scripts/sprite_fx_pixelfx.py" check [--pixelfx <checkout>]
 ```
 
 It prints `"route": "pixelfx"` when a pixelfx checkout (`--pixelfx` or `PIXELFX_DIR`) and Node.js 18+ are found,
@@ -75,8 +75,8 @@ the hibit look. It is a separate MIT project, not part of the Forge, and its eff
 you show them. Install it yourself (`git clone https://github.com/patch-gg/pixelfx`, Node.js 18+), then:
 
 ```
-python "<skill-dir>/scripts/fx_pixelfx.py" list arcane --pixelfx <checkout>
-python "<skill-dir>/scripts/fx_pixelfx.py" render --pixelfx <checkout> --id arcane/star-fall \
+python "<skill-dir>/scripts/sprite_fx_pixelfx.py" list arcane --pixelfx <checkout>
+python "<skill-dir>/scripts/sprite_fx_pixelfx.py" render --pixelfx <checkout> --id arcane/star-fall \
     --ramp "#2a1640,#7b4fb0,#f2c84b,#fff6c8" --snap <character>/palette.json --output-dir <new>
 ```
 
@@ -95,11 +95,11 @@ Pixel font in its gallery is not MIT and is never used.
    the 4 phases (for an impact: contact flash, wide burst with a ring, peak burst with sparkles, fading sparkles),
    each frame centred in its quarter inside the middle 70 percent with one scale and one centre point, the same
    flat lineless 3-tone style as the master and the character's palette colours by hex, solid opaque shapes on a
-   flat key, no text, no ground. Generate it with `route_media.py image`.
+   flat key, no text, no ground. Generate it with `media2d_route_media.py image`.
 2. Key and register with one scale and one offset for every frame, so a burst grows and a poof spreads as drawn:
    `generate2dsprite.py process --input <sheet> --target asset --mode sheet --rows 2 --cols 2 --scale-strategy
    registered --cell-size 512 --output-dir <new>`. (`fit` and `preserve` re-centre each frame: the effect jumps.)
-3. Make the pixels: `hibit_fx.py pixelize --frames <process output> --target-px 60 --palette <character
+3. Make the pixels: `sprite_hibit_fx.py pixelize --frames <process output> --target-px 60 --palette <character
    palette.json> --anchor bottom --frame-ms 85 --output-dir <new>`. One union crop and one scale, every output
    pixel the palette colour covering most of its cell, sparkles kept, binary alpha; `--anchor center` for sparks,
    projectiles and pickups, `bottom` for impacts and floor poofs; `--loop` for projectiles and pickups.

@@ -3,10 +3,10 @@
 Four tools turn map data into engine files or check it before art is made. Run them from the project root; outputs go to a new folder inside the project. In Claude Code `<skill-dir>` is `${CLAUDE_SKILL_DIR}`.
 
 ```text
-python "<skill-dir>/scripts/export_godot.py" --bundle maps/town/map-bundle.json --output-dir build/town-godot --name town
-python "<skill-dir>/scripts/export_ldtk.py" --bundle maps/town/map-bundle.json --output-dir build/town-ldtk --name town
-python "<skill-dir>/scripts/validate_chunks.py" --chunks maps/dungeon/room-chunks.json --output-dir maps/dungeon/qa/chunks-v1
-python "<skill-dir>/scripts/validate_layout.py" --layout maps/levee/layout.json --output-dir maps/levee/qa/layout-v1
+python "<skill-dir>/scripts/map2d_export_godot.py" --bundle maps/town/map-bundle.json --output-dir build/town-godot --name town
+python "<skill-dir>/scripts/map2d_export_ldtk.py" --bundle maps/town/map-bundle.json --output-dir build/town-ldtk --name town
+python "<skill-dir>/scripts/map2d_validate_chunks.py" --chunks maps/dungeon/room-chunks.json --output-dir maps/dungeon/qa/chunks-v1
+python "<skill-dir>/scripts/map2d_validate_layout.py" --layout maps/levee/layout.json --output-dir maps/levee/qa/layout-v1
 ```
 
 Every tool prints one ASCII JSON line with its status and paths, prints `error: ...` on stderr and exits 1 on failure (2 on a usage error), and refuses an existing `--output-dir`. The exporters publish nothing when the read-back QA fails; `--strict-qc` also refuses their warnings (things outside the world, rounded LDtk positions). The validators print only the summary without `--output-dir`; with it they publish the report and debug image even for a failing level (exit 4), unless `--strict-qc` is given (exit 1, nothing published). JSON inputs are read as UTF-8 with an optional BOM; NaN, Infinity and duplicate keys are refused.

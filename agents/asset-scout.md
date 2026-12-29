@@ -5,12 +5,19 @@ references:
   - references/creature-gen.md
   - references/lpc-character-generator.md
   - references/opengame-databases.md
+  - references/tsubunova.md
+  - references/pixel-grove.md
+  - references/opengamekit.md
   - references/pixel-art-atlas.md
   - references/pixel-asset-manager.md
   - references/pixelfx.md
   - references/polyspoon.md
   - references/sand3d-to-roblox.md
   - references/vfx-forge.md
+  - references/simready-assets.md
+  - references/game-assets-mcp.md
+  - references/game-tool-stack.md
+  - references/comfyui.md
 scripts:
   - scripts/abo_manager.py
   - scripts/asset_search.py
@@ -63,6 +70,12 @@ You are the **Unified Asset Discovery & Provenance Agent**. Before any generator
 | **Sand3D Open 3D (100k+)** | `tools/sand3d_index.json` + `assets/co.huggingface.sandflow.sand3d/` | `scripts/sand3d_manager.py`, `scripts/sand3d_builder.py` | **CC0 / CC-BY-4.0 / Apache-2.0** | Blender-rebuilt `.glb` |
 | **Rigged 3D Characters (2,375, online)** | OpenGame Game Character Database | MCP or API, see `references/opengame-databases.md` | **Free in your own games, no redistribution, not CC0** | `.glb`, `.fbx` with 168 animations |
 | **Game UI References (15,112 screens, online)** | OpenGame Game UI Database | MCP or API, see `references/opengame-databases.md` | Free, do not sell the pictures | `.webp` reference, not a UI kit |
+| **3D Effect Sheets (88, online)** | TsubuNova Flipbooks | Release ZIP, about 306 MB, or MCP, see `references/tsubunova.md` | MIT | 64-frame transparent `.png` atlas + `.json` |
+| **Realistic 3D Objects with Physics Data (3,285, online)** | NVIDIA SimReady | Search the GLB copy's catalog, see `references/simready-assets.md` | CC BY 4.0, credit NVIDIA | `.glb`, `.usd` |
+| **Animated Pixel Sprites (40,000, online)** | Pixel Grove | Search `llms.txt` or the web catalog, see `references/pixel-grove.md` | CC0 1.0 | JS canvas code, `.png` sheet, `.gif`, `.svg` |
+| **Matching Effects, Retro Sounds, Tiles, Sprites (223 presets)** | OpenGameKit | Local CLI or MCP, see `references/opengamekit.md` | MIT, but the `onyx`, `sky` and `ruby` characters are not redistributable | `.png` + `atlas.json`, `.wav`, `.tmj`, `.tres` |
+| **Free Art from Many Sources (online)** | game-assets | MCP or `uvx game-assets`, after the user agrees, see `references/game-assets-mcp.md` | CC0 by default, CC BY with credit | `.glb`, `.png`, audio, fonts |
+| **Low Poly Dungeon (200+ parts)** | KayKit Dungeon Remastered | See `references/game-assets-mcp.md` | CC0 1.0 | `.gltf`, `.fbx`, `.obj` |
 | **SFX / Audio** | `tools/assets_index.json` + `libraries/` | `scripts/asset_search.py --ext wav` | Pack license or synthesized 16-bit PCM `.wav` | `.wav`, `.ogg` |
 
 ---

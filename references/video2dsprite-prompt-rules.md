@@ -5,22 +5,22 @@ input image, prompt, returned clip and request/job record. API generation is pro
 [generate2dmedia](generate2dmedia.md); providers differ in duration,
 resolution, reference types and first/last-frame controls, so never assume one schema.
 
-Run commands from the user's project root. `<skill-dir>` is this reference's folder
+Run commands from the user's project root. `<skill-dir>` is the root folder of this toolkit
 (`${CLAUDE_SKILL_DIR}` in Claude Code). Outputs stay in the project.
 
 ## Write the brief with prepare_i2v_input
 
-`prepare_i2v_input.py prepare` places the master on the provider canvas at a recorded
+`video2d_prepare_i2v_input.py prepare` places the master on the provider canvas at a recorded
 scale and root, picks a key colour the master does not use, and writes the prompt from
 the action's timeline template. The same numbers go into `registration_job.json`, so
-`register_clip.py` can undo the placement exactly (registration by construction).
+`video2d_register_clip.py` can undo the placement exactly (registration by construction).
 
 ```bash
-python "<skill-dir>/scripts/prepare_i2v_input.py" prepare --master art/hero.png --action walk --subject "compact pixel-art knight with a red scarf" --facing right --output-dir jobs/hero-walk
-python "<skill-dir>/scripts/prepare_i2v_input.py" prepare --master art/hero.png --action attack --pixel-art --output-dir jobs/hero-attack
-python "<skill-dir>/scripts/prepare_i2v_input.py" prepare --master art/heroes-sheet.png --view-box 557,0,1115,941 --action idle --output-dir jobs/hero-front-idle
-python "<skill-dir>/scripts/prepare_i2v_input.py" prepare --master art/heal.png --action fx --output-dir jobs/heal-fx
-python "<skill-dir>/scripts/prepare_i2v_input.py" lint --prompt-file my-prompt.txt --key magenta
+python "<skill-dir>/scripts/video2d_prepare_i2v_input.py" prepare --master art/hero.png --action walk --subject "compact pixel-art knight with a red scarf" --facing right --output-dir jobs/hero-walk
+python "<skill-dir>/scripts/video2d_prepare_i2v_input.py" prepare --master art/hero.png --action attack --pixel-art --output-dir jobs/hero-attack
+python "<skill-dir>/scripts/video2d_prepare_i2v_input.py" prepare --master art/heroes-sheet.png --view-box 557,0,1115,941 --action idle --output-dir jobs/hero-front-idle
+python "<skill-dir>/scripts/video2d_prepare_i2v_input.py" prepare --master art/heal.png --action fx --output-dir jobs/heal-fx
+python "<skill-dir>/scripts/video2d_prepare_i2v_input.py" lint --prompt-file my-prompt.txt --key magenta
 ```
 
 Send `input.png` and `prompt.txt` to the provider. `review-guide.png` shows the work
@@ -90,7 +90,7 @@ Ask for motion that survives game scale, with a cycle length.
 | sway (trees, cloth) | about 2 to 4 percent of the moving part's size, a cycle about every 2 s | "extremely slow", "nearly static" |
 | one-shot action | one readable anticipation, one strike, a full return | "repeated attacks" |
 
-`prepare_i2v_input.py lint` warns on amplitude killers (`tiny`, `extremely slow`,
+`video2d_prepare_i2v_input.py lint` warns on amplitude killers (`tiny`, `extremely slow`,
 `very slow`, `very fine`, `very subtle`, `barely`, `imperceptible`, `nearly static`,
 `almost still`, `slow motion`), camera moves, alpha requests, key-coloured light, and a
 missing locked camera, work region or timeline. Negated wording ("no slow-motion freeze")
@@ -138,7 +138,7 @@ parallax and coverage; video generation must not redefine walkable geometry.
 ## Effects
 
 `--action fx` centres the effect, pads the canvas (160 px on 448 px) and asks for one
-play that dissipates until invisible, then two seconds of empty key. `register_clip.py
+play that dissipates until invisible, then two seconds of empty key. `video2d_register_clip.py
 apply --profile fx` fades the edges and dissolves the tail, so escaping energy never
 ends at a hard edge. Keep screen-wide particles separate from character body motion.
 

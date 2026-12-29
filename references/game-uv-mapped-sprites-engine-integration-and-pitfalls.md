@@ -12,7 +12,7 @@
 4. On the `Sprite2D` or `AnimatedSprite2D`:
    - Set `Texture -> Filter = Nearest`.
    - Assign a `ShaderMaterial` using `uv_lookup.gdshader`.
-   - Set `skin` to the fitted frame-0 repaint and `line_color` to the `line_color_vec4` output from `uv_bake.py fit-skin`.
+   - Set `skin` to the fitted frame-0 repaint and `line_color` to the `line_color_vec4` output from `uvsprites_uv_bake.py fit-skin`.
    - Keep existing `hframes`/`vframes`, `SpriteFrames` speed, and animation tracks unchanged.
 
 ### Unity (Built-in / URP 2D)
@@ -41,7 +41,7 @@ Each new character needs one repaint of frame 0 at the exact same pixel dimensio
    - Upload frame 0.
    - Call `generate_game_art` with `edit_asset_id` set to the uploaded asset, `width` and `height` equal to the frame size, `smart_crop: false`, and a prompt like:
      > "Repaint this exact character as a <new character>. Keep the same pose, same size, same silhouette and the same pixel grid: head, arms, legs and anything held stay in exactly the same place. Only change colors and surface details."
-   - Run `uv_bake.py fit-skin` and verify:
+   - Run `uvsprites_uv_bake.py fit-skin` and verify:
      - Dimensions match frame 0 exactly.
      - `extras_outside_margin` is `0` (all additions stay within 5 px of frame 0's outline).
      - Any `cutout_pixels` correspond only to parts intentionally removed (such as missing horns).

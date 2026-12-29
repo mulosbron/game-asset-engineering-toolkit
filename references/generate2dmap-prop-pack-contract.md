@@ -2,7 +2,7 @@
 
 A prop pack batches compact static props into one generated sheet, then extracts each object into its own transparent PNG with a ground anchor. It trades per-prop control for fewer generation calls, so use it only when the props share style, camera, scale and quality bar. Choose the kit from the scene's gameplay roles and reuse each accepted prop across placements; never invent props to fill a sheet.
 
-Run commands from the user's project root; `<skill-dir>` is this reference's folder (`${CLAUDE_SKILL_DIR}` in Claude Code). Outputs stay in the project. Success prints one line of ASCII JSON (output folder, manifest, counts, QA status, warnings). A usage error (an unknown or malformed flag) exits 2; any other failure prints `error: ...` on stderr and exits 1.
+Run commands from the user's project root; `<skill-dir>` is the root folder of this toolkit, the one with `SKILL.md` (`${CLAUDE_SKILL_DIR}` in Claude Code). Outputs stay in the project. Success prints one line of ASCII JSON (output folder, manifest, counts, QA status, warnings). A usage error (an unknown or malformed flag) exits 2; any other failure prints `error: ...` on stderr and exits 1.
 
 ## Asset strategy gate
 
@@ -41,9 +41,9 @@ Use verified native transparency where the tool supports it. Otherwise choose a 
 ## Extraction
 
 ```bash
-python "<skill-dir>/scripts/extract_prop_pack.py" --input raw/forest-props.png --rows 2 --cols 2 --labels shrub,lantern,crate,stump --output-dir assets/props --reject-edge-touch
-python "<skill-dir>/scripts/extract_prop_pack.py" --input raw/meadow-props.png --rows 4 --cols 4 --grid-rounding nearest --labels-file raw/meadow-labels.txt --output-dir assets/meadow-props
-python "<skill-dir>/scripts/extract_prop_pack.py" --input raw/forest-props.png --auto-boxes --labels tree,lantern,rock --output-dir assets/forest-props --suggest-footprint ellipse
+python "<skill-dir>/scripts/map2d_extract_prop_pack.py" --input raw/forest-props.png --rows 2 --cols 2 --labels shrub,lantern,crate,stump --output-dir assets/props --reject-edge-touch
+python "<skill-dir>/scripts/map2d_extract_prop_pack.py" --input raw/meadow-props.png --rows 4 --cols 4 --grid-rounding nearest --labels-file raw/meadow-labels.txt --output-dir assets/meadow-props
+python "<skill-dir>/scripts/map2d_extract_prop_pack.py" --input raw/forest-props.png --auto-boxes --labels tree,lantern,rock --output-dir assets/forest-props --suggest-footprint ellipse
 ```
 
 - **Publication.** `--output-dir` must be new; an existing folder is refused, so old files can never mix with a new manifest. Work is staged beside it and published after QA; a failed run, including `--reject-edge-touch` and a run that accepts no prop (exit 1), leaves nothing behind. Outputs are `<output-dir>/<label>/prop.png` and `prop-pack.json`; `--manifest` may place the manifest elsewhere (a new file, removed again if publication fails).
@@ -63,7 +63,7 @@ A requested grid is not evidence of the returned cell boundaries. When objects a
 2. Review `auto-boxes.json`, fix or add boxes and per-prop fields, and rerun with `--boxes-file` to make the boxes explicit.
 
 ```bash
-python "<skill-dir>/scripts/extract_prop_pack.py" --input raw/forest-props.png --boxes-file raw/forest-boxes.json --component-mode all --alpha-hygiene both --output-dir assets/forest-props-reviewed --reject-edge-touch
+python "<skill-dir>/scripts/map2d_extract_prop_pack.py" --input raw/forest-props.png --boxes-file raw/forest-boxes.json --component-mode all --alpha-hygiene both --output-dir assets/forest-props-reviewed --reject-edge-touch
 ```
 
 ```json
@@ -86,7 +86,7 @@ Every accepted item records:
 - `component_count`, `kept_area`, `dropped_components`, `dropped_area`, `edge_touch`, and for chroma sheets `edge_fringe_px` (tinted pixels within 2 px of transparency).
 - Optional `footprint`, `solid`, `contact`, `occlusion_class`, `occupant_policy`, and `world_size`/`world_anchor` with `--world-scale`.
 
-The manifest also keeps the settings (despill, hygiene report, geometry, grid rounding) and a QA envelope: `accepted`, `edge_touch`, `dropped_area`, `strategy_aspect`, `edge_fringe` (warn above 2% of edge pixels) and, with auto boxes, `auto_box_unowned`, plus what the checks do not prove and the sha256 of every input and output. Same inputs give the same bytes. The cfed170 v1 keys (`source_box`, `crop_bbox`, `padded_crop_bbox`, `output_size`, ...) are still written, in cell coordinates. `extract_prop_pack.read_manifest()` reads v1 manifests as v2-shaped documents with a bottom-centre anchor (`anchor_source` `derived-v1`); `compose_layered_preview.py` reads v1 packs through it, so their props stand on the art's bottom edge. Compose finds a pack's manifest beside a prop image or one folder up (`<pack>/<label>/prop.png` with `<pack>/prop-pack.json`; `--prop-pack` names others), places the prop by its `anchor_px` and audits it with its `footprint` and `solid`; it refuses a manifest anchor whose image sha256 no longer matches.
+The manifest also keeps the settings (despill, hygiene report, geometry, grid rounding) and a QA envelope: `accepted`, `edge_touch`, `dropped_area`, `strategy_aspect`, `edge_fringe` (warn above 2% of edge pixels) and, with auto boxes, `auto_box_unowned`, plus what the checks do not prove and the sha256 of every input and output. Same inputs give the same bytes. The cfed170 v1 keys (`source_box`, `crop_bbox`, `padded_crop_bbox`, `output_size`, ...) are still written, in cell coordinates. `extract_prop_pack.read_manifest()` reads v1 manifests as v2-shaped documents with a bottom-centre anchor (`anchor_source` `derived-v1`); `map2d_compose_layered_preview.py` reads v1 packs through it, so their props stand on the art's bottom edge. Compose finds a pack's manifest beside a prop image or one folder up (`<pack>/<label>/prop.png` with `<pack>/prop-pack.json`; `--prop-pack` names others), places the prop by its `anchor_px` and audits it with its `footprint` and `solid`; it refuses a manifest anchor whose image sha256 no longer matches.
 
 ## Anchors, footprints and occlusion
 

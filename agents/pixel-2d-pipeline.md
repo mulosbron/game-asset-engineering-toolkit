@@ -17,6 +17,14 @@ references:
   - references/spritefusion-sprite-normals.md
   - references/vfx-forge.md
   - references/seam-carving-pixel-art.md
+  - references/pixel-grove.md
+  - references/opengamekit.md
+  - references/pixel-art-fire-and-waterfall.md
+  - references/opensprite.md
+  - references/pixel-forge.md
+  - references/aseprite-mcp.md
+  - references/comfyui.md
+  - references/isometric-pixel-scale.md
 scripts:
   - scripts/creature_gen.py
   - scripts/flat2iso.py
@@ -65,6 +73,10 @@ python scripts/image_to_pixel.py list
 python scripts/image_to_pixel.py convert "raw/hero.png" --palette sweetie16 --dither bayer4 --outline outer --out-dir "out/clean"
 ```
 *Use `references/backgroundremover.md` first if the source image lacks clean alpha transparency.*
+
+*For a pixel weapon with swing and 8 directions from one picture, see `references/pixel-forge.md`. Use only pictures the user has rights to.*
+
+*When the project keeps `.aseprite` files, edit them with `references/aseprite-mcp.md`. Before using ComfyUI, check the model's license in `references/comfyui.md`.*
 
 ### Stage 2, Flat Orthographic → 2:1 Isometric (`flat2iso`, Optional for 2.5D Iso)
 Skip this stage for pure top-down or side-view 2D games; **run it for all 2:1 dimetric isometric walls, tiles, props, boxes, and animated banners**:

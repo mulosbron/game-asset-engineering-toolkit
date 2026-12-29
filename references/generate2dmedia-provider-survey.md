@@ -45,7 +45,7 @@ What each provider can do for a sprite pipeline:
 | fal.ai | Nano Banana 14, Seedream 10, GPT Image 2 16 | GPT Image 2 edit only | every curated video model | no | per model | per model; Veo and LTX are 16:9 only (padded) |
 
 Every clip is stripped of audio locally after download, whatever was requested
-(`media_mp4.py`: the sound tracks are removed from the MP4 container, so the video samples stay
+(`media2d_media_mp4.py`: the sound tracks are removed from the MP4 container, so the video samples stay
 byte-identical; the download is kept as `provider-download.mp4`).
 
 ### Request details worth knowing
@@ -160,7 +160,7 @@ Avoid resellers in the style of Kie.ai and PiAPI (some sell unofficial Midjourne
   so later steps can crop back. Vidu needs similar start and end aspects; ASF requires the same
   canvas. Seedream 4.5 and 5-lite cannot render 1024x1024 (5.0 pro and flash can).
 - **Minimum durations**: Veo 4 s, LTX 6 s, Luma 5 s (10 s only with keyframes), Seedance 4 s,
-  Kling 3 s, MiniMax 5 s. route_media.py snaps a duration to the nearest allowed value and says so.
+  Kling 3 s, MiniMax 5 s. media2d_route_media.py snaps a duration to the nearest allowed value and says so.
 - **Audio is on by default** on xAI, Seedance 2.x, Vidu, LTX, Wan, MiniMax, Veo and Gemini Omni.
   ASF turns it off where a switch is documented and strips it locally anyway.
 - **Watermarks**: SynthID on every Google image; Seedream watermarks by default (ASF turns it off);

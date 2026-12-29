@@ -7,24 +7,24 @@ Frame numbers are 0-based positions in the sorted `*.png` list, and every interv
 
 | Need | Tool |
 |---|---|
-| Scrub frames on light/dark/checker backgrounds | `animation_review.py review` |
-| Pick a walk/run cycle, an idle or a hover loop | `gait_loop.py select` |
-| See why candidate intervals are valid or not | `animation_review.py select` |
-| Time an action: spans, impact, hold, ticks, cadence | `retime.py` |
-| Stride per frame and a rest-like entry frame | `gait_loop.py measure-stride` |
-| Copy the chosen frames byte for byte | `animation_review.py cut` |
+| Scrub frames on light/dark/checker backgrounds | `video2d_animation_review.py review` |
+| Pick a walk/run cycle, an idle or a hover loop | `video2d_gait_loop.py select` |
+| See why candidate intervals are valid or not | `video2d_animation_review.py select` |
+| Time an action: spans, impact, hold, ticks, cadence | `video2d_retime.py` |
+| Stride per frame and a rest-like entry frame | `video2d_gait_loop.py measure-stride` |
+| Copy the chosen frames byte for byte | `video2d_animation_review.py cut` |
 
 Choose cycles with `gait_loop select`, never by eye alone, then confirm them by eye:
 pixel metrics cannot certify foot contact, hand or prop identity, or the art. Every
 selection stays `selected-needs-visual-review`.
 
-Commands below run from your project root; `<skill-dir>` is this reference's folder
+Commands below run from your project root; `<skill-dir>` is the root folder of this toolkit
 (`${CLAUDE_SKILL_DIR}` in Claude Code). Outputs go to new folders in your project.
 
 ## Scrub the source
 
 ```bash
-python "<skill-dir>/scripts/animation_review.py" review --frames-dir work/frames-clean --out-dir work/review --fps 24 --min-cycle 8 --max-cycle 36
+python "<skill-dir>/scripts/video2d_animation_review.py" review --frames-dir work/frames-clean --out-dir work/review --fps 24 --min-cycle 8 --max-cycle 36
 ```
 
 Open `work/review/index.html`. Play at normal speed, then pause, step and scrub. Switch
@@ -36,8 +36,8 @@ list below before trusting one.
 ## Choose a loop
 
 ```bash
-python "<skill-dir>/scripts/gait_loop.py" select --frames-dir work/frames-clean --fps 24 --output-dir work/loop
-python "<skill-dir>/scripts/gait_loop.py" select --frames-dir work/frames-clean --fps 24 --kind idle --output-dir work/idle-loop
+python "<skill-dir>/scripts/video2d_gait_loop.py" select --frames-dir work/frames-clean --fps 24 --output-dir work/loop
+python "<skill-dir>/scripts/video2d_gait_loop.py" select --frames-dir work/frames-clean --fps 24 --kind idle --output-dir work/idle-loop
 ```
 
 `--kind gait` (default; `--state run` or `walk` sets the stride window) finds the stride
@@ -66,7 +66,7 @@ The output folder holds:
 ### Classified candidates
 
 ```bash
-python "<skill-dir>/scripts/animation_review.py" select --frames-dir work/frames-clean --fps 24 --output-dir work/candidates --min-cycle 8 --max-cycle 36
+python "<skill-dir>/scripts/video2d_animation_review.py" select --frames-dir work/frames-clean --fps 24 --output-dir work/candidates --min-cycle 8 --max-cycle 36
 ```
 
 `candidates.json` lists the review helper's recurrence candidates and gait_loop's best
@@ -120,10 +120,10 @@ so a WebM or packed package repeats the held frame at the source fps again.
 ## Retime actions
 
 ```bash
-python "<skill-dir>/scripts/retime.py" --frames-dir work/frames-clean --fps 24 --kind attack --spans 12:36:3,36:40:2,40:51,52,56,64,70:89:2 --duration 950 --impact-source 44 --output-dir work/attack
-python "<skill-dir>/scripts/retime.py" --frames-dir work/fx-frames --fps 24 --kind fx --map 0.65s/1.65s@350/5.75s --duration 1400 --output-fps 40 --output-dir work/fx
-python "<skill-dir>/scripts/retime.py" --frames-dir work/frames-clean --fps 24 --kind attack --spans 0:15 --ticks 1,1,1,1,2,1,2,1,1,1,2,3,3,3,4 --impact-source 6 --event cancel@12t --output-dir work/attack-ticks
-python "<skill-dir>/scripts/retime.py" --frames-dir work/frames-clean --fps 24 --selection work/loop/selection.json --stride 1.65 --speed 3.65 --output-dir work/walk
+python "<skill-dir>/scripts/video2d_retime.py" --frames-dir work/frames-clean --fps 24 --kind attack --spans 12:36:3,36:40:2,40:51,52,56,64,70:89:2 --duration 950 --impact-source 44 --output-dir work/attack
+python "<skill-dir>/scripts/video2d_retime.py" --frames-dir work/fx-frames --fps 24 --kind fx --map 0.65s/1.65s@350/5.75s --duration 1400 --output-fps 40 --output-dir work/fx
+python "<skill-dir>/scripts/video2d_retime.py" --frames-dir work/frames-clean --fps 24 --kind attack --spans 0:15 --ticks 1,1,1,1,2,1,2,1,1,1,2,3,3,3,4 --impact-source 6 --event cancel@12t --output-dir work/attack-ticks
+python "<skill-dir>/scripts/video2d_retime.py" --frames-dir work/frames-clean --fps 24 --selection work/loop/selection.json --stride 1.65 --speed 3.65 --output-dir work/walk
 ```
 
 - `--spans`: `a:b` (end exclusive), `a:b:step` (a negative step plays backwards), `k`,
@@ -136,7 +136,7 @@ python "<skill-dir>/scripts/retime.py" --frames-dir work/frames-clean --fps 24 -
 - `--ticks`: a total or one count per frame on a 60 Hz grid (`--tick-hz`). Writes `ticks`,
   `tickHz` and the `in`, `hit` and `end` events; add `cancel@12t` and others with `--event`.
   The `end` event sits on the clip's end edge (its `atMs` is the duration) and packages as
-  the last frame. Tick rows give uneven durations: `engine_export.py package` keeps them in
+  the last frame. Tick rows give uneven durations: `video2d_engine_export.py package` keeps them in
   a PNG-only package and, for WebM and packed MP4, repeats each frame for its ticks at
   `tickHz` (`tickExpansion` in animation.json; see pipeline.md).
 - `--stride` and `--speed` (walks): cadence = 1000 x stride / speed ms per cycle, for
@@ -151,7 +151,7 @@ the largest reach for an action. It is a review hint, not a decision.
 ## Stride and entry frame
 
 ```bash
-python "<skill-dir>/scripts/gait_loop.py" measure-stride --frames-dir work/frames-clean --fps 24 --selection work/loop/selection.json --rest-frame 0 --px-per-unit 32 --output-dir work/stride
+python "<skill-dir>/scripts/video2d_gait_loop.py" measure-stride --frames-dir work/frames-clean --fps 24 --selection work/loop/selection.json --rest-frame 0 --px-per-unit 32 --output-dir work/stride
 ```
 
 The planted foot moves with the ground, so the alpha band just above the floor is
@@ -167,7 +167,7 @@ frames in source pixels), so the feet never slide when the speed changes.
 ## Export the frames
 
 ```bash
-python "<skill-dir>/scripts/animation_review.py" cut --frames-dir work/frames-clean --selection work/loop/selection.json --out-dir work/selected
+python "<skill-dir>/scripts/video2d_animation_review.py" cut --frames-dir work/frames-clean --selection work/loop/selection.json --out-dir work/selected
 ```
 
 `cut` accepts v1 selections from the HTML reviewer and v2 selections from `select`,

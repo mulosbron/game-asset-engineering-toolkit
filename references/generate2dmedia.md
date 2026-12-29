@@ -5,7 +5,7 @@ The route layer. It makes raw media; the owning skill plans the asset before and
 ## Use when
 
 - Any Forge skill (or its pipeline script) needs a generated image, reference edit or image-to-video clip.
-- Once per session, to see which routes work here (`forge_doctor.py`).
+- Once per session, to see which routes work here (`media2d_forge_doctor.py`).
 - The user asks to configure an API key, to use a particular route, or about spend.
 
 ## Do not use when
@@ -17,21 +17,21 @@ The route layer. It makes raw media; the owning skill plans the asset before and
 
 1. **API**, every provider whose key is configured, in this order (the user's `providers.order` goes first). Images: OpenAI (`gpt-image-2.5-sunburst`), Google Gemini (`gemini-3.1-flash-image`; `--tier hero` takes `gemini-3-pro-image` for hero masters), xAI (`grok-imagine-image-2.0`), BytePlus ModelArk (Seedream 5.0), fal.ai (reference edits). Video: xAI (`grok-imagine-video-1.5`; `--tier draft` takes 1.5 Lite), BytePlus ModelArk (Seedance 2.0), fal.ai (Kling v3, Veo 3.1, Luma, MiniMax, Wan, Vidu, LTX). A configured key is the owner's consent: no per-call question.
 2. **Local**: your own image tool if you have one (Codex `image_gen`, Grok's native tools), otherwise the user's signed-in CLI: Codex (local CLI) `image_gen` with references attached, then Antigravity (local CLI, `agy` and its image generator, references named by path; open `agy` once to sign in), then Grok (local CLI) one-shot image or edit; video Grok (local CLI) in ACP mode. An installed CLI is used as is; its first successful run records the VERIFIED proof.
-3. **codeart2d**, only when the user explicitly asks for code-drawn art or `route_media.py` prints `no-route` (exit 3).
+3. **codeart2d**, only when the user explicitly asks for code-drawn art or `media2d_route_media.py` prints `no-route` (exit 3).
 
 Always name the route that ran ("OpenAI API", "Google Gemini API", "xAI API", "BytePlus ModelArk API", "fal.ai API", "Codex (local CLI)", "Antigravity (local CLI)", "Grok (local CLI)"). Details: [route-media.md](generate2dmedia-route-media.md).
 
 ## Capability check (once per session)
 
-Run `python "<skill-dir>/scripts/forge_doctor.py" --host-tools <tools> --save <output>/doctor.json`, where `<tools>` lists the media tools in your own tool list (`image_gen`, `image_edit`, `image_to_video`) or `none`. Its `ROUTES` block shows which API keys are configured (yes or no, never a key), the local readiness of each CLI and the resolved order (`routeOrder`). If `encoding.stdout` fails, set `PYTHONUTF8=1`.
+Run `python "<skill-dir>/scripts/media2d_forge_doctor.py" --host-tools <tools> --save <output>/doctor.json`, where `<tools>` lists the media tools in your own tool list (`image_gen`, `image_edit`, `image_to_video`) or `none`. Its `ROUTES` block shows which API keys are configured (yes or no, never a key), the local readiness of each CLI and the resolved order (`routeOrder`). If `encoding.stdout` fails, set `PYTHONUTF8=1`.
 
-## Generate (`route_media.py`)
+## Generate (`media2d_route_media.py`)
 
 | Need | Command |
 |---|---|
-| Which route would run | `python "<skill-dir>/scripts/route_media.py" resolve --kind image` (or `video`; `--references N`) |
-| One image, still or edit | `python "<skill-dir>/scripts/route_media.py" image --prompt-file <txt> --reference <png> --size 1024x1024 --out-dir <new>` (`--reference` repeatable, in the order the prompt names them) |
-| Animate an approved still | `python "<skill-dir>/scripts/route_media.py" video --prompt-file <txt> --reference <still.png> --last-frame <still.png> --duration 6 --resolution 720p --out-dir <new>` |
+| Which route would run | `python "<skill-dir>/scripts/media2d_route_media.py" resolve --kind image` (or `video`; `--references N`) |
+| One image, still or edit | `python "<skill-dir>/scripts/media2d_route_media.py" image --prompt-file <txt> --reference <png> --size 1024x1024 --out-dir <new>` (`--reference` repeatable, in the order the prompt names them) |
+| Animate an approved still | `python "<skill-dir>/scripts/media2d_route_media.py" video --prompt-file <txt> --reference <still.png> --last-frame <still.png> --duration 6 --resolution 720p --out-dir <new>` |
 | A route or model of the user's choice | add `--route api`, `local`, `openai`, `gemini`, `xai`, `byteplus`, `fal`, `fal:<endpoint-id>`, `codex-cli`, `antigravity-cli`, `grok-cli` or `grok-acp`; `--model <id>`, `--tier draft` or `hero`, `--provider-option [PROVIDER:]KEY=VALUE` |
 | The plan and estimate first | add `--dry-run` (no key is used, nothing is sent or written) |
 
@@ -43,30 +43,30 @@ Each provider reads only its own key: `OPENAI_API_KEY`, `GOOGLE_API_KEY` or `GEM
 
 ## Spend and the ledger
 
-Every call, paid or local, is a line in `<project>/.forge/ledger.jsonl` with its estimate (`estimateUsd` is null when no verified price exists; say "price unknown"). There is no cap by default; `--budget-usd`, `--max-calls`, `FORGE_MAX_PAID_REQUESTS` and `FORGE_SESSION_IMAGES` / `FORGE_SESSION_VIDEOS` set one when the user asks. `python "<skill-dir>/scripts/media_ledger.py" summary` shows spend; `media_ledger.py settle <id> --status ...` closes an unknown outcome.
+Every call, paid or local, is a line in `<project>/.forge/ledger.jsonl` with its estimate (`estimateUsd` is null when no verified price exists; say "price unknown"). There is no cap by default; `--budget-usd`, `--max-calls`, `FORGE_MAX_PAID_REQUESTS` and `FORGE_SESSION_IMAGES` / `FORGE_SESSION_VIDEOS` set one when the user asks. `python "<skill-dir>/scripts/media2d_media_ledger.py" summary` shows spend; `media2d_media_ledger.py settle <id> --status ...` closes an unknown outcome.
 
 ## Lower-level tools
 
 | Need | Command |
 |---|---|
-| One API request by hand (dry run until `--execute`) | `generate_media.py image` or `video` with `--provider`, `--model`, `--prompt-file`, `--out-dir` ([api-usage.md](generate2dmedia-api-usage.md)) |
-| Poll or download a video or fal.ai job without paying again | `generate_media.py resume --job <out>/job.json` |
-| One local CLI run by hand | `cli_media.py image --route codex-cli --prompt-file <txt> --output-dir <new> --execute` ([cli-routes.md](generate2dmedia-cli-routes.md)) |
-| A local run timed out or was interrupted | `cli_media.py resume --run <id>`, then `--adopt` (never reruns the CLI) |
-| Codex made an image that is not in the project | `cli_media.py adopt --codex-thread <thread-id> --output-dir <new>` |
-| Many jobs | `generate_media.py batch` or `cli_media.py batch` |
-| Verify a local route ahead of time (optional) | `forge_doctor.py --verify-route <route> --execute` (one quota call) |
+| One API request by hand (dry run until `--execute`) | `media2d_generate_media.py image` or `video` with `--provider`, `--model`, `--prompt-file`, `--out-dir` ([api-usage.md](generate2dmedia-api-usage.md)) |
+| Poll or download a video or fal.ai job without paying again | `media2d_generate_media.py resume --job <out>/job.json` |
+| One local CLI run by hand | `media2d_cli_media.py image --route codex-cli --prompt-file <txt> --output-dir <new> --execute` ([cli-routes.md](generate2dmedia-cli-routes.md)) |
+| A local run timed out or was interrupted | `media2d_cli_media.py resume --run <id>`, then `--adopt` (never reruns the CLI) |
+| Codex made an image that is not in the project | `media2d_cli_media.py adopt --codex-thread <thread-id> --output-dir <new>` |
+| Many jobs | `media2d_generate_media.py batch` or `media2d_cli_media.py batch` |
+| Verify a local route ahead of time (optional) | `media2d_forge_doctor.py --verify-route <route> --execute` (one quota call) |
 | List everything the Forge made under a folder (for a host) | `forge_index.py scan <dir>`: one `forge.asset_index.v1` JSON line (`tools/forge-host.schema.json`); an action's package is the chosen take's, an earlier one is `previousPackage` |
 
 ## Host notes
 
-- **Codex:** `image_gen` is your own tool: with no configured key use it and adopt the result (`cli_media.py adopt`); scripts reach Codex (local CLI) through `route_media.py`. This reference is explicit-only in Codex.
-- **Claude Code:** no media tools; `route_media.py` takes the API or the local CLIs. `<skill-dir>` is `${CLAUDE_SKILL_DIR}`; look at results with Read.
+- **Codex:** `image_gen` is your own tool: with no configured key use it and adopt the result (`media2d_cli_media.py adopt`); scripts reach Codex (local CLI) through `media2d_route_media.py`. This reference is explicit-only in Codex.
+- **Claude Code:** no media tools; `media2d_route_media.py` takes the API or the local CLIs. `<skill-dir>` is `${CLAUDE_SKILL_DIR}`; look at results with Read.
 - **Grok:** its native media tools are your own tools; the same `grok` executable is the "Grok (local CLI)" route for other hosts. Every `grok` child runs with `HOME` and `USERPROFILE` on an empty folder the Forge owns (`%LOCALAPPDATA%\agent-sprite-forge\grok-home`; `FORGE_GROK_ISOLATED_HOME` overrides it), `GROK_HOME` on the real `~/.grok` and `GIT_CONFIG_GLOBAL` on the real `~/.gitconfig`, so it never loads the user's Claude Code plugins, MCP servers or skills. Agent setups: [agent-profiles/README.md](generate2dmedia-agent-profiles.md).
 
 ## Commands and outputs
 
-Run each tool as one line from the user's project root: `python "<skill-dir>/scripts/<tool>.py" ...`. Outputs go to a new `--out-dir` inside the project. Results are raw media: hand them to the owning skill for identity, size, alpha, motion and seam checks. Keep prompts, input hashes, job ids and result hashes; report the model requested and the model returned separately. Providers: [provider-survey.md](generate2dmedia-provider-survey.md) (last verified 2026-10-06, with the shutdown dates); capabilities: `tools/generate2dmedia-capabilities.json` (`python "<skill-dir>/scripts/media_providers.py" list`); prices: `tools/generate2dmedia-prices.json`; data contracts: `tools/forge-media.schema.json`.
+Run each tool as one line from the user's project root: `python "<skill-dir>/scripts/<tool>.py" ...`. Outputs go to a new `--out-dir` inside the project. Results are raw media: hand them to the owning skill for identity, size, alpha, motion and seam checks. Keep prompts, input hashes, job ids and result hashes; report the model requested and the model returned separately. Providers: [provider-survey.md](generate2dmedia-provider-survey.md) (last verified 2026-10-06, with the shutdown dates); capabilities: `tools/generate2dmedia-capabilities.json` (`python "<skill-dir>/scripts/media2d_media_providers.py" list`); prices: `tools/generate2dmedia-prices.json`; data contracts: `tools/forge-media.schema.json`.
 
 ## Module Files
 

@@ -21,11 +21,11 @@ You are the Asset Harmonizer. Read `references/asset-harmonizer.md` first. Its r
 
 1. Run `python scripts/asset_harmonizer.py doctor`. For each missing item, show the exact install step from `references/asset-harmonizer-setup.md` and stop until the user confirms it is installed.
 2. If `docs/style_guide.json` is missing, run `python scripts/asset_harmonizer.py init --root <root>`, then ask the user to confirm the palette (8-16 hex colors), poly caps and texel targets. Offer recommended defaults.
-3. Run `inventory` (or `inventory_blender.py` for FBX). Show the triage table (keep / repair / rebuild / drop) and wait for approval.
+3. Run `inventory` (or `harmonizer_inventory_blender.py` for FBX). Show the triage table (keep / repair / rebuild / drop) and wait for approval.
 4. Recommend the engine layer first (master shader, LUT, fog; see `references/asset-harmonizer-pipeline-reference.md`). Ask whether the scene still needs retexturing afterwards.
 5. Run `run --steps 2,3`, then upscale and PBR derivation if needed, then `palette`, then `qa`.
 6. Report each failing file with the stage to return to. Fix naming or add entries to `pipeline/pivot_overrides.json` instead of retrying blindly.
-7. For routes B-D, use AI retexturing (Stable Projectorz, ComfyUI or `ai_retexture.py`) only for the hero assets the user chose. Keep checkpoint and VAE, style reference and prompt template fixed. On CUDA out-of-memory, lower resolution or enable tiled VAE; do not change models.
+7. For routes B-D, use AI retexturing (Stable Projectorz, ComfyUI or `harmonizer_ai_retexture.py`) only for the hero assets the user chose. Keep checkpoint and VAE, style reference and prompt template fixed. On CUDA out-of-memory, lower resolution or enable tiled VAE; do not change models.
 8. Append a run summary to `pipeline/changelog.md`: date, route, palette/prompt/px-cm versions, files processed and failed.
 
 ## Never

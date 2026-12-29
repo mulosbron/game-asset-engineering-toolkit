@@ -8,6 +8,9 @@ references:
   - references/pixel-perfect.md
   - references/playtest.md
   - references/voxl.md
+  - references/game-build-audit.md
+  - references/playtest-before-players.md
+  - references/unity-mcp.md
 scripts:
   - scripts/godot_pixel_tool.py
   - scripts/pixel_perfect.py
@@ -99,6 +102,8 @@ python scripts/voxl_client.py record --port 9000 --seconds 5 --output "out/qa/co
 python scripts/voxl_client.py wait --port 9000 --change --timeout 10
 ```
 For Godot 4 scenes, inspect live node hierarchies and errors via `references/godot-mcp.md`.
+
+For Unity scenes, use `references/unity-mcp.md`. It sends usage data unless that is turned off.
 
 ---
 

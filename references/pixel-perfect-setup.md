@@ -47,7 +47,7 @@ Use `scripts/pixel_perfect_tools_integer_scale.py` or `scripts/pixel_perfect_res
 
 ### Configure the Target Engine
 
-Consult `references/engine-settings-guide.md` and `assets/` for exact settings:
+Consult `references/pixel-perfect-engine-settings-guide.md` and `assets/` for exact settings:
 
 - **Godot 4 (4.2+)**: Apply `assets/godot4-project-settings.cfg` to `project.godot` (`viewport` stretch mode, `integer` scale mode, `Nearest` default texture filter, 2D transform and vertex pixel snap enabled). Keep sprites on Lossless compression and fonts on Antialiasing None.
 - **Unity**: Set every sprite to Filter Mode `Point (no filter)`, Compression `None`, Generate Mip Maps off, and identical Pixels Per Unit. Add a `Pixel Perfect Camera` set to the base resolution and matching PPU. Turn off anti-aliasing in Quality settings or the URP asset.

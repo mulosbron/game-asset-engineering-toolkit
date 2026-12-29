@@ -26,7 +26,7 @@ If the user has not chosen a look, ask which look they want (or whether to mix l
 
 ### Step 2: Select and Scale Parameters
 
-Scale radii proportionally from the 20 x 36 px baseline using `scale = char_height / 36.0` (see `references/modes-and-tuning.md`). Expose all parameters as inspector/config settings, and ensure `fade_to = 1.0` or `radius = 0.0` cleanly disables the effect with zero visual diff.
+Scale radii proportionally from the 20 x 36 px baseline using `scale = char_height / 36.0` (see `references/see-through-modes-and-tuning.md`). Expose all parameters as inspector/config settings, and ensure `fade_to = 1.0` or `radius = 0.0` cleanly disables the effect with zero visual diff.
 
 ### Step 3: Implement Per-Object State and Behind Detection
 
@@ -46,11 +46,11 @@ Implement the two-part `is_behind()` test:
 - **Silhouette**: Clip a single flat-color copy of the player to the occluder's pixels (`CLIP_CHILDREN_AND_DRAW` in Godot, Sprite Mask + Visible Inside Mask in Unity, stencil buffer in custom engines). Mirror position, animation, frame, and flip. Disable clipping and hide the copy when `amount == 0`.
 - **Outline**: Reuse the same clipped copy and swap its shader to the 4-neighbor edge detector (`a >= 0.5` and `min(up, down, left, right) < 0.5`).
 
-See `references/engine-porting-guide.md` for engine-specific implementation details.
+See `references/see-through-engine-porting-guide.md` for engine-specific implementation details.
 
 ### Step 5: Verify and Report
 
-Run automated tests or add a runtime debug key that cycles all looks (see `references/pitfalls-and-checklist.md`). Report back which look, exact parameter values, and file locations the user can tweak.
+Run automated tests or add a runtime debug key that cycles all looks (see `references/see-through-pitfalls-and-checklist.md`). Report back which look, exact parameter values, and file locations the user can tweak.
 
 ## Gotchas
 

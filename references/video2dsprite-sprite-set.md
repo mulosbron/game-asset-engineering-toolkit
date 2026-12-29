@@ -9,14 +9,14 @@ gates and a stand-in finisher.
 
 ## Commands
 
-Run each as one line from the project root. `<skill-dir>` is this reference's folder.
+Run each as one line from the project root. `<skill-dir>` is the root folder of this toolkit.
 
-    python "<skill-dir>/scripts/sprite_set.py" plan --master art/hero/master.json --output-dir sets/hero
-    python "<skill-dir>/scripts/sprite_set.py" run --plan sets/hero/set_plan.json
-    python "<skill-dir>/scripts/sprite_set.py" review --plan sets/hero/set_plan.json
-    python "<skill-dir>/scripts/sprite_set.py" accept --plan sets/hero/set_plan.json --action idle --take 1
-    python "<skill-dir>/scripts/sprite_set.py" retake --plan sets/hero/set_plan.json --action attack --fix weapon-shape
-    python "<skill-dir>/scripts/sprite_set.py" report --plan sets/hero/set_plan.json
+    python "<skill-dir>/scripts/video2d_sprite_set.py" plan --master art/hero/master.json --output-dir sets/hero
+    python "<skill-dir>/scripts/video2d_sprite_set.py" run --plan sets/hero/set_plan.json
+    python "<skill-dir>/scripts/video2d_sprite_set.py" review --plan sets/hero/set_plan.json
+    python "<skill-dir>/scripts/video2d_sprite_set.py" accept --plan sets/hero/set_plan.json --action idle --take 1
+    python "<skill-dir>/scripts/video2d_sprite_set.py" retake --plan sets/hero/set_plan.json --action attack --fix weapon-shape
+    python "<skill-dir>/scripts/video2d_sprite_set.py" report --plan sets/hero/set_plan.json
 
 | Verb | Flags | Writes |
 |---|---|---|
@@ -75,8 +75,8 @@ either copy changed.
 The square canvas keeps the master's own framing (scale 1, so the provider input is the padded
 master itself). The tall and wide canvases keep the master's feet margin; tall shrinks the subject
 until 34% of the height is free above the head. Each placement is one recorded transform:
-`prepare_i2v_input.py prepare --canvas --scale --root --anchor --action-padding`, where the action
-padding covers the whole video footprint on the master canvas, so `register_clip.py apply` never
+`video2d_prepare_i2v_input.py prepare --canvas --scale --root --anchor --action-padding`, where the action
+padding covers the whole video footprint on the master canvas, so `video2d_register_clip.py apply` never
 clips motion. "Pinned" passes the action's `input.png` (the master as placed on that canvas) as
 `--last-frame`; when the route refuses or ignores a last frame the take records
 `pinnedLastFrame: false` and why.
@@ -93,7 +93,7 @@ agent can read and edit `motion`, `negatives` and `gates` in `set_plan.json` bef
 
 ## The run, per action
 
-1. **Input.** `prepare_i2v_input.py prepare` writes `actions/<id>/job/` (input.png, the keyed
+1. **Input.** `video2d_prepare_i2v_input.py prepare` writes `actions/<id>/job/` (input.png, the keyed
    master.png, registration_job.json).
 2. **Prompt.** [motion-prompts.md](video2dsprite-motion-prompts.md): `The same <identity_recap>, facing <X> the
    entire time and never turning around, <template>`, the same start and end pose, the action's
@@ -114,12 +114,12 @@ agent can read and edit `motion`, `negatives` and `gates` in `set_plan.json` bef
    round. When the round is spent, the take with the fewest failures and the longest usable
    window is kept: its usable frames are registered with `--range` and the choice is logged
    (`best-window` in takes.jsonl). No usable window marks the action `failed`.
-7. **Register.** `register_clip.py apply --lock feet` (per the table) with the master's rest pose
+7. **Register.** `video2d_register_clip.py apply --lock feet` (per the table) with the master's rest pose
    as frame 0.
-8. **Cut.** Loops: `gait_loop.py select`; with `--fps` below the clip's rate the loop window is
-   resampled onto the tick grid with `retime.py` (60 Hz when a frame is a whole number of ticks,
+8. **Cut.** Loops: `video2d_gait_loop.py select`; with `--fps` below the clip's rate the loop window is
+   resampled onto the tick grid with `video2d_retime.py` (60 Hz when a frame is a whole number of ticks,
    else the rate's own fraction: `--frame-ms 80` plays exactly 80 ms frames on a 25 Hz grid).
-   One-shots (timing `auto`): `retime.py --auto-oneshot --range 0:N --duration <ms>` over the
+   One-shots (timing `auto`): `video2d_retime.py --auto-oneshot --range 0:N --duration <ms>` over the
    registered frames. The motion energy (mean premultiplied change between frames) finds the onset,
    the moving spans and the settle (the pose back within 15% of its excursion); static holds inside
    the action are cut to their first two frames and their last; the keys from the QC landmarks
@@ -127,9 +127,9 @@ agent can read and edit `motion`, `negatives` and `gates` in `set_plan.json` bef
    pin those source frames to fractions of the length (a key with a hold is a hit-stop), the spans
    between keys are compressed evenly and sampled at the plan's fps (else the clip's). Events: `in`,
    `hit` (attacks; `impactMs`), `custom:<key>`, `cancel` mapped through the same warp, `end`. Timing
-   `source`, or a retime that fails, keeps the old cut: `retime.py --range` over the motion window
+   `source`, or a retime that fails, keeps the old cut: `video2d_retime.py --range` over the motion window
    (onset - 2 to settle + 3) at the clip's speed.
-9. **Finish.** `finish_frames.py hd|pixel --frames registered/frames --output-dir finished
+9. **Finish.** `video2d_finish_frames.py hd|pixel --frames registered/frames --output-dir finished
    --target-height N [--scale-ref FILE] [--palette FILE | --colors N] [--outline M] [--canvas WxH
    [--canvas-anchor X,Y]] [--colour-lock job/master.png] [--loop-policy oneshot]`. The
    scale-reference action (idle when planned) finishes first; every other action passes its finish
@@ -137,17 +137,17 @@ agent can read and edit `motion`, `negatives` and `gates` in `set_plan.json` bef
    (the action's keyed job master; `plan --no-colour-lock` turns it off). A pixel set without
    `--palette` learns `--colors` (default 32) colours on the scale-reference action and passes that
    `palette.json` to every other action, so the whole character shares one palette. One-shots are
-   finished with `--loop-policy oneshot`. Until finish_frames.py is installed the private stand-in runs (same arguments):
+   finished with `--loop-policy oneshot`. Until video2d_finish_frames.py is installed the private stand-in runs (same arguments):
    rest pose = frame 0, scale = target / rest height (or the reference scale times sqrt of the
    rest-area ratio, clamped to 3%), grid pinned to the stance anchor, premultiplied box resample;
    hd keeps full colour with the alpha floor, pixel binarises alpha at 0.5 and maps every frame to
    one median-cut palette (or `--palette`) without dither. `FORGE_FINISH_FRAMES=standin` forces the
    stand-in; a path names another finisher.
 10. **Package and verify.** The cut's selection is rebound 1:1 to the finished frames (new hashes,
-    same indices, durations and events), then `engine_export.py package --crop-union --max-side
+    same indices, durations and events), then `video2d_engine_export.py package --crop-union --max-side
     <no resize> --source-size/--source-anchor <finished canvas and anchor> --body-height-px N
     --formats png,webm,packed` (pixel adds `--pixel-art --sampling nearest`; a plan `--canvas` drops
-    `--crop-union`, so the atlas keeps the requested cell) and `engine_export.py verify`. A failed verify repackages once with `--crf-webm 18 --crf-packed 12`.
+    `--crop-union`, so the atlas keeps the requested cell) and `video2d_engine_export.py verify`. A failed verify repackages once with `--crf-webm 18 --crf-packed 12`.
 
 Default target heights: hd 256 px, pixel 80 px, a boss twice that (a pixel outline is included).
 `--fps` defaults to the clip's own rate for hd and 12 for pixel; `--frame-ms 80` (or `--fps 12.5`)
@@ -214,10 +214,10 @@ look at every sheet (Read in Claude Code, view_image in Codex) and then:
   take's sheet unchanged). Accepting another take, or a failed take with `--window START:END`,
   makes it the chosen take; the next `run` finishes and packages it. The verdict reaches the
   package either way: a take that is already packaged gets a `review_verdict.v1` bound to the
-  package's inputDigest, recorded in place by `engine_export.py review` (animation.json
+  package's inputDigest, recorded in place by `video2d_engine_export.py review` (animation.json
   `reviewStatus: accepted`, the QA `review_verdict` check, animation-qa.json and provenance.json
   rewritten together, verify-qa.json re-bound, no re-encode); a take packaged later gets one bound
-  to its selection file, passed to `engine_export.py package --review`. The summary line's
+  to its selection file, passed to `video2d_engine_export.py package --review`. The summary line's
   `reviewStatus` says which happened (null: the next `run` does it).
 - `retake --action X --fix <id>` rejects the action semantically: a new round starts with the
   clause (an id from the library, such as `weapon-shape`, `no-text`, `no-flares`,

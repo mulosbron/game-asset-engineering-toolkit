@@ -40,10 +40,10 @@ Set `BLENDER_EXE` (or put Blender on PATH) for Blender stages.
 
 | # | Stage | Tool |
 |---|---|---|
-| 1 | Inventory and triage: keep / repair / rebuild / drop | `inventory`, `inventory_blender.py` |
-| 2 | Geometry: apply transforms, real scale, base-center pivot, cleanup, decimate, export GLB | `normalize_blender.py` |
-| 3 | Texel density to the per-class px/cm target; unwrap if UVs are missing | `texel_blender.py` |
-| 4 | Textures: upscale, derive PBR, palette remap last | `upscale_batch.py`, `pbr_derive.py`, `palette` |
+| 1 | Inventory and triage: keep / repair / rebuild / drop | `inventory`, `harmonizer_inventory_blender.py` |
+| 2 | Geometry: apply transforms, real scale, base-center pivot, cleanup, decimate, export GLB | `harmonizer_normalize_blender.py` |
+| 3 | Texel density to the per-class px/cm target; unwrap if UVs are missing | `harmonizer_texel_blender.py` |
+| 4 | Textures: upscale, derive PBR, palette remap last | `harmonizer_upscale_batch.py`, `harmonizer_pbr_derive.py`, `palette` |
 | 5 | Engine: master shader, palette remap node, LUT, fog, ambient | manual, see `references/asset-harmonizer-pipeline-reference.md` |
 | 6 | QA gate: failing assets go back to the stage named in the report | `qa` |
 

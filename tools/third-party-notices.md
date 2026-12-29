@@ -29,7 +29,7 @@ Restore a library with `git clone <upstream> libraries/<folder>` and check out t
 | `libraries/com.github.liberatedpixelcup.universal-lpc-spritesheet-character-generator` | <https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator> | `86160e7507d6841259cff624a51a63c1d4847ee3` | Checked-out commit |
 | `libraries/com.github.matinsizen.ai-3d-animator-skill` | <https://github.com/matinsizen/ai-3d-animator-skill> | `48ab533d73dd52b87483abdfb843f6d270313970` | Checked-out commit |
 | `libraries/com.github.nadermx.backgroundremover` | <https://github.com/nadermx/backgroundremover> | `fa480627829759b902f8c233388d7aa67ab38099` | Checked-out commit |
-| `libraries/com.github.nvlabs.motionbricks` | <https://github.com/NVlabs/motionbricks> | `54fc563aeaaf819a753d72cc9fdc6713989cdd43` | Checked-out commit |
+| `libraries/com.github.nvlabs.motionbricks` | <https://github.com/NVlabs/motionbricks> | `54fc563aeaaf819a753d72cc9fdc6713989cdd43` | Checked-out commit. Its sample motions are for evaluation only: never put them in a game |
 | `libraries/com.github.orama-interactive.pixelorama` | <https://github.com/Orama-Interactive/Pixelorama> | `e2529b4e21a63d56ce0b1c5c7e91da6bfbe00957` | Checked-out commit |
 | `libraries/com.github.patch-gg.pixelfx` | <https://github.com/patch-gg/pixelfx> | `a84159688af3ca37a4be05a0d422b94451b2e24e` | Checked-out commit |
 | `libraries/com.github.retro-diffusion.pixel-art-fixer` | <https://github.com/Retro-Diffusion/pixel-art-fixer> | `ef376e57e1c272633ca2dbf5f29ec3fcf6596465` | Checked-out commit |
@@ -59,6 +59,24 @@ Three large skill collections are kept as local clones in `libraries/` and linke
 | `libraries/blender-skills` | <https://github.com/arjun988/blender-skills> (MIT, local copy is version 1.3.0) | 94 Blender specialist skills driven through [Blender MCP](https://github.com/ahujasid/blender-mcp); upstream has since added a `meshy-3d` skill |
 | `libraries/awesome-gamedev` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> | About 80 engine, discipline, genre and shipping skills behind one router |
 | `libraries/claude-code-game-studios` | <https://github.com/Donchitos/Claude-Code-Game-Studios> | 78 studio production skills, agents and docs |
+
+## Linked tools without a local copy
+
+| Tool | Author | License | Our reference |
+|---|---|---|---|
+| [TsubuNova](https://github.com/HarukiExplorer/tsubunova) | TsubuNova contributors | MIT, built-in recordings CC0 | [tsubunova](../references/tsubunova.md) |
+| [vfxsmith-skill](https://github.com/seraseraqqq/vfxsmith-skill) | seraseraqqq | MIT, paid packs on its site excluded | [vfxsmith](../references/vfxsmith.md) |
+| [Pixel Grove](https://github.com/goemon-labs/pixel-grove) | Goemon | CC0 1.0 | [pixel-grove](../references/pixel-grove.md) |
+| [OpenGameKit](https://github.com/selimagirel/OpenGameKit) | Selim.py | MIT for the software. The `onyx`, `sky` and `ruby` artwork is not redistributable | [opengamekit](../references/opengamekit.md) |
+| [SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) | NVIDIA | CC BY 4.0, credit required | [simready-assets](../references/simready-assets.md) |
+| [SimReady GLB](https://huggingface.co/datasets/codepawl/simready-glb) | codepawl | CC BY 4.0, credit NVIDIA | [simready-assets](../references/simready-assets.md) |
+| [dotta-experiments](https://github.com/aimrdy/dotta-experiments) | dotta | MIT | [dotta-experiments](../references/dotta-experiments.md) |
+| [PixelQuest Studio](https://github.com/belubruh123/PixelQuest-Studio) | belubruh123 | MIT | [pixelquest-studio](../references/pixelquest-studio.md) |
+| [slashfx](https://github.com/KanghyuckMoon/slashfx) | KanghyuckMoon | MIT | [slashfx](../references/slashfx.md) |
+| [Susuki](https://github.com/Baylel-Games/susuki) | Baylel Games | MIT, some rally sounds from CC BY 3.0 recordings | [susuki](../references/susuki.md) |
+| [OpenSprite](https://github.com/selimagirel/OpenSprite) | Selim.py | MIT for the code, not for the Sky, Ruby and Onyx artwork | [opensprite](../references/opensprite.md) |
+| [gamedev-craft](https://github.com/ndragun92/gamedev-craft) | Nemanja Dragun | MIT. Lessons written in our own words, no files copied | [gamedev-craft](../references/gamedev-craft.md) |
+| Fire and waterfall picture tutorials | solutionb ([@SolutionB2u](https://x.com/SolutionB2u)) | No license stated. Method described in our own words, no pictures copied | [pixel-art-fire-and-waterfall](../references/pixel-art-fire-and-waterfall.md) |
 
 ## SpriteCook guides
 
@@ -92,6 +110,36 @@ Several techniques in this toolkit were learned from the public guides of [Sprit
 | [Pixel art cast shadow from your sprite](https://www.spritecook.ai/blog/pixel-art-cast-shadow-from-sprite-godot-unity) | [sprite-shadows-2d](../references/sprite-shadows-2d.md) |
 | [Sprite stacking with full 3D rotation](https://www.spritecook.ai/blog/sprite-stacking-3d-rotation) | [sprite-stacking-3d-rotation](../references/sprite-stacking-3d-rotation.md) |
 | [How to hide a game save in a screenshot](https://www.spritecook.ai/blog/playable-screenshots) | [playable-screenshots](../references/playable-screenshots.md) |
+| [game-assets](https://github.com/Rare-Works/game-assets) | Rare Works | MIT for the tool, each asset has its own | [game-assets-mcp](../references/game-assets-mcp.md) |
+| [KayKit Dungeon Remastered](https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0) | Kay Lousberg | CC0 1.0 | [game-assets-mcp](../references/game-assets-mcp.md) |
+| [ZzFX](https://github.com/KilledByAPixel/ZzFX) | Frank Force | MIT | [sound-and-voice-generators](../references/sound-and-voice-generators.md) |
+| [VOICEVOX](https://github.com/VOICEVOX/voicevox) | Hiroshiba Kazuyuki | LGPL 3.0 or a separate license. Credit required, each voice has its own terms | [sound-and-voice-generators](../references/sound-and-voice-generators.md) |
+| [Ren'Py](https://github.com/renpy/renpy) | Tom Rothamel and contributors | Mostly MIT, parts LGPL | [visual-novel-engines](../references/visual-novel-engines.md) |
+| [WebGAL](https://github.com/OpenWebGAL/WebGAL) | OpenWebGAL | MPL 2.0 | [visual-novel-engines](../references/visual-novel-engines.md) |
+| [Unity Toon Shader](https://github.com/Unity-Technologies/com.unity.toonshader) | Unity Technologies | Unity Companion License | [anime-3d-look](../references/anime-3d-look.md) |
+| [Unity-Chan Toon Shader 2](https://github.com/unity3d-jp/UnityChanToonShaderVer2_Project) | Unity Technologies Japan | Unity-Chan License 2.0, full text not read | [anime-3d-look](../references/anime-3d-look.md) |
+| [MMD Tools](https://github.com/MMD-Blender/blender_mmd_tools) | MMD-Blender | GPL 3.0. Models and motions have their own terms | [anime-3d-look](../references/anime-3d-look.md) |
+| [MCP for Unity](https://github.com/CoplayDev/unity-mcp) | CoplayDev | MIT | [unity-mcp](../references/unity-mcp.md) |
+| [Godogen](https://github.com/htdt/godogen) | htdt | MIT | [game-tool-stack](../references/game-tool-stack.md) |
+| [Tiled](https://github.com/mapeditor/tiled) | Thorbjørn Lindeijer and contributors | GPL for the editor, BSD 2-Clause for `libtiled` | [game-tool-stack](../references/game-tool-stack.md) |
+| [game-model-detail](https://github.com/starwakelabs-sketch/game-model-detail) | starwakelabs-sketch | No license found. Idea credited, no text copied | [believable-3d-details](../references/believable-3d-details.md) |
+| [MapSynth](https://github.com/xirtus/mapsynth) | xirtus | MPL 2.0 | [mapsynth](../references/mapsynth.md) |
+| [Pixel Forge](https://pforge.nineheavens.online/) | Its author, name not found on the page | Free web page, no source code found | [pixel-forge](../references/pixel-forge.md) |
+| [ply2d](https://github.com/danielwh2/ply2d) | Daniel White | MIT | [ply2d](../references/ply2d.md) |
+| [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) | OpenMOSS | Apache 2.0 | [local-image-to-3d](../references/local-image-to-3d.md) |
+| [SkinTokens](https://github.com/VAST-AI-Research/SkinTokens) | VAST AI Research | MIT | [local-image-to-3d](../references/local-image-to-3d.md) |
+| [3DWorldBuilding.skill](https://github.com/Newzil-git/3DWorldBuilding.skill) | Newzil, adapted with permission from an article by 数字生命卡兹克 | MIT | [staged-blender-worlds](../references/staged-blender-worlds.md) |
+| [Pixel Barista](https://github.com/cayden970207/pixel-barista), nb3-pixel-craft, pixel-water-and-25d-layers | cayden970207 | MIT, pictures CC0 1.0 | [pixel-barista](../references/pixel-barista.md) |
+| [aseprite-mcp](https://github.com/diivi/aseprite-mcp) | diivi | MIT | [aseprite-mcp](../references/aseprite-mcp.md) |
+| [Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) | Ivan Murzak | Apache 2.0 | [unity-mcp](../references/unity-mcp.md) |
+| [unreal-mcp](https://github.com/chongdashu/unreal-mcp) | chongdashu | Page says MIT, no license file found | [unreal-mcp](../references/unreal-mcp.md) |
+| [Game Dev Agentic Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills) | Divergent AI | LGPL 3.0. Linked only, no text copied | [game-tool-stack](../references/game-tool-stack.md) |
+| [ink](https://github.com/inkle/ink) | inkle | MIT | [ink-stories](../references/ink-stories.md) |
+| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Comfy Org | GPL 3.0. Models have their own licenses | [comfyui](../references/comfyui.md) |
+| [headless-game-balance](https://github.com/nitzangames/headless-game-balance) | nitzangames | MIT | [game-number-design](../references/game-number-design.md) |
+| [Mechflow](https://github.com/Yalton/mechflow) | Yalton | MIT | [game-economy-model](../references/game-economy-model.md) |
+| [GEEvo](https://github.com/FlorianRupp/GEEvo-game-economies) | Florian Rupp and Kai Eckert | MIT | [game-economy-model](../references/game-economy-model.md) |
+| [AlterLab GameForge](https://github.com/AlterLab-IEU/AlterLab_GameForge) | AlterLab | MIT. Copies in [Skill2Env](https://github.com/NVlabs/Skill2Env) by NVIDIA, Apache 2.0 | [game-economy-model](../references/game-economy-model.md) |
 
 We found no license for the guides' text or code, so write new references in your own words and do not copy either into this repository. This toolkit is not affiliated with SpriteCook.
 

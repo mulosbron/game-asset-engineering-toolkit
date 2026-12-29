@@ -5,7 +5,7 @@ skills and carry their CLI's own frontmatter.
 
 | Profile | Used by | Route |
 |---|---|---|
-| [video-agent.md](generate2dmedia-video-agent.md) | `cli_media.py video --route grok-acp` (also through `route_media.py video`) as `grok agent --agent-profile ... stdio` | Grok (local CLI) in ACP mode: the local video route |
+| [video-agent.md](generate2dmedia-video-agent.md) | `media2d_cli_media.py video --route grok-acp` (also through `media2d_route_media.py video`) as `grok agent --agent-profile ... stdio` | Grok (local CLI) in ACP mode: the local video route |
 
 The order of the media routes (see [route-media.md](generate2dmedia-route-media.md)):
 

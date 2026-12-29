@@ -60,6 +60,6 @@ Do the engine layer (stage 5) before expensive retexturing. A LUT plus fog often
 ## Limits
 
 - Palette remap is nearest-color, no dithering. For painted styles with soft gradients, add dithering with ImageMagick (`-dither FloydSteinberg -remap`).
-- `pbr_derive.py` is a scripted fallback. Materialize gives better maps but has no official command-line mode.
-- `ai_retexture.py` restyles flat textures. Use Stable Projectorz when you need multi-view projection onto the model.
+- `harmonizer_pbr_derive.py` is a scripted fallback. Materialize gives better maps but has no official command-line mode.
+- `harmonizer_ai_retexture.py` restyles flat textures. Use Stable Projectorz when you need multi-view projection onto the model.
 - The GLB reader in `inventory` and `qa` ignores node transforms other than scale flags, and the Blender scripts have not been run against a real stock yet.

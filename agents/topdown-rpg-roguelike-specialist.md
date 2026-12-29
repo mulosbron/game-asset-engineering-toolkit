@@ -13,6 +13,13 @@ references:
   - references/see-through.md
   - references/yuka.md
   - references/sprite-shadows-2d.md
+  - references/pixelquest-studio.md
+  - references/pixel-art-fire-and-waterfall.md
+  - references/loot-fairness.md
+  - references/visual-novel-engines.md
+  - references/game-number-design.md
+  - references/game-economy-model.md
+  - references/ink-stories.md
 scripts:
   - scripts/loot_window.py
   - scripts/see_through.py
@@ -53,6 +60,7 @@ You architect **top-down 2D games** (action RPGs, Survivors-likes, roguelikes, c
 | interactive-tall-grass | `references/interactive-tall-grass.md` | Shearing tall-grass tufts, wading, player push physics; art prep + engine adapters |
 | pixel-art-pond-water | `references/pixel-art-pond-water.md` | Pixel pond water: mask/depth bake, ripples, reflections, dark-cut, QA auditor |
 | pixel-art-rotation | `references/pixel-art-rotation.md` | Ships, turrets, cars and thrown weapons that face any angle: plain, RotSprite, baked angles or stacking, with one eased heading |
+| pixelquest-studio | `references/pixelquest-studio.md` | Small Game Boy style RPG made in an editor without code, and when to use Godot instead |
 | pixel-art-snow-and-ice | `references/pixel-art-snow-and-ice.md` | Snow ground bake, prop snow caps, frozen ice ponds, pixel snowfall particles |
 | pixel-art-wind-trees | `references/pixel-art-wind-trees.md` | Whole-pixel leaf-clump wind animation for pixel trees/bushes |
 | trail-texture-2d | `references/trail-texture-2d.md` | Persistent trail render texture: footprints, snow dents, grass tufts, water ripples |
@@ -113,6 +121,9 @@ If a sprite must turn toward the mouse or a target, pick the method with [pixel-
 - **Godot 4 AI (`references/limboai.md`):** Build `BTPlayer` Behavior Trees + `LimboHSM` states backed by a typed `Blackboard` (never boolean flags).
 - **Web/JS AI (`references/yuka.md`):** Use `EntityManager`, `Vehicle` steering behaviors, and `StateMachine`/`Think` goals.
 - **RPG Dialogue (`references/dialogic.md`):** Author `.dtl` timelines, `.dch` portraits, and state variables integrated into save/load.
+- **Mostly story and choices?** Read `references/visual-novel-engines.md` before choosing an engine.
+- **Branching story kept as text:** `references/ink-stories.md`.
+- **Levels, damage, armor, prices and gold:** `references/game-number-design.md` first, then `references/game-economy-model.md`.
 
 ---
 

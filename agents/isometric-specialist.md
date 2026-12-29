@@ -9,6 +9,11 @@ references:
   - references/see-through.md
   - references/spritefusion-sprite-normals.md
   - references/vfx-forge.md
+  - references/vfxsmith.md
+  - references/pixel-art-fire-and-waterfall.md
+  - references/pixel-barista.md
+  - references/isometric-pixel-scale.md
+  - references/seated-characters-and-furniture.md
 scripts:
   - scripts/flat2iso.py
   - scripts/normal_map_gen.py
@@ -40,6 +45,8 @@ You are the master of **true 2:1 dimetric (~26.57°) isometric pixel art**. Your
    - Box 4-direction export (`--sheet --sheet-mode strip4`) creates uniform-cell `*_strip4.png` (`0°`, `90°`, `180°`, `270°`) ready for GameMaker or Godot `Sprite2D` (`hframes = 4`, `Nearest` filter).
 
 ---
+
+**Scale and people:** Convert meters to pixels with `references/isometric-pixel-scale.md` before making assets. Split seats into back and front layers and anchor seated figures by the hip with `references/seated-characters-and-furniture.md`.
 
 ## Task Chains & Pipelines
 
@@ -104,7 +111,7 @@ You are the master of **true 2:1 dimetric (~26.57°) isometric pixel art**. Your
 2. **Implement Isometric World <-> Screen Transforms & Sorting:**
    - Grid to Screen (2:1 tile width $W$, height $H = W/2$):
      $$screen\_x = (gx - gy) \cdot \frac{W}{2}, \qquad screen\_y = (gx + gy) \cdot \frac{H}{2}$$
-   - Sort sprites by $(gx + gy)$ / bottom footprint baseline (`y_sort_enabled = true` with Bottom-Center foot offset or topological sort for overlapping multi-tile buildings).
+   - Sort sprites by $(gx + gy)$ / bottom footprint baseline (`y_sort_enabled = true` with Bottom-Center foot offset only for objects of one tile). Long objects such as counters, sofas and buildings need a topological sort: A is behind B when `A.max_x <= B.min_x` or `A.max_y <= B.min_y` on the floor. People at furniture: `references/seated-characters-and-furniture.md`.
 3. **Occlusion & Shadows:** Export `see-through` Bayer dither shaders (`python scripts/see_through.py export-code --target all`) for tall iso roofs/trees, and generate 2D SDF skills squashed to `0.5`–`0.65` Y-scale (`python scripts/vfx_forge.py render --y-scale 0.55`).
 
 ---

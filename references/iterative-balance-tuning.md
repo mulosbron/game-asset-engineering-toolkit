@@ -16,7 +16,7 @@ Before touching a single number, identify which archetype you are tuning:
 | **PvE / Difficulty & Build Viability** | Roguelikes, action RPGs, platformers, tower defense, survival | Stage/boss clear rate (e.g. `65–75%` Normal, `20–35%` Hard), TTK, death rate, build spread | **Anti-Creep Budget:** Separate *relative build rebalancing* (power-neutral) from *global difficulty shifts* (curve tuning). Never mix both in one round. |
 | **Economy & Pacing** | Strategy, city-builders, crafting, RPG economies, idle | Sink/faucet ratio, time-to-milestone, bankruptcy/deadlock rate, dominant-strategy rate | **Flow Conservation:** Track net faucet minus sink delta per round so currency neither inflates nor starves. |
 
-See [references/iterative-balance-tuning-genre-playbooks.md](iterative-balance-tuning-genre-playbooks.md) for concrete tuning recipes per genre and for combining headless simulation with human playtests (`references/playtest.md`).
+See [references/iterative-balance-tuning-genre-playbooks.md](iterative-balance-tuning-genre-playbooks.md) for concrete tuning recipes per genre and for combining headless simulation with human playtests (`references/playtest.md`). To choose the formulas in the first place, see [game-number-design](game-number-design.md), and to model currencies see [game-economy-model](game-economy-model.md).
 
 ## Six Core Rules (Non-Negotiable)
 
@@ -68,7 +68,7 @@ Execute each round in exact order:
    # Example: PvE encounter/build telemetry (clear_rate / TTK / score)
    python scripts/analyze_balance.py pve_round0.csv --mode pve --target 70.0 --band 65.0 75.0
    ```
-   Monitor long runs via `progress.json` (written atomically by `parallel_sim.py`).
+   Monitor long runs via `progress.json` (written atomically by `balance_parallel_sim.py`).
 
 2. **Compute Budgeted Edit Plan:**
    - Partition entities into `HIGH (> upper)`, `OK (in-band)`, `LOW (< lower)`.

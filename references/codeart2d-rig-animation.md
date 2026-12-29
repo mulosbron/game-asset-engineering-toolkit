@@ -11,10 +11,10 @@ The worked example is `tools/codeart2d-hero.rig.svg` with `tools/codeart2d-hero.
 Run from the project root; outputs go to a new folder inside the project.
 
 ```text
-python "<skill-dir>/scripts/rig_animate.py" --rig hero.rig.svg --anim hero.anim.json --output-dir out/hero-v1 --route pixel --build-clips --strict-qc
-python "<skill-dir>/scripts/rig_animate.py" --anim hero.anim.json --output-dir out/hero-hd --route vector --zoom 4 --stroke-scale 1.0 --build-clips
-python "<skill-dir>/scripts/rig_animate.py" --anim hero.anim.json --output-dir out/hero-idle --clips idle --palette palette.json --variant night
-python "<skill-dir>/scripts/rig_animate.py" --anim hero.anim.json --output-dir out/hero-godot --godot-world-height 1.8
+python "<skill-dir>/scripts/codeart_rig_animate.py" --rig hero.rig.svg --anim hero.anim.json --output-dir out/hero-v1 --route pixel --build-clips --strict-qc
+python "<skill-dir>/scripts/codeart_rig_animate.py" --anim hero.anim.json --output-dir out/hero-hd --route vector --zoom 4 --stroke-scale 1.0 --build-clips
+python "<skill-dir>/scripts/codeart_rig_animate.py" --anim hero.anim.json --output-dir out/hero-idle --clips idle --palette palette.json --variant night
+python "<skill-dir>/scripts/codeart_rig_animate.py" --anim hero.anim.json --output-dir out/hero-godot --godot-world-height 1.8
 ```
 
 In Claude Code `<skill-dir>` is `${CLAUDE_SKILL_DIR}`. `--rig` defaults to the `rig` path inside the animation (relative to the animation file). On success the script prints one JSON line with `output`, `metadata` (codeart-meta.json), `report` (rig-report.json), the clips and the frame count. Errors print `error: ...` and exit 1 (an unexpected failure too, as one `error: internal error (...)` line); a wrong argument is a usage error with exit 2, and `--help` works even before numpy is installed. JSON may be saved with a UTF-8 BOM. `--output-dir` must not exist; the work is staged beside it and published only after QA, so with `--strict-qc` a failed check leaves nothing behind. Without `--strict-qc` a failing result is published for inspection (the summary's `qa` is `fail` and `failed_checks` names the checks) and the script exits 4, with `error: published with QA status fail: <check ids> (see rig-report.json)`; exit 0 means pass or warn.
@@ -36,7 +36,7 @@ In Claude Code `<skill-dir>` is `${CLAUDE_SKILL_DIR}`. `--rig` defaults to the `
 | `--godot-world-height H` | Also write `godot/<clip>.sprite3d.json` and `godot/sprite3d-bundle.json`. |
 | `--backend auto\|resvg_py\|resvg_js_cli\|chrome` | SVG rasterizer (resvg-py first). |
 
-Never send these frames through `generate2dsprite.py process`: its fit and alignment re-scale and move registered code art. Hand `clips.json` to `build_animation_clips.py` (or use `--build-clips`).
+Never send these frames through `generate2dsprite.py process`: its fit and alignment re-scale and move registered code art. Hand `clips.json` to `sprite_build_animation_clips.py` (or use `--build-clips`).
 
 ## The rig (portable SVG)
 

@@ -127,7 +127,7 @@ Run `python scripts/test_wind.py` for the math-level checks. In-engine debug vie
 
 - **Gust list:** `tools/pixel-art-wind-trees-wind.gd` → `var gusts` (also mirrored in `scripts/wind_trees.py`).
 - **Tree settings:** `tools/pixel-art-wind-trees-wind_tree.gd` `@export`s (per node in the Inspector) + the table above;
-  split parameters live in the `split_tree.py` command line.
+  split parameters live in the `wind_split_tree.py` command line.
 
 ## Optional extras (from the source article)
 

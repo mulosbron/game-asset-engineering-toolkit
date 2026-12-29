@@ -61,6 +61,15 @@ class Layout(unittest.TestCase):
                 with self.subTest(f"{md.name}: {path}"):
                     self.assertTrue((ROOT / path).is_file(), f"{md.name}: {path}")
 
+    def test_command_paths_exist(self):
+        for md in DOCS:
+            text = md.read_text(encoding="utf-8")
+            with self.subTest(md.name):
+                self.assertIsNone(re.search(r"\.\./[a-z0-9]+/scripts/", text), f"{md.name} names an old skill folder")
+                for path in re.findall(r"<skill-dir>/([\w./-]*\w)", text):
+                    if "<" not in path and "/" in path:
+                        self.assertTrue((ROOT / path).exists(), f"{md.name}: {path}")
+
     def test_no_em_dash(self):
         for p in [*DOCS, *TOOLS.iterdir(), *SCRIPTS.glob("*.py")]:
             if p.suffix in TEXT_SUFFIXES:

@@ -7,22 +7,22 @@ The recipe is the one that shipped in game-opus55 (base_kanetsugu.txt, base_nobu
 ## The flow
 
 1. Write a spec: a JSON file, flags, or both (flags win).
-2. Generate candidates: `generate --takes 3` calls generate2dmedia's `route_media.py` (API key first, then the local daemon). On a host with its own image tool, run `prompt`, generate with that tool and attach the listed references in order.
+2. Generate candidates: `generate --takes 3` calls generate2dmedia's `media2d_route_media.py` (API key first, then the local daemon). On a host with its own image tool, run `prompt`, generate with that tool and attach the listed references in order.
 3. Look at the takes (`takes.png` shows them side by side) and pick one. Check the identity, the facing, that nothing touches an edge and that no text appears.
 4. Fix a near-miss with `edit` ("Reproduce the FIRST image exactly ... THE ONLY CHANGE: ..."). Never re-roll a good still for a small fix.
 5. Run `approve`. It pads the chosen still and writes `master.png` and `master.json`.
 6. Make the motion clips from `master.png`, reusing `identity_recap` verbatim in every motion prompt.
 
-Run each command as one line from the project root. `<skill-dir>` is this reference's folder (`${CLAUDE_SKILL_DIR}` in Claude Code).
+Run each command as one line from the project root. `<skill-dir>` is the root folder of this toolkit, the one with `SKILL.md` (`${CLAUDE_SKILL_DIR}` in Claude Code).
 
 ```text
-python "<skill-dir>/scripts/master_still.py" prompt --spec art/specs/fox.json --output-dir art/master/fox-prompt
-python "<skill-dir>/scripts/master_still.py" generate --spec art/specs/fox.json --takes 3 --output-dir art/master/fox-gen
-python "<skill-dir>/scripts/master_still.py" pad --run art/master/fox-gen --take 2 --output-dir art/master/fox-pad2
-python "<skill-dir>/scripts/master_still.py" edit --run art/master/fox-gen --take 2 --change "make the cloak dark blue" --takes 2 --output-dir art/master/fox-edit1
-python "<skill-dir>/scripts/master_still.py" approve --run art/master/fox-edit1 --take 1 --output-dir art/master/fox
-python "<skill-dir>/scripts/master_still.py" approve --run art/master/fox-prompt --still art/inbox/fox.png --route host-image_gen --output-dir art/master/fox
-python "<skill-dir>/scripts/master_still.py" edit --master art/master/fox --change "repaint the face to match the SECOND image" --extra-reference art/refs/fox-face.png --extra-role "her portrait: it shows her real face" --output-dir art/master/fox-edit2
+python "<skill-dir>/scripts/sprite_master_still.py" prompt --spec art/specs/fox.json --output-dir art/master/fox-prompt
+python "<skill-dir>/scripts/sprite_master_still.py" generate --spec art/specs/fox.json --takes 3 --output-dir art/master/fox-gen
+python "<skill-dir>/scripts/sprite_master_still.py" pad --run art/master/fox-gen --take 2 --output-dir art/master/fox-pad2
+python "<skill-dir>/scripts/sprite_master_still.py" edit --run art/master/fox-gen --take 2 --change "make the cloak dark blue" --takes 2 --output-dir art/master/fox-edit1
+python "<skill-dir>/scripts/sprite_master_still.py" approve --run art/master/fox-edit1 --take 1 --output-dir art/master/fox
+python "<skill-dir>/scripts/sprite_master_still.py" approve --run art/master/fox-prompt --still art/inbox/fox.png --route host-image_gen --output-dir art/master/fox
+python "<skill-dir>/scripts/sprite_master_still.py" edit --master art/master/fox --change "repaint the face to match the SECOND image" --extra-reference art/refs/fox-face.png --extra-role "her portrait: it shows her real face" --output-dir art/master/fox-edit2
 ```
 
 Every command writes a new `--output-dir`: it refuses an existing one, stages its work beside it and publishes only a finished folder. It prints one ASCII JSON line. Errors print `error: ...` and exit 1; usage errors exit 2; `generate` and `edit` exit 3 when no route exists and 4 when every take failed. `generate` and `edit` take `--progress-file <jsonl>` (or `FORGE_PROGRESS_FILE`): one JSON line per stage (`prompt`, `take` N of M, `contact`, `publish`, `done` or `error`) for a host; stdout keeps its one line.
@@ -93,7 +93,7 @@ python "<generate2dmedia>/scripts/route_media.py" image --prompt-file <run>/prom
 - The run is `ok` when every take succeeded and `partial` when some did (both exit 0). It is `fail` when none did: the folder is still published for diagnosis, and the command prints `error: every take failed (...)` and exits 4.
 - Takes run one after another. The media CLI's stderr (estimates, warnings) is echoed live with a `[take N]` prefix; anything shaped like an API key or bearer token is replaced by `[redacted]` there and in `run.json`. `takes.png` shows two or more good takes side by side.
 - `--route` is passed through. `--media-arg=--flag` passes any other argument (write it with `=`). `--timeout` stops one take (default 1800 s).
-- `route_media.py` is found beside this reference (`../generate2dmedia/scripts/route_media.py`). `--media-cli PATH` overrides it, and `FORGE_ROUTE_MEDIA_FAKE=<script.py>` substitutes a fake for tests. A fake is recorded in `run.json` (`media.cli_source`) and is printed as a warning; `approve` also warns, so a fake take is never mistaken for a real generation.
+- `media2d_route_media.py` is found beside this reference (`<skill-dir>/scripts/media2d_route_media.py`). `--media-cli PATH` overrides it, and `FORGE_ROUTE_MEDIA_FAKE=<script.py>` substitutes a fake for tests. A fake is recorded in `run.json` (`media.cli_source`) and is printed as a warning; `approve` also warns, so a fake take is never mistaken for a real generation.
 
 No route at all: run `prompt`, generate with the host's own tool (attach the references in the order of `run.json` `references`), then run `approve --run <prompt dir> --still <image> --route <what made it>`.
 

@@ -28,7 +28,7 @@ Each game type produces its "pixel look" in a different layer. Before diving int
 
 | Game Type | Scene Root | Where Does the Pixel Look Come From? | Critical 3 Settings |
 | :--- | :--- | :--- | :--- |
-| **2D** | `Node2D` | Canvas filter + stretch settings | Default Filter = Nearest, Stretch Mode = canvas_items, Scale Mode = integer |
+| **2D** | `Node2D` | Canvas filter + stretch settings | Default Filter = Nearest, Stretch Mode = viewport, Scale Mode = integer |
 | **3D (low-poly)** | `Node3D` | Material filter + texel density | Material Texture Filter = Nearest, Mipmaps = Off, Shading = Per-vertex |
 | **2.5D FPS** | `Node3D` + `CanvasLayer` | Sprite3D billboard + low-resolution render | Billboard = Enabled, Alpha Cut = Discard, SubViewport stretch_shrink |
 | **2.5D Top-Down** | `Node2D` (Y-sort) or `Node3D` (HD-2D) | Y-sort ordering or Sprite3D billboard | y_sort_enabled, Sprite3D Billboard = Fixed Y, pivot = foot point |
@@ -73,7 +73,7 @@ In Project Settings (with Project → Project Settings → Advanced Settings ena
 | Setting | Full Path | Value | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Default Texture Filter** | `rendering/textures/canvas_textures/default_texture_filter` | `Nearest` (0) | Eliminates blurriness across all 2D rendering |
-| **Stretch Mode** | `display/window/stretch/mode` | `canvas_items` (or `viewport`) | Preserves pixel aspect across window sizes |
+| **Stretch Mode** | `display/window/stretch/mode` | `viewport` (or `canvas_items` for sharp text) | Preserves pixel aspect across window sizes |
 | **Stretch Aspect** | `display/window/stretch/aspect` | `keep` | Prevents stretch distortion |
 | **Stretch Scale Mode** | `display/window/stretch/scale_mode` | `integer` (4.2+) | Integer scaling → pixels scale evenly (on 4.0–4.1 open window at fixed resolution) |
 | **Snap 2D Transforms** | `rendering/2d/snap/snap_2d_transforms_to_pixel` | `On` (`true`) | Stops jitter on sub-pixel camera movement |
@@ -81,8 +81,8 @@ In Project Settings (with Project → Project Settings → Advanced Settings ena
 | **Screen Space AA** | `rendering/anti_aliasing/quality/screen_space_aa` | `Disabled` (0) | Same purpose (FXAA off) |
 
 **Stretch Mode choice (reference):**
-* `canvas_items`: 2D canvas renders at window resolution, sprites upscale with Nearest; UI text stays sharp (recommended starting point for most pixel-art games).
-* `viewport`: Entire root viewport (including 2D and 3D) renders at base resolution and upscales (Full retro look: PS1-era render, low-res 3D + UI).
+* `canvas_items`: 2D canvas renders at window resolution, sprites upscale with Nearest; UI text stays sharp. Sprites can then move and turn between game pixels, so choose it on purpose, for example for sharp text over pixel art.
+* `viewport`: Entire root viewport (including 2D and 3D) renders at base resolution and upscales (Full retro look: PS1-era render, low-res 3D + UI). **Default for pixel art**, and the setting that [pixel-perfect](pixel-perfect.md) and its audit expect.
 
 ### Texture Import Settings
 When PNGs are imported in Godot 4, they are processed as `CompressedTexture2D`:
@@ -392,7 +392,7 @@ aseprite -b character.aseprite --sheet-type horizontal --sheet character.png --d
 - [ ] Single palette file exists; all assets drawn from it (§1.1, §8.3)
 - [ ] PPU value decided and consistent everywhere (§1.2)
 - [ ] `default_texture_filter = Nearest` (§1.4)
-- [ ] Stretch: `canvas_items` + `keep` + `integer` (§1.4)
+- [ ] Stretch: `viewport` + `keep` + `integer`, or `canvas_items` by choice (§1.4)
 - [ ] `snap_2d_transforms_to_pixel = On` (§1.4)
 - [ ] MSAA / Screen Space AA disabled (§1.4)
 - [ ] All texture imports: Lossless, Mipmaps Off, Detect 3D Off, Fix Alpha Border On (§1.5)

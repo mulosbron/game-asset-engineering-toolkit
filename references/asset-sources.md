@@ -12,7 +12,7 @@ Large binary assets (meshes, textures, sprite datasets) live in the git-ignored 
 | `assets/org.opengameart.lpc` | <https://opengameart.org/content/lpc-collection>, <https://github.com/ElizaWy/LPC>, <https://github.com/universal-lpc-spritesheet-character-generator/universal-lpc-spritesheet-character-generator> | CC-BY-SA 3.0, GPL 3.0, dual licensed per part | `python scripts/lpc_character_builder.py --help` |
 | `assets/loot-window` | Unknown, placeholder art | Do not ship | Draw or generate your own at the sizes in [loot-window](loot-window.md) |
 
-Online sources that are searched live and have no local copy are in [opengame-databases](opengame-databases.md).
+Online sources that are searched live and have no local copy are in [opengame-databases](opengame-databases.md). Ready-made 3D effect sheets are in [tsubunova](tsubunova.md), realistic objects with physics data in [simready-assets](simready-assets.md), CC0 animated pixel sprites in [pixel-grove](pixel-grove.md) and preset effects, sounds and tiles in [opengamekit](opengamekit.md). To search many free sources at once and record every license, see [game-assets-mcp](game-assets-mcp.md).
 
 Each asset folder keeps its own `LICENSES.txt` or `LICENSE` file next to the data. Keep that file with any asset you copy into a game, and check `git check-ignore -- <path>` before publishing.
 

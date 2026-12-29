@@ -5,10 +5,10 @@ SDK dependency. Run commands from the user's project root; `<skill-dir>` is this
 skill's folder (`${CLAUDE_SKILL_DIR}` in Claude Code). Outputs and the spend ledger
 stay in the project, never in the skill folder.
 
-Skills reach this adapter through [`route_media.py`](generate2dmedia-route-media.md): when a key is
+Skills reach this adapter through [`media2d_route_media.py`](generate2dmedia-route-media.md): when a key is
 configured, the API is the first route and the configured key is the owner's
-consent, so `route_media.py` sends the request at once (it passes `--execute`).
-Run directly, `generate_media.py` keeps its dry run: every command is a dry run
+consent, so `media2d_route_media.py` sends the request at once (it passes `--execute`).
+Run directly, `media2d_generate_media.py` keeps its dry run: every command is a dry run
 until `--execute` is added; a dry run needs no key, makes no network call and
 writes nothing.
 
@@ -33,7 +33,7 @@ Each adapter lives in `scripts/media2d_media_providers.py` behind one interface:
 gating, request building, the submit answer, the status poll, the media download and
 error mapping. Each model's limits and doc URLs are in
 [capabilities.json](../tools/generate2dmedia-capabilities.json) (verified 2026-10-06 against the vendors'
-documentation, not by a live call). `python "<skill-dir>/scripts/media_providers.py" list`
+documentation, not by a live call). `python "<skill-dir>/scripts/media2d_media_providers.py" list`
 prints them.
 
 Console output is one line of ASCII JSON (non-ASCII text is `\u` escaped), and errors
@@ -42,7 +42,7 @@ pages (cp1252, cp950) never turn a finished paid job into a failure.
 
 ## The plan of a paid call
 
-Through `route_media.py` a configured key is consent and the estimate is printed with
+Through `media2d_route_media.py` a configured key is consent and the estimate is printed with
 the result (`estimateUsd`; `--dry-run` shows the plan first). Run directly, the
 command without `--execute` prints the plan:
 
@@ -63,12 +63,12 @@ credit.
 ## Images
 
 ```bash
-python "<skill-dir>/scripts/generate_media.py" image --provider openai --model gpt-image-2.5-sunburst --prompt-file hero.txt --size 1024x1024 --quality high --transparent --out-dir outputs/hero-api
-python "<skill-dir>/scripts/generate_media.py" image --provider openai --model gpt-image-2.5-sunburst --reference hero.png --prompt-file attack.txt --out-dir outputs/attack-api
-python "<skill-dir>/scripts/generate_media.py" image --provider gemini --model gemini-3-pro-image --reference hero.png --reference peer.png --prompt-file master.txt --size 1024x1024 --out-dir outputs/master-gemini
-python "<skill-dir>/scripts/generate_media.py" image --provider xai --model grok-imagine-image-2.0 --reference forest.png --prompt-file forest-night.txt --resolution 2k --quality medium --out-dir outputs/forest-api
-python "<skill-dir>/scripts/generate_media.py" image --provider byteplus --model dola-seedream-5-0-pro-260628 --reference hero.png --prompt-file master.txt --size 1024x1024 --out-dir outputs/master-seedream
-python "<skill-dir>/scripts/generate_media.py" image --provider fal --model fal-ai/nano-banana-2/edit --reference hero.png --prompt-file master.txt --size 1024x1024 --out-dir outputs/master-fal
+python "<skill-dir>/scripts/media2d_generate_media.py" image --provider openai --model gpt-image-2.5-sunburst --prompt-file hero.txt --size 1024x1024 --quality high --transparent --out-dir outputs/hero-api
+python "<skill-dir>/scripts/media2d_generate_media.py" image --provider openai --model gpt-image-2.5-sunburst --reference hero.png --prompt-file attack.txt --out-dir outputs/attack-api
+python "<skill-dir>/scripts/media2d_generate_media.py" image --provider gemini --model gemini-3-pro-image --reference hero.png --reference peer.png --prompt-file master.txt --size 1024x1024 --out-dir outputs/master-gemini
+python "<skill-dir>/scripts/media2d_generate_media.py" image --provider xai --model grok-imagine-image-2.0 --reference forest.png --prompt-file forest-night.txt --resolution 2k --quality medium --out-dir outputs/forest-api
+python "<skill-dir>/scripts/media2d_generate_media.py" image --provider byteplus --model dola-seedream-5-0-pro-260628 --reference hero.png --prompt-file master.txt --size 1024x1024 --out-dir outputs/master-seedream
+python "<skill-dir>/scripts/media2d_generate_media.py" image --provider fal --model fal-ai/nano-banana-2/edit --reference hero.png --prompt-file master.txt --size 1024x1024 --out-dir outputs/master-fal
 ```
 
 - Add `--execute` to send one paid request. Image count is fixed to one.
@@ -110,10 +110,10 @@ python "<skill-dir>/scripts/generate_media.py" image --provider fal --model fal-
 ## Videos and resume
 
 ```bash
-python "<skill-dir>/scripts/generate_media.py" video --provider xai --model grok-imagine-video-1.5 --reference hero.png --prompt-file idle.txt --duration 6 --resolution 720p --last-frame hero.png --keyframe hero-mid.png@3 --out-dir outputs/idle-api --execute
-python "<skill-dir>/scripts/generate_media.py" video --provider byteplus --model dreamina-seedance-2-0-260128 --reference hero.png --last-frame hero.png --prompt-file idle.txt --duration 6 --out-dir outputs/idle-seedance --execute
-python "<skill-dir>/scripts/generate_media.py" video --provider fal --model fal-ai/kling-video/v3/pro/image-to-video --reference hero.png --last-frame hero.png --prompt-file idle.txt --duration 6 --out-dir outputs/idle-kling --execute
-python "<skill-dir>/scripts/generate_media.py" resume --job outputs/idle-api/job.json --timeout 600
+python "<skill-dir>/scripts/media2d_generate_media.py" video --provider xai --model grok-imagine-video-1.5 --reference hero.png --prompt-file idle.txt --duration 6 --resolution 720p --last-frame hero.png --keyframe hero-mid.png@3 --out-dir outputs/idle-api --execute
+python "<skill-dir>/scripts/media2d_generate_media.py" video --provider byteplus --model dreamina-seedance-2-0-260128 --reference hero.png --last-frame hero.png --prompt-file idle.txt --duration 6 --out-dir outputs/idle-seedance --execute
+python "<skill-dir>/scripts/media2d_generate_media.py" video --provider fal --model fal-ai/kling-video/v3/pro/image-to-video --reference hero.png --last-frame hero.png --prompt-file idle.txt --duration 6 --out-dir outputs/idle-kling --execute
+python "<skill-dir>/scripts/media2d_generate_media.py" resume --job outputs/idle-api/job.json --timeout 600
 ```
 
 - **xAI**: `grok-imagine-video-1.5` takes `--last-frame` and up to 4 `--keyframe
@@ -134,9 +134,9 @@ python "<skill-dir>/scripts/generate_media.py" resume --job outputs/idle-api/job
   LTX-2.5 (`camera_motion: static`; padded like Veo). Audio is turned off where the
   model has a switch.
 - First and last frame canvas sizes must match; durations a model cannot render are
-  refused here (`route_media.py` snaps them).
+  refused here (`media2d_route_media.py` snaps them).
 - **Every clip loses its audio locally** before it is published: the sound tracks are
-  removed from the MP4 container (`media_mp4.py`; ffmpeg stream copy for a fragmented
+  removed from the MP4 container (`media2d_media_mp4.py`; ffmpeg stream copy for a fragmented
   MP4), so the video samples stay byte-identical. The download itself is kept as
   `provider-download.mp4`, and `job.json` `audio` records what was removed.
 
@@ -195,14 +195,14 @@ There is no cap unless the user sets one (owner decision 2026-10-06):
 - Run directly, an identical request (same provider, endpoint, model, options,
   prompt hash and reference hashes) that already succeeded, is still open or has an
   unknown outcome is refused. Reuse the earlier job, or pass `--allow-duplicate` to
-  pay again; `receipt.attempt` then counts the attempts. `route_media.py` passes
+  pay again; `receipt.attempt` then counts the attempts. `media2d_route_media.py` passes
   `--allow-duplicate`: its new `--out-dir` is a deliberate new take.
 
 Settle an `unknown` reservation once the provider's usage history shows the truth:
 
 ```bash
-python "<skill-dir>/scripts/media_ledger.py" summary
-python "<skill-dir>/scripts/media_ledger.py" settle <reservation-id> --status failed
+python "<skill-dir>/scripts/media2d_media_ledger.py" summary
+python "<skill-dir>/scripts/media2d_media_ledger.py" settle <reservation-id> --status failed
 ```
 
 `settle` accepts `done` (charged; add `--actual-usd` when known), `failed` (not
@@ -213,8 +213,8 @@ attempts; re-verify them before a large batch.
 ## Batch
 
 ```bash
-python "<skill-dir>/scripts/generate_media.py" batch jobs.json
-python "<skill-dir>/scripts/generate_media.py" batch jobs.json --execute --workers 2 --budget-usd 5
+python "<skill-dir>/scripts/media2d_generate_media.py" batch jobs.json
+python "<skill-dir>/scripts/media2d_generate_media.py" batch jobs.json --execute --workers 2 --budget-usd 5
 ```
 
 A jobs file is a JSON list (or `{"jobs": [...]}`). Each job has an `id`, a `command`

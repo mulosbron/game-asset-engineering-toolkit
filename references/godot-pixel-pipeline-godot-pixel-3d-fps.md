@@ -32,13 +32,13 @@ Apply these values on every 3D pixel material (or batch-apply with `tools/godot-
 
 1. Select the `.glb` in FileSystem -> Import dock -> **Advanced** -> **Actions... -> Extract Materials** into `res://assets/materials/`.
 2. Run **Extract Textures** into `res://assets/sprites/` and apply Lossless / Mipmaps Off / Detect 3D Off import settings.
-3. Run `scripts/set_nearest_materials.gd` via `File > Run` (`Ctrl+Shift+X`) in the Godot editor to permanently set `TEXTURE_FILTER_NEAREST` across all `.tres`/`.material` files. For quick game jams, attach `scripts/auto_nearest.gd` to the scene root instead.
+3. Run `tools/godot-pixel-pipeline-set_nearest_materials.gd` via `File > Run` (`Ctrl+Shift+X`) in the Godot editor to permanently set `TEXTURE_FILTER_NEAREST` across all `.tres`/`.material` files. For quick game jams, attach `tools/godot-pixel-pipeline-auto_nearest.gd` to the scene root instead.
 
 ### FPS Architecture (2.5D)
 
 - **Walls/Floors**: Use `GridMap` + `MeshLibrary` or modular meshes with 64x64 or 128x128 pixel PNGs and `UV1 > Scale` tiling (`meters/texel = mesh_size_m / tex_px`).
 - **Enemies/Props (`Sprite3D`)**: Set `Texture Filter = Nearest`, `Billboard = Enabled`, `Pixel Size = 1.0 / PPU`, `Alpha Cut = Discard` (writes depth buffer; avoid `Disabled`), `Shaded = Off` (classic Doom) or `On`, `Centered = Off`, `Offset = Vector2(-w/2, -h)`.
-- **HUD Weapon**: Place a `CanvasLayer` after `SubViewportContainer`, add a `Sprite2D`, and attach `scripts/weapon_sprite.gd` with an integer `scale_factor`.
+- **HUD Weapon**: Place a `CanvasLayer` after `SubViewportContainer`, add a `Sprite2D`, and attach `tools/godot-pixel-pipeline-weapon_sprite.gd` with an integer `scale_factor`.
 
 ### Low-Resolution Render (SubViewportContainer)
 

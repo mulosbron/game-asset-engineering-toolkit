@@ -7,6 +7,10 @@ references:
   - references/web-2d-games.md
   - references/sprite-shadows-2d.md
   - references/color-cycled-lava.md
+  - references/vfxsmith.md
+  - references/pixel-art-fire-and-waterfall.md
+  - references/slashfx.md
+  - references/playtest-before-players.md
 scripts:
   - scripts/pixel_perfect.py
 related_toolkits:

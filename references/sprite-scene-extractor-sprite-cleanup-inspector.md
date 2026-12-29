@@ -22,6 +22,6 @@ Clean up extracted pixel-art sprites and sliced animation sheets while preventin
 
 ## Gotchas
 
-- Trimming top or left rows shifts the sprite's top-left origin in the scene; always let `sprite_cleaner.py` update `x` and `y` in `scene_manifest.json` automatically so placement remains pixel-exact.
+- Trimming top or left rows shifts the sprite's top-left origin in the scene; always let `extractor_sprite_cleaner.py` update `x` and `y` in `scene_manifest.json` automatically so placement remains pixel-exact.
 - Never apply global shadow removal blindly across all props; dark leaves on green grass mimic grass shadows.
 - Always check sprite sheet scale before exporting to your engine; if a sheet came back 1.2x larger than the scene, regenerate or nearest-neighbor rescale deliberately rather than mixing pixel sizes.

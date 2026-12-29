@@ -13,6 +13,13 @@ references:
   - references/render-compare.md
   - references/sand3d-to-roblox.md
   - references/triposr.md
+  - references/simready-assets.md
+  - references/dotta-experiments.md
+  - references/anime-3d-look.md
+  - references/game-assets-mcp.md
+  - references/believable-3d-details.md
+  - references/local-image-to-3d.md
+  - references/staged-blender-worlds.md
 scripts:
   - scripts/abo_manager.py
   - scripts/asset_harmonizer.py
@@ -68,6 +75,13 @@ python scripts/sand3d_builder.py build 1 --budget 10000 --out "out/3d/sand3d"
 ```
 - **Need a rigged, animated humanoid?** Check the free characters in [opengame-databases](../references/opengame-databases.md) before modeling and rigging one. Read its license rules first.
 - **Need image-to-3D?** Use `references/triposr.md` (single photo) or `references/mesh-splatting.md` (multi-view).
+- **Need a realistic tool, container, food or workshop object?** Search `references/simready-assets.md` before modeling one. Check its triangle count and credit NVIDIA.
+- **Need a weapon or item shown as turning pixel art on a web page?** See `references/dotta-experiments.md`.
+- **Need an anime look, or does the user bring an MMD model?** See `references/anime-3d-look.md`. Check the model's own terms before importing.
+- **Does a prop look like plastic, copied or floating?** Follow `references/believable-3d-details.md`: fix one sample and prove it with a gray picture.
+- **Is it a whole place, not one prop?** Work in the stages of `references/staged-blender-worlds.md` and ask before heavy or paid work.
+- **Does the user want to generate models locally?** Read the license table in `references/local-image-to-3d.md` first.
+- **Need ordinary props quickly?** Search with `references/game-assets-mcp.md` and stay inside one pack.
 - **Need procedural PBR maps?** Author `.ptex` node graphs via `references/material-maker.md`.
 
 ### Stage 2, Headless Blender Kiln & Visual Review Sheets

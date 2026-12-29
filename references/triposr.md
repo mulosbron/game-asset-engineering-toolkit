@@ -127,4 +127,4 @@ python gradio_app.py --listen --port 7860 --queuesize 1 --username admin --passw
   pip uninstall torchmcubes
   pip install git+https://github.com/tatsy/torchmcubes.git
   ```
-- **Game-Ready Post-Processing**: Raw marching-cubes meshes are dense and triangulated without real-world scale. Pipe exported `.glb` files through `mcp-for-blender` (`references/retopology.md` for Decimate / QuadriFlow + normal baking) or `glb-forge` (`optimize` / `lod`) before shipping to Godot/Unity/Unreal/Three.js.
+- **Game-Ready Post-Processing**: Raw marching-cubes meshes are dense and triangulated without real-world scale. Pipe exported `.glb` files through `mcp-for-blender` (`references/mcp-for-blender-retopology.md` for Decimate / QuadriFlow + normal baking) or `glb-forge` (`optimize` / `lod`) before shipping to Godot/Unity/Unreal/Three.js.

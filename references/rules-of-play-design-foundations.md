@@ -17,7 +17,7 @@ Every game can be framed simultaneously through three nested lenses. When a prot
 **Meaningful play** emerges from the relationship between player action and system outcome. It requires two simultaneous conditions:
 
 1. **Discernible:** The result of an action is communicated to the player in a perceivable way at the moment it happens (audio, animation, UI delta, state change). If the player cannot tell what their action did, the choice is noise.
-2. **Integrated:** The action has consequences that matter to the wider game state later—not just an isolated local spark. If an action flashes brightly but changes nothing about future options or the win condition, it is hollow spectacle.
+2. **Integrated:** The action has consequences that matter to the wider game state later, not just an isolated local spark. If an action flashes brightly but changes nothing about future options or the win condition, it is hollow spectacle.
 
 ### The Five-Stage Choice Molecule
 
@@ -44,16 +44,16 @@ Rules operate on three distinct layers. Confusing them leads to bloated tutorial
 | Rule Level | Definition | Design Role |
 |---|---|---|
 | **Constituative Rules** | The abstract underlying formal/mathematical logic (e.g., "three numbers summing to 15" = Tic-Tac-Toe). | Defines the game's formal identity. Two games with identical constituative rules can feel completely different if their operational rules differ. |
-| **Operational Rules** | The concrete "rules of play" players read, execute, or interact with via controls and code. | Must be unambiguous, learnable, and explicit. In digital games, code enforces operational rules automatically—making hidden math dangerous if players cannot infer it. |
-| **Implicit Rules** | Unwritten social etiquette, sportsmanship, house rules, and genre conventions. | Governs pacing, turn etiquette, griefing boundaries, and multiplayer trust. Never assume implicit rules will hold in anonymous online play—codify critical ones into operational rules. |
+| **Operational Rules** | The concrete "rules of play" players read, execute, or interact with via controls and code. | Must be unambiguous, learnable, and explicit. In digital games, code enforces operational rules automatically, making hidden math dangerous if players cannot infer it. |
+| **Implicit Rules** | Unwritten social etiquette, sportsmanship, house rules, and genre conventions. | Governs pacing, turn etiquette, griefing boundaries, and multiplayer trust. Never assume implicit rules will hold in anonymous online play. Codify critical ones into operational rules. |
 
 ### Four Special Traits of Digital Games
 
-When designing digital systems rather than tabletop ones, exploit—and guard against—the four traits that distinguish computational media:
+When designing digital systems rather than tabletop ones, exploit, and guard against, the four traits that distinguish computational media:
 
 1. **Immediate but narrow interactivity:** Instant feedback loops, constrained by input devices and pre-authored verbs.
 2. **Manipulation of information:** The engine can track hidden states, fog of war, procedural tables, and asymmetric knowledge effortlessly.
-3. **Automated complex systems:** Computers resolve heavy math and physics instantly—which creates a risk of opaque "black-box" rules if feedback is weak.
+3. **Automated complex systems:** Computers resolve heavy math and physics instantly, which creates a risk of opaque "black-box" rules if feedback is weak.
 4. **Networked communication:** Players can coordinate, compete, and form unbounded communities across distance.
 
 ## Emergence, Cybernetic Feedback, and Rule-Breaking
@@ -82,12 +82,12 @@ Playtest and harden systems against all five stances toward rules:
 ## Narrative Play, Simulation, and Open Culture
 
 - **Embedded vs. Emergent Narrative:** *Embedded narrative* is pre-authored story content (dialogue, lore, cutscenes, environmental props). *Emergent narrative* is the story players generate through play and retell afterward. Strong games use **narrative descriptors** (world geometry, props, UI wording, enemy silhouettes) to frame emergent moments.
-- **Simulation Fidelity vs. Abstraction:** A game simulation is a procedural representation—not a 1:1 copy of reality. Strip realism wherever it adds tedium without deepening player choice; keep or exaggerate details that sharpen the core fantasy.
+- **Simulation Fidelity vs. Abstraction:** A game simulation is a procedural representation, not a 1:1 copy of reality. Strip realism wherever it adds tedium without deepening player choice; keep or exaggerate details that sharpen the core fantasy.
 - **Transformative Play & Open Culture:** When play pushes back against the system and reshapes it (house rules, speedruns, mods, machinima, player-created levels), players become co-producers. Expose clean data formats and deterministic tools where community longevity matters.
 
 ## Iterative Design Loop
 
-Because play is an emergent second-order experience—you design *rules*, not *play* directly—you cannot predict how a game will feel on paper alone:
+Because play is an emergent second-order experience, and you design *rules*, not *play* directly, you cannot predict how a game will feel on paper alone:
 
 1. **Prototype early** (paper, greybox, or minimal vertical slice) to test the core mechanic before art or content scaling.
 2. **Playtest with real players** and watch where discernibility, integration, or rule comprehension fails.

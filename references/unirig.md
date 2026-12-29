@@ -5,7 +5,7 @@ Open-source MIT-licensed automatic 3D skeletal rigging framework developed by Ts
 1. **Skeleton Prediction:** GPT-like autoregressive transformer predicting topologically valid bone hierarchies via **Skeleton Tree Tokenization**.
 2. **Skinning Weight & Attribute Prediction:** **Bone-Point Cross Attention** predicting per-vertex skinning weights from the predicted skeleton and mesh geometry.
 
-> **Next-Gen Successor, SkinTokens:** VAST-AI-Research also announced **SkinTokens**, unifying skeleton and skinning prediction into a single autoregressive sequence via discrete skin tokens and Reinforcement Learning (reportedly **98%–133% skinning accuracy** and **17%–22% bone prediction** improvements over baselines).
+> **Next-Gen Successor, SkinTokens:** VAST-AI-Research also announced **SkinTokens**, unifying skeleton and skinning prediction into a single autoregressive sequence via discrete skin tokens and Reinforcement Learning (reportedly **98%–133% skinning accuracy** and **17%–22% bone prediction** improvements over baselines). Its [code and weights](https://github.com/VAST-AI-Research/SkinTokens) are now public under MIT and need an NVIDIA GPU with 14 GB. See [local-image-to-3d](local-image-to-3d.md).
 
 ## System Requirements & Installation
 

@@ -1,6 +1,6 @@
 # fx.v1 runtime contract
 
-An fx.v1 runtime is one dependency-free ES module that draws code-drawn game effects on a Canvas 2D context at any time, deterministically. `fx_build.py --export-runtime` writes it as `fx-runtime.mjs` from a `codeart2d.fx.v1` spec by filling the data block of [runtime/fx-template.mjs](../tools/codeart2d-fx-template.mjs), so the runtime draws exactly the geometry the baked frames show. A hand-written runtime may implement the same contract; `tools/codeart2d-fx_verify.mjs` checks either kind. See [fx-language.md](codeart2d-fx-language.md) for the spec and the presets.
+An fx.v1 runtime is one dependency-free ES module that draws code-drawn game effects on a Canvas 2D context at any time, deterministically. `codeart_fx_build.py --export-runtime` writes it as `fx-runtime.mjs` from a `codeart2d.fx.v1` spec by filling the data block of [runtime/fx-template.mjs](../tools/codeart2d-fx-template.mjs), so the runtime draws exactly the geometry the baked frames show. A hand-written runtime may implement the same contract; `tools/codeart2d-fx_verify.mjs` checks either kind. See [fx-language.md](codeart2d-fx-language.md) for the spec and the presets.
 
 Use baked frames for pixel-art games (exact palette, alpha 0 or 255, nearest sampling). Use the runtime when effects must follow gameplay timing at any frame rate, mirror per attacker, vary per hit, or draw at HD scale (canvas paths are anti-aliased).
 
@@ -52,10 +52,10 @@ A conforming runtime:
 ## Verifying
 
 ```text
-node "<skill-dir>/scripts/fx_verify.mjs" out/fx-slash-v1/fx-runtime.mjs --report out/fx-slash-v1/fx-verify-2.json
+node "<skill-dir>/tools/codeart2d-fx_verify.mjs" out/fx-slash-v1/fx-runtime.mjs --report out/fx-slash-v1/fx-verify-2.json
 ```
 
-Node 18 or newer, no packages. The verifier scans the source (comments ignored), imports the module twice with `Math.random`, `Date.now`, `performance.now`, `crypto.getRandomValues`, timers and `fetch` trapped, and draws every effect at every 60 Hz tick, at `impactMs - 1`, `impactMs`, `impactMs + 1`, at the end and outside the lifetime (negative, NaN, infinite and late times), for `env` scale 3 facing +1, facing -1 and scale 1 with a seed, into a recording 2D context. It prints one ASCII JSON line `{status, module, report, effects, failed, warned}` (non-ASCII characters in paths are `\uXXXX` escapes, as in the Python tools) and exits 1 when any check fails or the module cannot be checked. A wrong argument is a usage error: the usage line, `fx_verify.mjs: error: ...` and exit 2. `--report` writes a common QA envelope (never over an existing file) whose `tool.version` is the package version; `--scale`, `--width` and `--height` change the reference viewport (default 1280x720, scale 3). The script also runs when the skill folder is reached through a symlink or junction.
+Node 18 or newer, no packages. The verifier scans the source (comments ignored), imports the module twice with `Math.random`, `Date.now`, `performance.now`, `crypto.getRandomValues`, timers and `fetch` trapped, and draws every effect at every 60 Hz tick, at `impactMs - 1`, `impactMs`, `impactMs + 1`, at the end and outside the lifetime (negative, NaN, infinite and late times), for `env` scale 3 facing +1, facing -1 and scale 1 with a seed, into a recording 2D context. It prints one ASCII JSON line `{status, module, report, effects, failed, warned}` (non-ASCII characters in paths are `\uXXXX` escapes, as in the Python tools) and exits 1 when any check fails or the module cannot be checked. A wrong argument is a usage error: the usage line, `codeart2d-fx_verify.mjs: error: ...` and exit 2. `--report` writes a common QA envelope (never over an existing file) whose `tool.version` is the package version; `--scale`, `--width` and `--height` change the reference viewport (default 1280x720, scale 3). The script also runs when the skill folder is reached through a symlink or junction.
 
 | Check | Fails when |
 |---|---|
@@ -70,7 +70,7 @@ Node 18 or newer, no packages. The verifier scans the source (comments ignored),
 | `fullscreen_flash` | An opaque fill covers half the viewport for more than 10 consecutive ticks. |
 | `thin_strokes`, `reach`, `op_budget` (warnings) | A stroke is under 1 device px; the impact is drawn more than 300 px from the anchor; more than 2000 paints in one call. |
 
-Not proven: pixels (the recording context does not rasterize), frame time on real devices, and equality with the baked frames (the tests compare `shapes()` with fx_build.py's geometry).
+Not proven: pixels (the recording context does not rasterize), frame time on real devices, and equality with the baked frames (the tests compare `shapes()` with codeart_fx_build.py's geometry).
 
 ## Embedding
 

@@ -92,7 +92,7 @@ See [`references/xprite-pixelate-api-and-benchmarks.md`](xprite-pixelate-api-and
 ## Guardrails & Routing
 - Always call `removeBackground(image)` **before** `detectWithAlgorithm` if the AI generator painted a solid white or fake checkerboard background.
 - Check `grid.reliable` before calling `PixelationMode.RecoverGrid`, it throws if the input is already 1x native pixel art or has no grid.
-- For **multi-frame animation sheets** where cross-frame grid consistency is critical, compare with `sprite-gen` (`pixel_unfake` Backbone Lattice) or `agent-sprite-forge` v0.7 (`pixel_look.py` / `hibit`).
+- For **multi-frame animation sheets** where cross-frame grid consistency is critical, compare with `sprite-gen` (`pixel_unfake` Backbone Lattice) or `agent-sprite-forge` v0.7 (`sprite_pixel_look.py` / `hibit`).
 - In Node.js, `@xprite/pixelate` automatically spawns a `worker_threads` worker for the WASM detector; set `XPRITE_AC_RL_WORKER=0` to force single-threaded execution if needed.
 
 ## Module Files

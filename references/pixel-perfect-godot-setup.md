@@ -32,7 +32,7 @@ The window override only makes the game start at 5x on desktop; it is not requir
 - Fonts: Antialiasing **None**.
 
 With these settings the engine performs integer scaling automatically. Settings do
-not catch a sprite someone scaled in the scene - run `scripts/pixel_audit.gd` for that.
+not catch a sprite someone scaled in the scene - run `tools/pixel-perfect-pixel_audit.gd` for that.
 
 ## Audit
 

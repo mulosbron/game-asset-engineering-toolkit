@@ -13,6 +13,9 @@ references:
   - references/three-quarks.md
   - references/web-2d-games.md
   - references/yuka.md
+  - references/dotta-experiments.md
+  - references/coop-rejoin.md
+  - references/sound-and-voice-generators.md
 scripts:
   - scripts/glb_forge.py
   - scripts/r2g.py
@@ -44,6 +47,7 @@ You build **browser-playable 2D and 3D games and authoritative real-time multipl
 | **Web GPU Particles** | `references/three-quarks.md` | Batched GPU/CPU particle systems, trails, node graphs & WebGPU VFX |
 | **Authoritative Multiplayer** | `references/colyseus.md` | Colyseus v0.18 `Server`, `Room`, `@colyseus/schema`, prediction & `references/` |
 | **JS Game AI** | `references/yuka.md` | `EntityManager`, `Vehicle` steering, `StateMachine`, `Think` goals, `NavMesh`, `Vision` |
+| **Tiny Sound Effects** | `references/sound-and-voice-generators.md` | ZzFX: one line per sound, start after the first input, precache with `ZZFXSound` |
 | **Web Engine Sub-Skills** | `libraries/awesome-gamedev/router/SKILL.md` | `phaser-*`, `pixijs-rendering`, `threejs-*` sub-skills |
 
 ---

@@ -12,6 +12,13 @@ references:
   - references/sand3d-to-roblox.md
   - references/triposr.md
   - references/unirig.md
+  - references/simready-assets.md
+  - references/dotta-experiments.md
+  - references/anime-3d-look.md
+  - references/believable-3d-details.md
+  - references/mapsynth.md
+  - references/local-image-to-3d.md
+  - references/staged-blender-worlds.md
 scripts:
   - scripts/abo_manager.py
   - scripts/blender_kiln.py
@@ -43,12 +50,18 @@ You source, procedurally generate, reconstruct, UV-check, bake materials for, an
 | **Amazon Berkeley Objects (7,953)** | `assets/com.amazon.berkeley.abo/` | `scripts/abo_manager.py` | `.glb` + convex hulls (**CC-BY-4.0**) |
 | **ThreeJS Assets (1,041)** | `assets/com.threejsassets/` | `scripts/threejsassets_manager.py` | Web-ready low-poly `.glb` (**Free Commercial v1**) |
 | **Sand3D 100k+ Open 3D** | `references/sand3d-to-roblox.md` | `scripts/sand3d_manager.py`, `scripts/sand3d_builder.py` | Blender-rebuilt `.glb` (**CC0 / CC-BY / Apache-2.0**) |
+| **NVIDIA SimReady (2,595 as GLB)** | `references/simready-assets.md` | Catalog search in the guide, `hf download` | Realistic `.glb` with mass and joint data, CC BY 4.0, credit required |
+| **3D Object Drawn as Pixel Art** | `references/dotta-experiments.md` | External Claude Code skill | Browser showcase only, no model export |
 | **Headless Blender 5.2 Kiln** | `references/blender-kiln.md` | `scripts/blender_kiln.py` | 6-view Colour+Clay sheets, UV/manifold checks |
 | **Live Blender 3.0+ MCP** | `references/mcp-for-blender.md` | `libraries/com.github.3d-gen-ai.mcp-for-blender` | Live scene inspection & scripting via MCP |
 | **Reference Match Check** | `references/render-compare.md` | `scripts/render_compare.py` | Silhouette IoU, difference heatmap, zoomed crops, multi-angle before/after sheet |
 | **Single-Image 3D Mesh** | `references/triposr.md` | `run.py` + `rembg` | Feedforward `.obj`/`.glb` with baked UV texture |
 | **Multi-View Triangle Splatting** | `references/mesh-splatting.md` | Differentiable mesh splat + SAM2 | Opaque triangle `.ply` / mesh reconstruction |
 | **Procedural PBR Materials** | `references/material-maker.md` | `.ptex` node graphs | Albedo, Normal, Roughness/Metallic/AO maps |
+| **Generated Bark, Rock and Ground** | `references/mapsynth.md` | External Rust tool, install after the user agrees | Color, normal, roughness and height maps |
+| **Prop Looks Fake or Plastic** | `references/believable-3d-details.md` | Building plan, one sample, gray test | Better shape, not a larger texture |
+| **Large Blender Scene** | `references/staged-blender-worlds.md` | One sample, four render stages, approval points | Reusable `.blend`, health report, pictures |
+| **Prompt to Model, Local** | `references/local-image-to-3d.md` | Tool chain by graphics memory | `.glb`. Every step allows commercial games |
 | **GLB Optimize, LOD & TSL** | `references/glb-forge.md` | `scripts/glb_forge.py` | Meshopt/Draco/WebP `.glb`, LOD0–LOD2, TSL shaders |
 | **Universal 3D Auto-Rigging** | `references/unirig.md` | `scripts/unirig_tool.py` | Autoregressive skeleton + Bone-Point Cross Attention skinning (`.glb`/`.fbx`, **MIT**) |
 | freemocap | `references/freemocap.md` | Markerless webcam motion capture -> FBX/BVH game animation |

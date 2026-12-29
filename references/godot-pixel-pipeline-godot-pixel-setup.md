@@ -13,7 +13,7 @@ Establish the shared foundation for any Godot 4.x pixel-art project (2D, 3D low-
 
 ## Steps
 
-1. Identify the game type using `references/decision-matrix.md` (`2D`, `3D low-poly`, `2.5D FPS`, or `2.5D Top-Down`).
+1. Identify the game type using `references/godot-pixel-pipeline-decision-matrix.md` (`2D`, `3D low-poly`, `2.5D FPS`, or `2.5D Top-Down`).
 2. Enforce the Three Golden Rules before adding assets:
 
    - **Single palette**: Lock all assets to one 16-64 color palette and export strictly as PNG (never JPG).
@@ -37,11 +37,11 @@ Establish the shared foundation for any Godot 4.x pixel-art project (2D, 3D low-
    - `Process > Fix Alpha Border` = `On` (removes dark fringes around transparent edges).
 
 5. Create the standard folder tree (`assets/raw/`, `assets/sprites/`, `assets/tilesets/`, `assets/models/`, `assets/materials/`, `assets/shaders/`, `scenes/`, `scripts/`) and place an empty `.gdignore` file inside `assets/raw/`.
-6. Run `scripts/validate_pixel_project.py` and verify every item in `references/checklist.md`.
+6. Run `scripts/validate_pixel_project.py` and verify every item in `references/godot-pixel-pipeline-checklist.md`.
 
 ## Gotchas
 
 - Godot 4 removed the Godot 3 import-time `Filter` flag; filtering is now controlled per project default (2D), node (`CanvasItem`), 3D material, or shader uniform.
 - Leaving `Detect 3D` enabled causes Godot to silently rewrite 3D texture imports to `VRAM Compressed` with mipmaps, ruining pixel palettes.
 - `viewport` stretch mode pixelates UI fonts too; switch to `canvas_items` or increase Theme font sizes if text becomes unreadable.
-- Consult `references/troubleshooting.md` for all 18 symptom-to-fix mappings.
+- Consult `references/godot-pixel-pipeline-troubleshooting.md` for all 18 symptom-to-fix mappings.

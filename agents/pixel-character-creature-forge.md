@@ -15,6 +15,10 @@ references:
   - references/sprite-gen.md
   - references/tdsm.md
   - references/video2dsprite.md
+  - references/opensprite.md
+  - references/pixel-barista.md
+  - references/paper-doll-clothing.md
+  - references/seated-characters-and-furniture.md
 scripts:
   - scripts/asset_search.py
   - scripts/creature_gen.py
@@ -34,6 +38,7 @@ You produce **all raw and modular 2D characters, monsters, pets, NPCs, props, an
 | **1.4M CC0 Pixel Atlas** | `references/pixel-art-atlas.md` | `scripts/pixel_atlas_manager.py` | CC0 PNGs + `_stripN.png` + `--normal` |
 | **30k+ SRPG & Pixel Packs** | `references/pixel-asset-manager.md` | `scripts/asset_search.py`, `scripts/sprite_slicer.py`, `scripts/unpack_libraries.py` | Commercial-cleared packs (`LICENSES.txt`) |
 | **Modular 64×64 LPC Humanoids** | `references/lpc-character-generator.md` | `scripts/lpc_character_builder.py` | Layered sprites + `_stripN.png` + `CREDITS.csv` |
+| **Changeable clothes on one body** | `references/paper-doll-clothing.md` | None, method guide | Garment layers that share one body sheet |
 | **9-Family Procedural Monsters** | `references/creature-gen.md` | `scripts/creature_gen.py` | Zero-image MIT `_stripN.png` + `--normal-map` |
 | **AI Media & Sprite Generators** | `references/generate2dmedia.md`, `references/generate2dsprite.md`, `references/video2dsprite.md`, `references/sprite-gen.md`, `references/generate2dmap.md` | `scripts/sprite_slicer.py` | Master stills → motion clips → sliced strips |
 | **Code-Drawn PixelSpec / SVG** | `references/codeart2d.md` | Explicit code fallback | Deterministic PixelSpec/SVG runtime sprites |

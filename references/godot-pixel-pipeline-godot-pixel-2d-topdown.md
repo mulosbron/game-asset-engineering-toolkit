@@ -17,7 +17,7 @@ Implement crisp 2D pixel-art scenes and both 2.5D Top-Down architectures (pure 2
 
 - Set base viewport size low (for example `640x360`), `stretch/mode = canvas_items`, `scale_mode = integer`, and `default_texture_repeat = Disabled`.
 - Draw sprites at 1:1 scale; never enlarge sprites with node `scale`. Magnify using integer `Camera2D.zoom`.
-- Attach `scripts/pixel_camera_2d.gd` to `Camera2D` to enforce integer `pixel_scale` and `global_position = global_position.floor()` in `_physics_process`.
+- Attach `tools/godot-pixel-pipeline-pixel_camera_2d.gd` to `Camera2D` to enforce integer `pixel_scale` and `global_position = global_position.floor()` in `_physics_process`.
 
 ### TileMapLayer (Godot 4.3+) / TileMap (4.0-4.2)
 

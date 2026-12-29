@@ -133,10 +133,12 @@ def inspect_assets_path(target: Path) -> dict[str, Any]:
     mixels = []
     for p in paths:
         im = Image.open(p)
+        empty = im.convert("RGBA").getchannel("A").getextrema()[1] == 0
         ps = pixel_size(im)
-        entry = {"file": str(p), "size": [im.width, im.height], "pixel_size": ps, "mixel_flag": ps > 1}
+        mixel = ps > 1 and not empty
+        entry = {"file": str(p), "size": [im.width, im.height], "pixel_size": ps, "empty": empty, "mixel_flag": mixel}
         report.append(entry)
-        if ps > 1:
+        if mixel:
             mixels.append(str(p))
     return {"count": len(report), "mixel_files": mixels, "assets": report}
 

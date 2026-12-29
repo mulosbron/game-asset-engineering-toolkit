@@ -1,6 +1,16 @@
 # Phantom Camera (Godot 4.4+)
 
-GDScript Cinemachine-style virtual camera addon (`addons/phantom_camera`, checked against `0.11.0.3`, requires **Godot 4.4+**). A single `PhantomCameraHost` drives Godot's `Camera2D` or `Camera3D` toward whichever matching `PhantomCamera2D` / `PhantomCamera3D` currently has the highest priority.
+GDScript Cinemachine-style virtual camera addon (`addons/phantom_camera`, checked against the source of `0.12.1.1` on 2026-12-29, requires **Godot 4.4+**). A single `PhantomCameraHost` drives Godot's `Camera2D` or `Camera3D` toward whichever matching `PhantomCamera2D` / `PhantomCamera3D` currently has the highest priority.
+
+## Updating from 0.11
+
+- `dead_zone_width` and `dead_zone_height` changed from `float` to `Vector2`, so each side can differ. **Values in existing scenes are reset.** Write them down before updating and set them again.
+- `append_look_at_target()` is now `append_look_at_targets()`.
+- `PhantomCamera3D` always runs in `_process`. Setting the host to `PHYSICS` has no effect on 3D cameras.
+- A `PhantomCamera3D` always has a `Camera3DResource`. Clearing it brings back one with default values, so a camera without own settings now changes the real camera too.
+- `0.12` and `0.12.1` can print an error in `update_button.gd` on Godot 4.6 or later. Go straight to `0.12.1.1`.
+
+Commit before updating, then open every scene with a framed or third-person camera.
 
 ## Core Architecture & Setup
 
@@ -15,7 +25,7 @@ GDScript Cinemachine-style virtual camera addon (`addons/phantom_camera`, checke
 
 ## Priority Switching & Transitions
 
-- **Priority rules:** `priority: int` is clamped `>= 0` in `set_priority()`. Higher value wins.
+- **Priority rules:** `priority: int` is clamped `>= 0` in `set_priority()`. Higher value wins. Setting the value it already has prints a warning and does nothing, so check first or use a different number.
 - **Tie-breaker:** When another PCam's `priority` becomes **greater than or equal to** (`>=`) the currently active PCam's priority, the newly updated PCam takes control. On scene load, the last PCam in `PhantomCameraManager` list order with the highest priority becomes active.
 - **`priority_override` (Editor only):** Forces activation in the editor/Viewfinder; stripped/disabled in exported builds.
 - **`tween_resource` (`PhantomCameraTween`):** Controls camera transition when a PCam becomes active:
@@ -44,8 +54,8 @@ player_pcam.teleport_position()
 | `SIMPLE` | Tracks `follow_target` + `follow_offset` | Supports `follow_damping`, `follow_axis_lock`, velocity lookahead |
 | `GROUP` | Tracks center of `follow_targets` array | 2D: `auto_zoom` (`_min`, `_max`, `_margin` `Vector4` L/T/R/B)<br>3D: `auto_follow_distance` (`_min`, `_max`, `_divisor`), `follow_distance` |
 | `PATH` | Clamps `follow_target` onto closest point on `follow_path` (`Path2D`/`Path3D`) | Requires valid `follow_path` and `follow_target` |
-| `FRAMED` | Holds still inside `dead_zone_width` / `dead_zone_height` (plus `dead_zone_depth` in 3D) | `dead_zone_reached` signal; `center_on_active` centers target when tweening in; `interactive_dead_zone` allows dragging in Viewfinder/runtime |
-| `THIRD_PERSON` *(3D only)* | Orbits `follow_target` using an internal `ShapeCast3D` spring arm | `spring_length`, `collision_mask`, `margin`, `shape` (auto-creates camera pyramid frustum shape via `Camera3D.get_pyramid_shape_rid` if `null`), `vertical_rotation_offset`, `horizontal_rotation_offset` |
+| `FRAMED` | Holds still inside `dead_zone_width` / `dead_zone_height` (each a `Vector2` from 0 to 1, one value per side), plus `dead_zone_depth` in 3D | `dead_zone_reached` signal; `center_on_active` centers target when tweening in; `interactive_dead_zone` allows dragging in Viewfinder/runtime |
+| `THIRD_PERSON` *(3D only)* | Orbits `follow_target` using an internal `ShapeCast3D` spring arm | `spring_length`, `collision_mask`, `margin`, `shape` (auto-creates camera pyramid frustum shape via `Camera3D.get_pyramid_shape_rid` if `null`), `vertical_rotation_offset`, `horizontal_rotation_offset`. Use Jolt as the 3D physics engine when the camera collides with walls |
 
 ### Third-Person Rotation Helpers (`PhantomCamera3D`)
 
@@ -85,9 +95,10 @@ Mutate the internal `ShapeCast3D` gimbal with dedicated methods rather than `rot
 
 ## Update Timing (`InterpolationMode`) & Performance
 
-- `PhantomCameraHost.interpolation_mode`:
-  - `AUTO` *(default)*: Runs in `_physics_process` when the active PCam's follow/look-at target is physics-driven (`CharacterBody`, `RigidBody`), otherwise `_process`. Host sets `process_priority = 300` / `process_physics_priority = 300` so cameras update after movement scripts.
-  - `IDLE` / `PHYSICS`: Force idle or physics tick updates.
+- **3D:** always updated in `_process`, using interpolated target positions.
+- **2D:** updated in `_physics_process`. `PhantomCameraHost.interpolation_mode` decides about interpolation:
+  - `AUTO` *(default)*: Treats a physics-driven follow target (`CharacterBody`, `RigidBody`) as such. Host sets `process_priority = 300` / `process_physics_priority = 300` so cameras update after movement scripts.
+  - `IDLE` / `PHYSICS`: Override that choice for 2D cameras. `PHYSICS` does nothing for 3D.
   - `MANUAL`: Disables automatic processing; drive manually with `host.process(delta)`.
 - Set `inactive_update_mode = InactiveUpdateMode.NEVER` on secondary PCams when they do not need background tracking while inactive.
 

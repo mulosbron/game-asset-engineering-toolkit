@@ -36,7 +36,7 @@ Inspect these before changing code or resizing sprites:
 3. Snap camera and sprite positions to whole game pixels when drawing.
 4. One pixel size everywhere: total node/parent scale magnitude `== 1` (`(-1, 1)` flips are valid).
 5. No runtime sprite rotation except `90°` multiples (`0°, 90°, 180°, 270°`) or pre-drawn rotations.
-6. Pixel fonts rendered at native size with antialiasing disabled (`FONT_ANTIALIASING_NONE`).
+6. Pixel fonts rendered at native size with antialiasing disabled (`FONT_ANTIALIASING_NONE`). Use a real pixel font with a license that allows games: a normal font without antialiasing passes the audit but looks uneven.
 7. Particles and VFX rendered on the exact same pixel grid.
 8. Measure `pixel_size(image)` against `1x` tiles before adding new assets (`gcd` of horizontal/vertical equal-color run lengths).
 

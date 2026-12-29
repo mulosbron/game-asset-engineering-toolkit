@@ -2,7 +2,7 @@
 
 The processor makes no network calls. Generation is a separate step (host tools, the sibling
 `generate2dmedia` adapter, or a clip the user supplies). Run every command from the project
-root; `<skill-dir>` is this reference's folder (in Claude Code: `${CLAUDE_SKILL_DIR}`). Outputs go
+root; `<skill-dir>` is the root folder of this toolkit (in Claude Code: `${CLAUDE_SKILL_DIR}`). Outputs go
 into the project, never into the skill folder.
 
 ## Files, in pipeline order
@@ -15,14 +15,14 @@ work/<clip>/                       video2dsprite.py process --output-dir work/<c
   sprite/                          sampled comparison sprites, strips and preview GIFs
   pipeline-meta.json               processing record; its "matte" block repeats the matte report
   README.txt
-work/<clip>-reg/                   register_clip.py apply --output-dir (a new folder)
+work/<clip>-reg/                   video2d_register_clip.py apply --output-dir (a new folder)
   frames/frame_000000.png ...      registered frames on the master canvas: the package input
   registration.json                registration record (package --registration; it names keyColor)
   review-contact.png
-work/<clip>-loop/selection.json    gait_loop.py select --output-dir (a new folder); retime.py and
-                                   animation_review.py select write selection.json the same way
+work/<clip>-loop/selection.json    video2d_gait_loop.py select --output-dir (a new folder); video2d_retime.py and
+                                   video2d_animation_review.py select write selection.json the same way
 review.json                        review verdict (video2dsprite.review_verdict.v1, optional)
-game/<character>/<state>/          engine_export.py package --output-dir (a new folder)
+game/<character>/<state>/          video2d_engine_export.py package --output-dir (a new folder)
   animation.json                   runtime manifest, schemaVersion 3.0
   animation-qa.json                the manifest's QA envelope as its own file
   provenance.json                  tool, version, parameters and sha256 of every input
@@ -31,7 +31,7 @@ game/<character>/<state>/          engine_export.py package --output-dir (a new 
   <name>.webm                      VP9 with native alpha (--formats webm)
   <name>-packed.mp4                H.264, RGB left and alpha right (--formats packed)
   <name>-packed-<tier>.mp4         mobile packed tiers (--tiers)
-  verify-qa.json                   engine_export.py verify, written only when it passes
+  verify-qa.json                   video2d_engine_export.py verify, written only when it passes
 ```
 
 Every tool writes into a new folder and refuses an existing one, so each step gets its own
@@ -48,12 +48,12 @@ prepare_i2v_input job (`video2dsprite.registration_job.v1`). Keying is explained
 The smallest call packages every clean frame at a fixed rate (the key comes from
 `frames-clean/matte-report.json`):
 
-    python "<skill-dir>/scripts/engine_export.py" package --clean-dir work/hero-walk/frames-clean --output-dir game/hero/walk --name walk --fps 12 --loop --formats png,webm,packed
+    python "<skill-dir>/scripts/video2d_engine_export.py" package --clean-dir work/hero-walk/frames-clean --output-dir game/hero/walk --name walk --fps 12 --loop --formats png,webm,packed
 
 The canonical call packages registered frames with their selection, registration and review,
 plus a mobile tier:
 
-    python "<skill-dir>/scripts/engine_export.py" package --clean-dir work/hero-walk-reg/frames --selection work/hero-walk-loop/selection.json --registration work/hero-walk-reg/registration.json --review review.json --output-dir game/hero/walk --name walk --formats png,webm,packed --tiers actor --body-height-px 300 --speed-ref 3.65
+    python "<skill-dir>/scripts/video2d_engine_export.py" package --clean-dir work/hero-walk-reg/frames --selection work/hero-walk-loop/selection.json --registration work/hero-walk-reg/registration.json --review review.json --output-dir game/hero/walk --name walk --formats png,webm,packed --tiers actor --body-height-px 300 --speed-ref 3.65
 
 `python "<skill-dir>/scripts/video2dsprite.py" package ...` and `video2dsprite.py verify ...`
 are the same verbs with the same flags (`--out-dir` stays the old name of `--output-dir`).
@@ -68,25 +68,25 @@ Inputs and rules:
   `cadenceMs` and `strideWorldUnits`. Its `sourceHashes` must still match the frames, or the
   selection is stale and refused.
 - Events may sit anywhere from 0 to the clip's end edge (`atMs` equal to the duration, as the
-  `end` event of `retime.py --ticks`); an event on the end edge names the last frame.
+  `end` event of `video2d_retime.py --ticks`); an event on the end edge names the last frame.
   `impactMs` and `holdMs` must lie strictly inside the clip.
 - `--loop` (or `--loop-policy cycle`) loops; `--loop-policy pingpong` is baked into one cycle
   (`0 1 2 3 2 1`, recorded as `pingpongBaked`); `oneshot` plays once.
 - Rates above 60 fps are reduced to at most 60 fps without changing the clip length
   (`fpsCapped`, `inputFps`).
-- Video transports play one constant rate. Uneven durations that are whole ticks (`retime.py
+- Video transports play one constant rate. Uneven durations that are whole ticks (`video2d_retime.py
   --ticks` rows at the selection's `tickHz`, or held frames that `gait_loop` merged at the
   source fps) are expanded into repeated frames at that rate, at most 60 fps, keeping every
   frame edge within 1 ms and the clip length to the millisecond; `tickExpansion` records the
   authored frames and ticks. A PNG-only package keeps the uneven durations. Durations that are
   whole ticks of no such rate package only as PNG; retime them onto a tick grid
-  (`retime.py --ticks`).
+  (`video2d_retime.py --ticks`).
 - `--registration`: register_clip's `registration.json` carries the padded canvas
   (`sourceSize`, `sourceAnchor`), the base canvas and the padding apply used. A registration
   job means registration by construction: the job's base canvas (its `sourceSize` and
   `sourceAnchor`; for a `--view-box` job that is the view, not the whole sheet) plus `padding`
   [left, top, right, bottom] is `sourceSize`, and the base anchor moves by (left, top). If
-  `register_clip.py apply` ran with `--action-padding`, pass the same `--action-padding` with
+  `video2d_register_clip.py apply` ran with `--action-padding`, pass the same `--action-padding` with
   the job (or pass registration.json). Conflicting `--source-size`/`--source-anchor` values
   are refused.
 - `--review`: the verdict's `reviewedSha256` must be the sha256 of the selection file, or the
@@ -184,7 +184,7 @@ and hitboxes are gameplay data; never derive them from animation alpha.
 
 ## Verify
 
-    python "<skill-dir>/scripts/engine_export.py" verify --package game/hero/walk
+    python "<skill-dir>/scripts/video2d_engine_export.py" verify --package game/hero/walk
 
 (or `video2dsprite.py verify --package ...`). Decodes every encoded file completely and compares
 each frame with the lossless atlas:
@@ -209,7 +209,7 @@ or `--crf-webm`, not a different GOP.
 
 ## Validate
 
-    python "<skill-dir>/scripts/validate_animation.py" game/hero --require-states idle,walk,attack --require-verify --static-sprite game/hero/hero.png --static-anchor 224,430
+    python "<skill-dir>/scripts/video2d_validate_animation.py" game/hero --require-states idle,walk,attack --require-verify --static-sprite game/hero/hero.png --static-anchor 224,430
 
 Accepts package folders, animation.json files or a folder of packages. Each failure names its
 rule: schema (the vendored animation_v3 schema, always checked), paths, files, timing (with a

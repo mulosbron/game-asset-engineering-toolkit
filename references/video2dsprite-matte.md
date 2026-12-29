@@ -56,7 +56,7 @@ is one JSON line naming the output and its metadata file.
    a time); the frames and the report are the same bytes whatever the thread count.
 
 4. Read the report's `status`, `checks` and `warnings`, then look at the frames over a
-   light and a dark background before registering (`register_clip.py apply`) and
+   light and a dark background before registering (`video2d_register_clip.py apply`) and
    packaging them:
 
    ```text
@@ -64,7 +64,7 @@ is one JSON line naming the output and its metadata file.
    python "<skill-dir>/scripts/video2dsprite.py" verify --package assets/hero-idle
    ```
 
-   `package` and `verify` are `engine_export.py`'s verbs with every flag
+   `package` and `verify` are `video2d_engine_export.py`'s verbs with every flag
    ([pipeline.md](video2dsprite-pipeline.md)): its key-residue gate reads the key from
    `frames-clean/matte-report.json`, and `--allow-key-residue` is the legacy switch that
    ships residue with a recorded override.
@@ -153,7 +153,7 @@ python "<skill-dir>/scripts/video2dsprite.py" clean --raw-dir work/hero-attack-r
 A flag that contradicts the profile wins, prints a warning and is recorded in the
 report's `profile.deviations`, because that clip's matte now differs from the others.
 `unmix` belongs to the soft matte (`--no-unmix` takes edge colour from the
-neighbouring subject only), so `register_clip.py profile` writes `unmix` true only for a
+neighbouring subject only), so `video2d_register_clip.py profile` writes `unmix` true only for a
 soft profile, and `erode` as whole pixels.
 
 ## Gates and the report

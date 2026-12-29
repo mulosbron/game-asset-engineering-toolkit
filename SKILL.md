@@ -16,7 +16,7 @@ Pick the mode before opening any reference.
 | Mode | When | Start with |
 |---|---|---|
 | New game | The user has an idea, a reference image or a genre and nothing playable yet | [game-director](agents/game-director.md), then [fantasy-first-design](references/fantasy-first-design.md) and [minigame-workflow](references/minigame-workflow.md) |
-| Improve a game | A playable build exists and something feels off, looks inconsistent or runs slowly | [game-director](agents/game-director.md), then [playtest](references/playtest.md), [sakurai-design-review](references/sakurai-design-review.md) or [minigame-qa](references/minigame-qa.md) |
+| Improve a game | A playable build exists and something feels off, looks inconsistent or runs slowly | [game-director](agents/game-director.md), then [game-build-audit](references/game-build-audit.md), [playtest](references/playtest.md), [sakurai-design-review](references/sakurai-design-review.md) or [minigame-qa](references/minigame-qa.md) |
 | One asset | The user wants a single sprite, sheet, tileset, effect, shader or model | Go straight to the pipeline agent: [pixel-2d-pipeline](agents/pixel-2d-pipeline.md) or [asset-pipeline-3d](agents/asset-pipeline-3d.md) |
 
 Every game that needs map, level or scene layout also gets its own single-file HTML level editor that places asset stand-ins and exports data the real game loads. The layout tools for that are in procedural-world-engineering-toolkit.
@@ -70,9 +70,19 @@ Texture import rules for Godot are in [godot-pixel-texture-guide](references/god
 5. **Harmonize.** Make mixed sources look like one game with [asset-harmonizer](references/asset-harmonizer.md).
 6. **Optimize and ship.** Shrink, validate and prepare GLB files with [glb-forge](references/glb-forge.md). Render stills and video with [render-67js-media](references/render-67js-media.md).
 
+For 3D effects built, previewed and exported by the agent through MCP, or ready-made effect sheets, use [tsubunova](references/tsubunova.md). For pixel art attacks that share one look or follow a character's moves, and for painted scenes with separate moving parts, see [vfxsmith](references/vfxsmith.md). For free animated icons and props use [pixel-grove](references/pixel-grove.md), and for a prototype whose effects, retro sounds, tiles and characters share one palette use [opengamekit](references/opengamekit.md). For realistic objects with mass and joints use [simready-assets](references/simready-assets.md), for one 3D object shown as pixel art in a browser use [dotta-experiments](references/dotta-experiments.md), and for a small Game Boy style RPG made without code use [pixelquest-studio](references/pixelquest-studio.md). For hand-drawn torch, campfire and waterfall loops read [pixel-art-fire-and-waterfall](references/pixel-art-fire-and-waterfall.md), for smooth sword slashes [slashfx](references/slashfx.md), for character motion taken from video [opensprite](references/opensprite.md), and for a new game built from sprite stacks [susuki](references/susuki.md).
+
+To find, place and credit free art through MCP, use [game-assets-mcp](references/game-assets-mcp.md). For tiny web sounds and Japanese voice lines see [sound-and-voice-generators](references/sound-and-voice-generators.md), for visual novels [visual-novel-engines](references/visual-novel-engines.md), and for toon shading or MMD files [anime-3d-look](references/anime-3d-look.md). Before adding a popular tool, check its use and license in [game-tool-stack](references/game-tool-stack.md).
+
+When a 3D prop looks like plastic, copied or floating, read [believable-3d-details](references/believable-3d-details.md) before asking for more resolution. For generated bark, rock and ground materials see [mapsynth](references/mapsynth.md), for turning a 3D file into rotating pixel slices [ply2d](references/ply2d.md), for a pixel weapon from one picture [pixel-forge](references/pixel-forge.md), and for making models locally, with only licenses that allow commercial games, [local-image-to-3d](references/local-image-to-3d.md). For a large Blender scene built in stages, with approval before heavy or paid work, use [staged-blender-worlds](references/staged-blender-worlds.md).
+
+For levels, damage, prices and other formulas start with [game-number-design](references/game-number-design.md), and for money and materials with [game-economy-model](references/game-economy-model.md). For painted isometric places and stepped water see [pixel-barista](references/pixel-barista.md), for agent work on Aseprite files [aseprite-mcp](references/aseprite-mcp.md), for branching stories as text [ink-stories](references/ink-stories.md). Before using ComfyUI pictures in a game that earns money, read [comfyui](references/comfyui.md).
+
+Before making assets for an isometric pixel game, set one ruler with [isometric-pixel-scale](references/isometric-pixel-scale.md). For clothes that players change see [paper-doll-clothing](references/paper-doll-clothing.md), for people on chairs, at counters and in doors [seated-characters-and-furniture](references/seated-characters-and-furniture.md).
+
 ## Design References
 
-[fantasy-first-design](references/fantasy-first-design.md), [rules-of-play-design-foundations](references/rules-of-play-design-foundations.md), [game-engineering](references/game-engineering.md), [crafting-systems](references/crafting-systems.md), [iterative-balance-tuning](references/iterative-balance-tuning.md), [playtest](references/playtest.md), [sakurai-design-review](references/sakurai-design-review.md), [sustainable-indie-dev](references/sustainable-indie-dev.md), [new-game-developer](references/new-game-developer.md), [minigame-workflow](references/minigame-workflow.md), [minigame-qa](references/minigame-qa.md), [reference-to-game](references/reference-to-game.md), [game-ai-adversarial-search](references/game-ai-adversarial-search.md) and [game-autoresearch](references/game-autoresearch.md).
+[fantasy-first-design](references/fantasy-first-design.md), [rules-of-play-design-foundations](references/rules-of-play-design-foundations.md), [game-engineering](references/game-engineering.md), [crafting-systems](references/crafting-systems.md), [iterative-balance-tuning](references/iterative-balance-tuning.md), [playtest](references/playtest.md), [playtest-before-players](references/playtest-before-players.md), [player-guidance](references/player-guidance.md), [loot-fairness](references/loot-fairness.md), [coop-rejoin](references/coop-rejoin.md), [gamedev-craft](references/gamedev-craft.md), [sakurai-design-review](references/sakurai-design-review.md), [sustainable-indie-dev](references/sustainable-indie-dev.md), [new-game-developer](references/new-game-developer.md), [minigame-workflow](references/minigame-workflow.md), [minigame-qa](references/minigame-qa.md), [reference-to-game](references/reference-to-game.md), [game-ai-adversarial-search](references/game-ai-adversarial-search.md) and [game-autoresearch](references/game-autoresearch.md).
 
 ## Engine and Library References
 
@@ -80,10 +90,12 @@ These are reference notes for third-party engines and libraries. Each links to i
 
 | Area | References |
 |---|---|
-| Godot | [godot](references/godot.md), [godot-jolt](references/godot-jolt.md), [godot-mcp](references/godot-mcp.md), [limboai](references/limboai.md), [dialogic](references/dialogic.md), [phantom-camera](references/phantom-camera.md) |
+| Godot | [godot](references/godot.md), [godot-jolt](references/godot-jolt.md), [godot-mcp](references/godot-mcp.md), [limboai](references/limboai.md), [dialogic](references/dialogic.md), [phantom-camera](references/phantom-camera.md), [visual-novel-engines](references/visual-novel-engines.md) |
 | Native C++ | [the-forge](references/the-forge.md), [jolt-physics](references/jolt-physics.md), [ozz-animation](references/ozz-animation.md), [recastnavigation](references/recastnavigation.md), [effekseer](references/effekseer.md) |
 | Web | [forgeax-engine](references/forgeax-engine.md), [web-2d-games](references/web-2d-games.md), [three-quarks](references/three-quarks.md), [yuka](references/yuka.md), [colyseus](references/colyseus.md) |
 | Agentic game builders | [opengame](references/opengame.md), [opengame-studio](references/opengame-studio.md), [ohmygame-studio](references/ohmygame-studio.md) |
+| Unity | [unity-mcp](references/unity-mcp.md), [unreal-mcp](references/unreal-mcp.md) |
+| Tool choice and licenses | [game-tool-stack](references/game-tool-stack.md) |
 
 ## Third-Party Skill Collections
 

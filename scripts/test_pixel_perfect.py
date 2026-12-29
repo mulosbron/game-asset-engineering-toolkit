@@ -3,14 +3,17 @@
 
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from pixel_perfect_tools_integer_scale import integer_scale
 from pixel_size_checker import pixel_size
+from pixel_perfect import inspect_assets_path
 
 
 class TestIntegerScale(unittest.TestCase):
@@ -27,6 +30,16 @@ class TestIntegerScale(unittest.TestCase):
         self.assertEqual(integer_scale(1920, 1080, 320, 180), (6, 0, 0))
         self.assertEqual(integer_scale(2560, 1440, 320, 180), (8, 0, 0))
         self.assertEqual(integer_scale(3840, 2160, 320, 180), (12, 0, 0))
+
+
+class TestInspectAssets(unittest.TestCase):
+    def test_empty_picture_is_not_a_mixel(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            Image.new("RGBA", (8, 8)).save(Path(folder) / "empty.png")
+            Image.new("RGBA", (8, 8), (200, 40, 40, 255)).save(Path(folder) / "block.png")
+            result = inspect_assets_path(Path(folder))
+        flags = {Path(a["file"]).name: (a["empty"], a["mixel_flag"]) for a in result["assets"]}
+        self.assertEqual(flags, {"empty.png": (True, False), "block.png": (False, True)})
 
 
 class TestPixelSize(unittest.TestCase):

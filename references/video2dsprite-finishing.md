@@ -1,7 +1,7 @@
-# Finishing registered clips (finish_frames.py)
+# Finishing registered clips (video2d_finish_frames.py)
 
 `scripts/video2d_finish_frames.py` turns registered RGBA frames (the `frames/` folder of
-`register_clip.py apply`, or its output folder) into game-ready frames. **HD is the
+`video2d_register_clip.py apply`, or its output folder) into game-ready frames. **HD is the
 default finish**; the pixel finish is an option. Both take the same registration and
 the same downscale of the silhouette, so one clip finished both ways has the same
 anchor; the pixel finish's outline adds 1 px around it.
@@ -10,10 +10,10 @@ Both finishes can put every frame on a fixed cell (`--canvas`) and lock the desi
 colours to the master (`--colour-lock`, the default inside sprite sets). The plain pixel
 finish ports game-opus55 `pixelate.py` tool (see the last section); the default pixel
 finish is the bold one below. Keying, matte erosion and un-mixing stay in
-`video2dsprite.py clean/process` (soft matte). Locks stay in `register_clip.py apply
---lock`, and frame choice and timing stay in `gait_loop.py` and `retime.py`.
+`video2dsprite.py clean/process` (soft matte). Locks stay in `video2d_register_clip.py apply
+--lock`, and frame choice and timing stay in `video2d_gait_loop.py` and `video2d_retime.py`.
 
-Commands run from your project root. `<skill-dir>` is this reference's folder
+Commands run from your project root. `<skill-dir>` is the root folder of this toolkit
 (`${CLAUDE_SKILL_DIR}` in Claude Code). `hd` and `pixel` write a new `--output-dir`.
 `palette build` and `lineup` write new files. Nothing is ever replaced, and a failed run
 publishes nothing. Success prints one ASCII JSON line. Errors print `error: ...` and exit
@@ -21,18 +21,18 @@ publishes nothing. Success prints one ASCII JSON line. Errors print `error: ...`
 
 ## Where it sits
 
-1. `register_clip.py apply`: registered frames on the master canvas.
-2. `finish_frames.py hd` or `pixel`: finished frames.
-3. `gait_loop.py select` or `retime.py`. A selection made on the registered frames
+1. `video2d_register_clip.py apply`: registered frames on the master canvas.
+2. `video2d_finish_frames.py hd` or `pixel`: finished frames.
+3. `video2d_gait_loop.py select` or `video2d_retime.py`. A selection made on the registered frames
    still applies, because finished frames keep the source file names and order.
-4. `engine_export.py package --clean-dir <fin>/frames --source-size W,H --source-anchor X,Y`.
+4. `video2d_engine_export.py package --clean-dir <fin>/frames --source-size W,H --source-anchor X,Y`.
    Take W,H and X,Y from `finish.json` `size` and `anchor`, and pass no
    `--registration`. A pixel finish adds `--pixel-art --sampling nearest`.
 
 ## HD finish (default)
 
 ```text
-python "<skill-dir>/scripts/finish_frames.py" hd --frames work/hero-idle-reg --output-dir work/hero-idle-hd --target-height 96 --role hero --character hero
+python "<skill-dir>/scripts/video2d_finish_frames.py" hd --frames work/hero-idle-reg --output-dir work/hero-idle-hd --target-height 96 --role hero --character hero
 ```
 
 - **Scale.** `--target-height` is the output height, in px, of the rest-pose body at 1x.
@@ -56,9 +56,9 @@ python "<skill-dir>/scripts/finish_frames.py" hd --frames work/hero-idle-reg --o
 ## Pixel finish (bold by default)
 
 ```text
-python "<skill-dir>/scripts/finish_frames.py" pixel --frames work/fox-run-reg --output-dir work/fox-run-px --target-height 47 --canvas 48x64 --colors 32
-python "<skill-dir>/scripts/finish_frames.py" palette build --frames work/hero-idle-reg work/hero-run-reg work/hero-attack-reg --colors 32 --reserve "#000000" --out work/hero-palette.json
-python "<skill-dir>/scripts/finish_frames.py" pixel --frames work/hero-idle-reg --output-dir work/hero-idle-px --target-height 60 --palette work/hero-palette.json --loop-policy cycle
+python "<skill-dir>/scripts/video2d_finish_frames.py" pixel --frames work/fox-run-reg --output-dir work/fox-run-px --target-height 47 --canvas 48x64 --colors 32
+python "<skill-dir>/scripts/video2d_finish_frames.py" palette build --frames work/hero-idle-reg work/hero-run-reg work/hero-attack-reg --colors 32 --reserve "#000000" --out work/hero-palette.json
+python "<skill-dir>/scripts/video2d_finish_frames.py" pixel --frames work/hero-idle-reg --output-dir work/hero-idle-px --target-height 60 --palette work/hero-palette.json --loop-policy cycle
 ```
 
 A video frame downscaled by area averaging comes out soft: every edge pixel is an
@@ -119,7 +119,7 @@ frame instead of 155-162 (old cold-test sheet: 726-919), binary alpha instead of
 levels, noise flips 13.7 per pair against 17.7 for the old 255-colour finish.
 
 The finish says nothing about timing. Frame times are the selection's (gait_loop, retime;
-`sprite_set.py plan --frame-ms 80` or `--fps 12.5` for exact 80 ms frames on a 25 Hz tick
+`video2d_sprite_set.py plan --frame-ms 80` or `--fps 12.5` for exact 80 ms frames on a 25 Hz tick
 grid).
 
 ## Fixed cell (--canvas)
@@ -138,7 +138,7 @@ so the cell survives into the atlas.
 Image-to-video models drift design colours between frames: the 2026-10-06 run's leather
 boots turned olive in one frame and maroon in the next, and a fast hand picked up pink.
 `--colour-lock MASTER.png` (the keyed master, RGBA; `rest` uses the rest frame) runs
-`colour_lock.py` on the finished frames (pixel: before the lift and the palette):
+`video2d_colour_lock.py` on the finished frames (pixel: before the lift and the palette):
 
 - the master's colours are learned per height band (5 overlapping bands from the feet up,
   12 OKLab k-means colours each), so a boot pixel can only match boot-height colours;
@@ -158,7 +158,7 @@ boots turned olive in one frame and maroon in the next, and a fast hand picked u
 `--lock-strength` (0..1, default 1) scales every step. `finish.json` `colourLock` records
 the stats and, at 1x, `measure()` before and after: hue flips per frame pair (pixels of
 similar lightness whose chroma jumps by more than 0.03), the per-region spread of the mean
-chroma across frames, and the foreign share. `colour_lock.py measure --frames DIR ...
+chroma across frames, and the foreign share. `video2d_colour_lock.py measure --frames DIR ...
 --master master.png [--loop]` prints the same numbers for any frame folders. Measured on
 Aria's live run (24-frame loop): hue flips 352 -> 170 per pair, region spread mean 0.0059 ->
 0.0012 (max 0.0245 -> 0.0072), the boots' frame-to-frame chroma step 0.024 -> 0.003.
@@ -180,7 +180,7 @@ character then share one body height.
 ## Cast line-up
 
 ```text
-python "<skill-dir>/scripts/finish_frames.py" lineup --sets work/hero-idle-hd work/slime-idle-hd boss=work/ogre-idle-hd work/wisp-idle-hd --out work/cast-lineup.png
+python "<skill-dir>/scripts/video2d_finish_frames.py" lineup --sets work/hero-idle-hd work/slime-idle-hd boss=work/ogre-idle-hd work/wisp-idle-hd --out work/cast-lineup.png
 ```
 
 What each `--sets` entry can be:
@@ -327,6 +327,6 @@ FileExistsError for an existing output. The bold pieces are library functions to
 The ASF equivalents of the rest:
 
 - chroma key, unmix and erode (:57-128, :371-381) are the soft matte in `video2dsprite.py clean/process`;
-- feet, x and hip locks (:510-524) are `register_clip.py apply --lock`;
-- dedupe and the loop window (:413-452) are `gait_loop.py`;
-- per-tick timelines are `retime.py`.
+- feet, x and hip locks (:510-524) are `video2d_register_clip.py apply --lock`;
+- dedupe and the loop window (:413-452) are `video2d_gait_loop.py`;
+- per-tick timelines are `video2d_retime.py`.

@@ -205,7 +205,7 @@ no-blur | No motion-blur smears, no afterimages, no colour fringing on the weapo
 
 `run` adds these clauses to the next take when a numeric gate fails (each clause once per
 action). The semantic failures that no number can see (weapon shape, text, flares, a weak action)
-are added by the agent after review: `sprite_set.py retake --action attack --fix weapon-shape`.
+are added by the agent after review: `video2d_sprite_set.py retake --action attack --fix weapon-shape`.
 
 Feet: `feet-planted` is for actions that stand (idle, attack, hurt, cast). A walk, run or jump
 whose feet gate fails gets `feet-ground-line` instead, also when the agent asks for

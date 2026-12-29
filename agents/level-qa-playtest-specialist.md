@@ -10,6 +10,12 @@ references:
   - references/rules-of-play-design-foundations.md
   - references/sustainable-indie-dev.md
   - references/voxl.md
+  - references/game-build-audit.md
+  - references/player-guidance.md
+  - references/playtest-before-players.md
+  - references/unity-mcp.md
+  - references/game-number-design.md
+  - references/game-economy-model.md
 scripts:
   - scripts/godot_pixel_tool.py
   - scripts/pixel_perfect.py
@@ -58,6 +64,8 @@ python scripts/godot_pixel_tool.py check-integrity "projects/<game>"
 ```
 
 ### Pipeline 3: Live Visual Run-and-Observe (`voxl` & `godot-mcp`)
+
+In Unity, use `references/unity-mcp.md` in place of `godot-mcp`.
 Never mark a player-visible change complete until observed visually on a running frame:
 ```powershell
 # Check Voxl 60 FPS stream server, wait for settle/change, capture PNG & MP4 evidence
@@ -77,6 +85,7 @@ When driving Godot directly, use `references/godot-mcp.md` (`libraries/com.githu
   - `/release-checklist` / `/launch-checklist`
 - **Human Observation Playtest Reports (`playtest`):** Read `references/playtest.md` and aggregate live 5-tester observation CSVs across builds via `python scripts/playtest_report.py`. Pair with `references/rules-of-play-design-foundations.md` to audit discernible/integrated choices, cybernetic snowballing, and rule-breaking/degenerate strategies.
 - **Iterative Balance Tuning (`iterative-balance-tuning`):** Read `references/iterative-balance-tuning.md` for statistical PvP winrate, PvE difficulty/build-viability, and economy tuning via `parallel_sim.py`, `analyze_balance.py`, and `patch_balance_csv.py`.
+- **Numbers and Economy:** Set anchors and curves with `references/game-number-design.md`. Draw sources and sinks and simulate three kinds of player with `references/game-economy-model.md`. Test the game's own functions, not a copy.
 - **Indie Scope & Store Hook Check (`sustainable-indie-dev`):** Read `references/sustainable-indie-dev.md` to validate Steam/itch hook clarity, cut non-essential bloat (`/cut`), and lock realistic milestone scope.
 
 ---

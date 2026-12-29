@@ -2,6 +2,8 @@
 
 Converts flat orthographic 2D pixel art into crisp **2:1 isometric (dimetric, ~26.57°)** game sprites and **4-direction isometric boxes** with zero anti-aliasing (`scripts/flat2iso.py` + offline UI at `tools/flat2iso-flat2iso.html`).
 
+For sizes in meters that fit your characters, see [isometric-pixel-scale](isometric-pixel-scale.md).
+
 ---
 
 ## Core Pixel Rules (Enforced Automatically)

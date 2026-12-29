@@ -7,9 +7,9 @@ Realistic fire, smoke and water belong to the video route. The worked example is
 ## Commands
 
 ```text
-python "<skill-dir>/scripts/fx_build.py" --spec slash.fx.json --output-dir out/fx-slash-v1 --route pixel --build-clips --export-runtime --strict-qc
-python "<skill-dir>/scripts/fx_build.py" --spec slash.fx.json --output-dir out/fx-hd --route vector --zoom 4 --effects slash,impact
-node "<skill-dir>/scripts/fx_verify.mjs" out/fx-slash-v1/fx-runtime.mjs --report out/fx-slash-v1/fx-verify-again.json
+python "<skill-dir>/scripts/codeart_fx_build.py" --spec slash.fx.json --output-dir out/fx-slash-v1 --route pixel --build-clips --export-runtime --strict-qc
+python "<skill-dir>/scripts/codeart_fx_build.py" --spec slash.fx.json --output-dir out/fx-hd --route vector --zoom 4 --effects slash,impact
+node "<skill-dir>/tools/codeart2d-fx_verify.mjs" out/fx-slash-v1/fx-runtime.mjs --report out/fx-slash-v1/fx-verify-again.json
 ```
 
 In Claude Code `<skill-dir>` is `${CLAUDE_SKILL_DIR}`. On success one JSON line names the output folder, `codeart-meta.json`, `fx-report.json` and the runtime module. Errors print `error: ...` and exit 1 (an unexpected failure too, as one `error: internal error (...)` line); a wrong argument is a usage error with exit 2. `--output-dir` must not exist, and `--strict-qc` publishes nothing when a check fails; without it a failing result is published for inspection and the script exits 4, with `error: published with QA status fail: <check ids> (see fx-report.json)` (exit 0 means pass or warn). clips.json is `animation_clips.v2` by default, so the hit events reach the compiled clips; `routes`, when given, is a list of route names.
@@ -20,9 +20,9 @@ In Claude Code `<skill-dir>` is `${CLAUDE_SKILL_DIR}`. On success one JSON line 
 | `--route vector` | The same shapes anti-aliased at an integer `--zoom` (default 4). |
 | `--effects a,b` | Bake only these effects. |
 | `--build-clips` | Run the sibling `generate2dsprite/scripts/build_animation_clips.py` by path into `compiled-clips/`. |
-| `--export-runtime` | Also write `fx-runtime.mjs` and, when node is on PATH, check it with fx_verify.mjs into `fx-verify.json` (`--no-verify` skips that). |
+| `--export-runtime` | Also write `fx-runtime.mjs` and, when node is on PATH, check it with codeart2d-fx_verify.mjs into `fx-verify.json` (`--no-verify` skips that). |
 | `--margin 1`, `--seam-range 0.8,1.25` | Transparent margin in canvas pixels; loop seam band (warning only for FX). |
-| `--clips-schema v1\|v2`, `--ss`, `--coverage`, `--backend` | As in rig_animate.py. |
+| `--clips-schema v1\|v2`, `--ss`, `--coverage`, `--backend` | As in codeart_rig_animate.py. |
 
 ## The spec
 

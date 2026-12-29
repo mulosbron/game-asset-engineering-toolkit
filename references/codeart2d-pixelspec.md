@@ -32,7 +32,7 @@ directions, layers, poses, mirrored legs, flipped side view, 3 variants, 4 clips
 ```
 
 ```text
-python "<skill-dir>/scripts/render_pixelspec.py" --spec gem.pixelspec.json --output-dir out/gem-v1 --preview-scale 8 --strict-qc
+python "<skill-dir>/scripts/codeart_render_pixelspec.py" --spec gem.pixelspec.json --output-dir out/gem-v1 --preview-scale 8 --strict-qc
 ```
 
 This writes `out/gem-v1/ruby/frames/gem.png`, `out/gem-v1/sapphire/frames/gem.png`,
@@ -166,7 +166,7 @@ out/slime-v1/
 - Review at game size with `scripts/codeart_pixel_qa.py`:
 
 ```text
-python "<skill-dir>/scripts/pixel_qa.py" --input "out/slime-v1/green/frames/*.png" --palette out/slime-v1/codeart-meta.json --variant green --outline "#1a1c2c" --anchor 16,31 --review out/slime-review.png --onion --strict --report out/slime-qa.json
+python "<skill-dir>/scripts/codeart_pixel_qa.py" --input "out/slime-v1/green/frames/*.png" --palette out/slime-v1/codeart-meta.json --variant green --outline "#1a1c2c" --anchor 16,31 --review out/slime-review.png --onion --strict --report out/slime-qa.json
 ```
 
 ## Authoring tips
